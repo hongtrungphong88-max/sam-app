@@ -76,43 +76,19 @@ details[open]>summary{color:var(--ac);margin-bottom:8px}
 #msg{border-left:5px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.25)}
 #iwbar{border-top:3px solid var(--gold)}
 #iwbar button.p{font-size:19px;padding:16px;margin-top:0}
-/* Giao diện điều hướng nhanh và ưu tiên thao tác trên điện thoại */
-main{max-width:760px}
-.hero{height:176px;border-radius:0 0 20px 20px;margin-bottom:10px}
-.hero h1{font-size:clamp(28px,7vw,36px)}
-.sub{margin:0 0 10px}
-.quicknav{position:sticky;top:0;z-index:15;display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);scrollbar-width:none}
-.quicknav::-webkit-scrollbar{display:none}
-.quicknav a{flex:0 0 auto;color:var(--on);background:var(--ac);text-decoration:none;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18)}
-.quicknav a:first-child{background:var(--gold);color:#292317}
-section[id],#scorecard{scroll-margin-top:64px}
-.guide{border:1px solid var(--gold);background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--gold) 10%,var(--card)))}
-.guide summary{font-weight:750}
-.guide .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
-.guide .step{background:var(--in);border-radius:14px;padding:10px;font-size:14px}
-.guide .step b{display:block;color:var(--ac);font-size:15px}
-@media(max-width:480px){main{padding:12px}.hero{height:148px}section{padding:15px;border-radius:18px}.guide .steps{grid-template-columns:1fr}.guide .step{display:flex;gap:8px}.guide .step b{min-width:72px}}
 </style></head><body><svg width='0' height='0' style='position:absolute;width:0;height:0;overflow:hidden' aria-hidden='true'><symbol id='gs' viewBox='0 0 32 58'><ellipse cx='16' cy='8' rx='3.2' ry='7' fill='#4f9d5d'/><ellipse cx='9' cy='13' rx='2.8' ry='6' transform='rotate(-38 9 13)' fill='#5fae6c'/><ellipse cx='23' cy='13' rx='2.8' ry='6' transform='rotate(38 23 13)' fill='#5fae6c'/><path d='M16 14V21' stroke='#3f8a4e' stroke-width='2' fill='none'/><circle cx='16' cy='14.5' r='2' fill='#e0453a'/><path d='M13 21C10 22 9 26 10 31C8 32 4 34 3 39C5 38 8 36 10 36C10 41 9 47 7 53C10 52 12 48 13 44C14 48 15 52 16 56C17 52 18 48 19 44C20 48 22 52 25 53C23 47 22 41 22 36C24 36 27 38 29 39C28 34 24 32 22 31C23 26 22 22 19 21Z' fill='#ecc98a' stroke='#b8924f' stroke-width='1' stroke-linejoin='round'/><path d='M11 25H21M10.5 28H21.5M10 31H22' stroke='#b8924f' stroke-width='.9' opacity='.7' fill='none'/><path d='M13 46L11 55M19 46L21 55M16 50V57' stroke='#c9a35f' stroke-width='.8' opacity='.8' fill='none'/></symbol></svg><main>
 <header class="hero"><h1>Sâm club 75</h1><div class="gp"><svg viewBox='0 0 32 58' height='46' width='25'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='64' width='35'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg></div></header>
 <p class="sub" id="st">Đang kết nối bàn chung…</p>
-<nav class="quicknav" aria-label="Đi đến mục"><a href="#joinsec">Vào bàn</a><a href="#gamecard">Ghi ván</a><a href="#bonuscard">Khoản thêm</a><a href="#scorecard">Kết sổ</a><a href="#howto">Cách tính & lưu</a></nav>
 <div id="msg" hidden></div>
 <section id="gate" hidden><label class="f" style="margin-top:0">Nhập mã bàn để vào</label><div class="line"><input type="password" id="gp" inputmode="numeric" placeholder="Mã bàn"><button id="gok">Vào</button></div><div id="gerr" class="mut" style="margin-top:8px"></div></section>
 
 <section id="modebox" hidden></section>
-<section id="howto" class="guide"><details><summary>Hướng dẫn nhanh · cách tính điểm và lưu sổ</summary>
-<div class="steps"><div class="step"><b>1 · Vào bàn</b>Nhập tên một lần trên máy này.</div><div class="step"><b>2 · Ghi ván</b>Chọn người thắng, nhập số lá từng người còn lại.</div><div class="step"><b>3 · Chốt ván</b>Kiểm tra phần dự tính rồi bấm nút ghi hai lần để chốt.</div></div>
-<p><b>Tính điểm ván thường:</b> mỗi lá còn lại × điểm mỗi lá; còn đủ 10 lá thì tính điểm cháy. Người thắng nhận tổng điểm người khác trả.</p>
-<p><b>Khoản đặc biệt:</b> chọn loại khoản, người liên quan và số điểm. Báo sâm/ăn trắng: mỗi người còn lại trả mức đã đặt. Sâm bị chặn: người báo trả mức đó × số người trong bàn cho người chặn. Chặt 2 và thối 2 chuyển điểm giữa hai người được chọn.</p>
-<p><b>Sửa ván cuối:</b> dùng “Mở lại ván cuối để sửa”, chỉnh số lá/khoản rồi chốt lại. Trong bàn chung, người thắng ván cần đồng ý nếu người khác xin sửa. “Xóa ván cuối” xóa hẳn ván đó.</p>
-<p><b>Lưu dữ liệu:</b> bàn chung lưu trên máy chủ và tự đồng bộ; trình duyệt giữ bản sao để khôi phục khi máy chủ trống trong vòng 12 giờ. Máy chủ cần ổ lưu trữ bền nếu muốn giữ dữ liệu qua lần khởi động lại. Chế độ một máy lưu trong trình duyệt của máy đó.</p>
-</details></section>
 <section id="joinsec"><div id="joinmsg" class="mut" style="margin-bottom:8px"></div><label class="f" style="margin-top:0">Nhập tên của bạn để vào bàn</label>
 <div class="line"><input type="text" id="nm" placeholder="Tên của bạn" maxlength="20"><button id="join">Vào bàn</button></div></section>
 
-<section id="gamecard"><div class="mut" style="font-weight:700;margin-bottom:6px">Ghi kết quả ván hiện tại</div><div id="game"></div></section>
+<section><div id="game"></div></section>
 <section id="draft"></section>
-<section id="bonuscard"><div class="mut" style="font-weight:700">Ghi khoản đặc biệt</div><div class="mut" style="font-size:14px;margin-top:3px">Dùng khi có báo sâm, chặt 2, thối 2, ăn trắng.</div>
+<section><div class="mut">Báo sâm, cháy, chặt tứ quý, thối 2, ăn trắng</div>
 <div id="bonus"></div></section>
 <section id="pl"></section>
 </section>
@@ -133,7 +109,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 <li>Ăn trắng: bài đẹp ngay khi chia (ví dụ tứ quý 3, 5 đôi, sảnh rồng), thắng luôn không cần đánh.</li>
 </ul><p class="mut" style="font-size:14px">Luật cụ thể khác nhau theo từng bàn nên mọi số điểm đều chỉnh được. Ứng dụng chỉ ghi và cộng trừ số; dùng để đánh bạc ăn thua thật là trái pháp luật, hãy chơi vui.</p></details></section>
 
-<section id="scorecard"><div class="mut" style="font-weight:700">Kết sổ cuối buổi</div><div id="score"></div>
+<section><div class="mut">Kết sổ cuối buổi</div><div id="score"></div>
 <button id="copy" style="margin-top:10px">Sao chép kết sổ để gửi nhóm</button><div id="cpmsg" class="mut"></div>
 <textarea id="cp" hidden readonly></textarea></section>
 
@@ -579,25 +555,11 @@ function subscribe(){
 }
 async function mkDB(){
   const docs={},Ls=[];let own=false,ready=false;
-  let token='';
-  try{
-    let code='';try{code=localStorage.getItem('tien-sam-access-code')||''}catch(e){}
-    for(let i=0;i<3;i++){
-      if(!code)code=prompt('Nhập mã truy cập bàn do chủ bàn cung cấp (ít nhất 8 ký tự):')||'';
-      if(!code)return null;
-      const a=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
-      if(a.ok){token=(await a.json()).token;try{localStorage.setItem('tien-sam-access-code',code)}catch(e){}break}
-      if(a.status===503){msg('Chủ bàn cần đặt biến SAM_ACCESS_CODE trên máy chủ trước khi bật ghi sổ.');return null}
-      try{localStorage.removeItem('tien-sam-access-code')}catch(e){}code='';
-      if(i===2){msg('Mã truy cập không đúng. Tải lại trang để thử lại.');return null}
-      alert('Mã truy cập không đúng. Hãy thử lại.');
-    }
-    const r=await fetch('/api/owner',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({d:DEV})});if(!r.ok)return null;own=(await r.json()).owner
-  }catch(e){return null}
+  try{const r=await fetch('/api/owner',{method:'POST',body:JSON.stringify({d:DEV})});if(!r.ok)return null;own=(await r.json()).owner}catch(e){return null}
   const sD=p=>({exists:p in docs,data:()=>docs[p]}),sC=c=>({docs:Object.keys(docs).filter(k=>k.startsWith(c+'/')).map(k=>({data:()=>docs[k]}))});
   const fire=l=>{try{l.cb(l.c?sC(l.c):sD(l.p))}catch(e){console.error(e)}};
   const hit=p=>Ls.forEach(l=>{if(l.c?p.startsWith(l.c+'/'):l.p==p)fire(l)});
-  const post=(u,o)=>{const go=()=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(o)}).then(r=>{if(r.status>=500)throw 0;if(r.status===401){msg('Phiên ghi sổ hết hạn. Tải lại trang và nhập lại mã truy cập.')}}).catch(()=>setTimeout(go,3000));return go()};
+  const post=(u,o)=>{const go=()=>fetch(u,{method:'POST',body:JSON.stringify(o)}).then(r=>{if(r.status>=500)throw 0}).catch(()=>setTimeout(go,3000));return go()};
   let bkT=0;const bk=()=>{clearTimeout(bkT);bkT=setTimeout(()=>{try{localStorage.setItem('tien-sam-bk',JSON.stringify({t:Date.now(),d:docs}))}catch(e){}},300)};
   let first;const got=new Promise(r=>first=r);
   const es=new EventSource('/api/stream');
