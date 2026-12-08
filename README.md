@@ -7,6 +7,7 @@ Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.js
 - Mỗi máy chỉ vào bàn một lần (máy nhớ tên đã vào).
 - Chế độ thư ký: chủ app (máy mở đầu tiên) chọn "Thư ký ghi"; một máy nhận làm thư ký ghi cho cả bàn, các máy khác chỉ xem. Thư ký thêm đủ người chơi.
 - Các máy tự cập nhật cùng một sổ.
+- Báo sâm thành công phát nhạc pháo ăn mừng; người báo sâm bị chặn, bị chặt 2 hoặc bị cháy sẽ thấy biểu ngữ “Còn thở là còn Gỡ” trên máy đã vào bàn bằng tên của họ.
 
 ## Đưa lên GitHub
 1. Giải nén, tạo repository mới, upload cả 5 tệp (index.html, server.js, package.json, render.yaml, README.md).

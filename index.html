@@ -48,6 +48,13 @@ details li{margin:5px 0;font-size:15px}
 .two{display:flex;gap:10px;margin-bottom:24px}.two button{background:var(--card)}
 textarea{width:100%;height:120px;margin-top:8px}
 #msg{background:#b3261e;color:#fff;border-radius:12px;padding:8px 12px;margin-bottom:12px}
+#comeback[hidden]{display:none}#comeback{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:rgba(8,18,13,.78);backdrop-filter:blur(5px);animation:comeback-in .25s ease-out}
+#comeback .cb-card{position:relative;width:min(100%,440px);overflow:hidden;text-align:center;padding:28px 22px 20px;border:2px solid #f3c85b;border-radius:24px;color:#fff;background:radial-gradient(ellipse at top,#286844,#10271c 74%);box-shadow:0 16px 60px rgba(0,0,0,.55),0 0 36px rgba(243,200,91,.28)}
+#comeback .cb-fire{font-size:36px;line-height:1.1;letter-spacing:8px;animation:cb-pop .8s ease-in-out infinite alternate}
+#comeback strong{display:block;margin:12px 0 8px;color:#ffe17a;font-size:clamp(26px,8vw,38px);line-height:1.15;text-shadow:0 3px 18px rgba(255,190,50,.42)}
+#comeback-note{font-size:17px;font-weight:700}#comeback button{margin-top:18px;max-width:180px;background:#f2c65b;color:#2b2412}
+@keyframes comeback-in{from{opacity:0}to{opacity:1}}@keyframes cb-pop{from{transform:scale(.92)}to{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#comeback,#comeback .cb-fire{animation:none}}
 .locked>*:not(#gate):not(.hero):not(#st){display:none!important}
 
 /* ---- làm đẹp giao diện ---- */
@@ -78,6 +85,11 @@ details[open]>summary{color:var(--ac);margin-bottom:8px}
 #iwbar button.p{font-size:19px;padding:16px;margin-top:0}
 .iw-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,520px);margin:0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);background:var(--card)}
 #iwbar .iw-actions button.p{font-size:16px;line-height:1.25;padding:12px 8px;margin:0;min-height:54px}
+.bonus-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:10px 0 14px}
+.bonus-mode{min-height:48px;background:var(--in);font-size:15px;font-weight:700}
+.bonus-mode.active{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 65%,transparent)}
+#bonuspreview{background:var(--in);border-radius:14px;padding:12px;margin-top:12px}
+#bonuspreview .t{margin:4px 0;padding:7px 10px}
 /* Giao diện điều hướng nhanh và ưu tiên thao tác trên điện thoại */
 main{max-width:760px}
 .hero{height:270px;border-radius:0 0 20px 20px;margin-bottom:10px}
@@ -123,7 +135,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 
 <section id="lockset" hidden></section>
 <section><details><summary>▶ Luật bàn: sửa số điểm từng khoản</summary>
-<div class="g" style="margin-top:12px"><label>Điểm mỗi lá<input type="number" class="w" id="per" inputmode="numeric" min="0"></label><label>Điểm cháy: còn 10 lá<input type="number" class="w" id="chay" inputmode="numeric" min="0"></label></div><div class="row" style="margin-top:12px"><label style="flex:1"><input type="checkbox" id="snd" onchange="try{localStorage.setItem('tien-sam-snd',this.checked?'1':'0')}catch(e){}if(this.checked){unlock();fanfare()}"> Nhạc chiến thắng khi báo sâm thành công</label><button type="button" onclick="unlock();setTimeout(fanfare,50)" style="padding:6px 12px">Nghe thử</button></div><div class="mut" id="sndn" style="font-size:14px;margin:6px 0">Đang dùng nhạc mặc định.</div><div class="row"><input type="file" accept="audio/*" id="sndf" style="flex:1;font-size:14px"><button type="button" id="sndr" style="padding:6px 12px">Nhạc mặc định</button></div><div class="mut" style="font-size:13px">Chọn tệp nhạc có sẵn trong máy bạn; nhạc chỉ lưu trên máy này và phát tối đa 20 giây.</div><div class="g" style="margin-top:12px" id="rules"></div><div id="rcf" style="position:sticky;bottom:10px;z-index:5;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:0 12px 10px;margin-top:10px"></div>
+<div class="g" style="margin-top:12px"><label>Điểm mỗi lá<input type="number" class="w" id="per" inputmode="numeric" min="0"></label><label>Điểm cháy: còn 10 lá<input type="number" class="w" id="chay" inputmode="numeric" min="0"></label></div><div class="row" style="margin-top:12px"><label style="flex:1"><input type="checkbox" id="snd" onchange="try{localStorage.setItem('tien-sam-snd',this.checked?'1':'0')}catch(e){}if(this.checked){unlock();fanfare()}"> Nhạc pháo ăn mừng khi báo sâm thành công</label><button type="button" onclick="unlock();setTimeout(fanfare,50)" style="padding:6px 12px">Nghe thử</button></div><div class="mut" id="sndn" style="font-size:14px;margin:6px 0">Đang dùng nhạc mặc định.</div><div class="row"><input type="file" accept="audio/*" id="sndf" style="flex:1;font-size:14px"><button type="button" id="sndr" style="padding:6px 12px">Nhạc mặc định</button></div><div class="mut" style="font-size:13px">Chọn tệp nhạc có sẵn trong máy bạn; nhạc chỉ lưu trên máy này và phát tối đa 20 giây.</div><div class="g" style="margin-top:12px" id="rules"></div><div id="rcf" style="position:sticky;bottom:10px;z-index:5;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:0 12px 10px;margin-top:10px"></div>
 <p class="mut" style="font-size:14px">Số này tự điền khi thêm khoản; mỗi lần vẫn sửa được.</p></details></section>
 
 <section><details><summary>▶ Tóm tắt luật Sâm lốc</summary><ul>
@@ -149,6 +161,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 
 <div id="iwbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58vh;display:flex;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35)"><div id="iwc" style="max-width:520px;width:100%;margin:0 auto;padding:12px 16px;overflow-y:auto;flex:1 1 auto"></div><div id="iwactions" class="iw-actions"></div></div>
 <div id="sambar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--card);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)"><button class="p" id="samquicklocal" type="button" style="max-width:520px;display:block;margin:0 auto">♠ Báo sâm</button></div>
+<div id="comeback" hidden role="alert" aria-live="assertive" aria-atomic="true"><div class="cb-card"><div class="cb-fire" aria-hidden="true">🎆 💥 🎇</div><strong>Còn thở là còn Gỡ</strong><div id="comeback-note"></div><button id="comeback-close" type="button">Đã hiểu</button></div></div>
 <footer class="ft"><div class="gr"><svg viewBox='0 0 32 58' height='40' width='22'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='44' width='24'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='56' width='31'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='42' width='23'><use href='#gs'/></svg></div><div class="t2">Sâm club 75</div></footer>
 <script>
 const $=s=>document.querySelector(s);
@@ -247,8 +260,9 @@ function rGame(){trackArc();
 function rSamBar(){const b=$('#sambar');if(!b)return;const allowed=!SYNC||(secMode()?isSec():true);b.hidden=!allowed||!$('#iwbar').hidden;if($('#iwbar').hidden)document.body.style.paddingBottom=b.hidden?'':(b.offsetHeight+12)+'px'}
 function rActionView(){const g=$('#gamecard'),b=$('#bonuscard');if(g)g.hidden=actionView=='bonus';if(b)b.hidden=actionView=='game'}
 const ROLE={samok:['Ai báo sâm?'],cay:['Ai báo sâm bị chặn?','Ai chặn sâm?'],trang:['Ai ăn trắng?'],chat:['Ai chặt?','Ai bị chặt 2?'],thoi:['Ai nhận điểm?','Ai bị thối 2?']};
+const BNAME={samok:'Báo sâm',cay:'Sâm bị chặn',chat:'Chặt 2',thoi:'Thối 2',trang:'Ăn trắng'};
 const NOTE={samok:'Mỗi người còn lại trả người báo số điểm này. Ván này không tính lá. Dùng nút cố định để xác nhận, bấm lại để chốt ván.',cay:'Người báo mất số điểm này × tổng số người chơi, người chặn nhận đúng số điểm đó, những người khác không mất gì. Dùng nút cố định để xác nhận, bấm lại để chốt ván.',trang:'Mỗi người còn lại trả người ăn trắng số điểm này.',chat:'Người bị chặt 2 trả riêng người chặt số điểm này, lá vẫn tính cho người thắng ván. Mỗi ván chỉ tính một lần chặt tứ quý; dùng nút cố định để xác nhận hoặc thay khoản cũ.',thoi:'Người bị thối 2 trả người nhận số điểm này.'};
-function samBtnLabel(){const s=armB&&S.draft.some(x=>x.k=='sam');let t='♠ Báo sâm';if(samOpen&&actionView=='bonus')t=s?'✓ Bấm lại để chốt ván':'✓ Xác nhận '+(TYPES[mode]||'khoản này').toLowerCase();document.querySelectorAll('#samquick,#samquicklocal').forEach(b=>b.textContent=t)}
+function samBtnLabel(){const s=armB&&S.draft.some(x=>x.k=='sam');let t='♠ Báo sâm';if(samOpen&&actionView=='bonus')t=s?'✓ Bấm lại để chốt ván':'✓ Xác nhận '+(BNAME[mode]||'khoản này').toLowerCase();document.querySelectorAll('#samquick,#samquicklocal').forEach(b=>b.textContent=t)}
 function rBonus(){
   const P=AP();
   if(P.length<2){$('#bonus').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
@@ -257,9 +271,11 @@ function rBonus(){
   const two=ROLE[mode].length==2,Q=P.filter(p=>p.id!=ba);
   if(two&&!Q.some(p=>p.id==bb))bb=Q[0].id;
   if(bamt==null)bamt=S.rules[mode];
-  const action='<button id="addb" hidden type="button"></button><p class="mut" style="margin:10px 0 0">Dùng nút cố định để xác nhận khoản này.</p>';
-  $('#bonus').innerHTML=`<select id="mode" style="margin:10px 0">${Object.entries(TYPES).filter(([k])=>AL.includes(k)).map(([k,v])=>`<option value="${k}"${k==mode?' selected':''}>${v}</option>`).join('')}</select><label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số điểm</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}">`+action+`<p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;samBtnLabel();
+  const action='<div id="bonuspreview"></div><button id="addb" hidden type="button"></button><p class="mut" style="margin:10px 0 0">Dùng nút cố định để xác nhận khoản này.</p>';
+  const modes='<div class="bonus-modes">'+AL.map(k=>`<button type="button" class="bonus-mode${k==mode?' active':''}" data-bmode="${k}">${BNAME[k]}</button>`).join('')+'</div>';
+  $('#bonus').innerHTML=modes+`<label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số điểm</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}">`+action+`<p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;rBonusPreview();samBtnLabel();
 }
+function rBonusPreview(){const el=$('#bonuspreview');if(!el)return;const P=AP(),aid=+($('#ba')||{}).value,bid=+($('#bb')||{}).value,amt=Math.abs(n(($('#amt')||{}).value??bamt)),a=P.find(p=>p.id==aid),b=P.find(p=>p.id==bid),fmtPts=v=>Math.abs(v).toLocaleString('vi-VN');let rows=[];if(a&&(mode=='samok'||mode=='trang'))rows=P.filter(p=>p.id!=aid).map(p=>`${esc(p.name)} trả ${esc(a.name)} ${fmtPts(amt)} điểm`);else if(a&&b&&mode=='cay')rows=[`${esc(a.name)} trả ${esc(b.name)} ${fmtPts(amt*P.length)} điểm`];else if(a&&b&&(mode=='chat'||mode=='thoi'))rows=[`${esc(b.name)} trả ${esc(a.name)} ${fmtPts(amt)} điểm`];el.innerHTML='<b>Dự tính khoản này</b>'+rows.map(x=>`<div class="t">${x}</div>`).join('')}
 function rRules(){$('#rules').innerHTML=Object.keys(RL).map(k=>`<label>${RL[k]}<input type="number" class="w" data-rule="${k}" inputmode="numeric" min="0" value="${S.rules[k]}"></label>`).join('')}
 function pairs(){
   const m={};
@@ -415,9 +431,11 @@ const T0=Date.now(),seenS=new Set();let AC=null;
 const sndOn=()=>{try{return localStorage.getItem('tien-sam-snd')!='0'}catch(e){return true}};
 let SA=null;
 function mkWav(){
-  const R=22050,L=Math.ceil(R*2.3),b=new Int16Array(L);
-  [[523,0,.18],[659,.18,.18],[784,.36,.18],[1047,.54,.5],[784,1.1,.15],[1047,1.25,.8]].forEach(([f,t,d])=>{const s0=Math.floor(t*R),n=Math.floor((d+.2)*R);
-    for(let i=0;i<n&&s0+i<L;i++){const x=i/R,ph=(x*f)%1,tri=4*Math.abs(ph-.5)-1,env=Math.min(1,x/.02)*Math.exp(-3.5*x/(d+.2));b[s0+i]+=Math.round(tri*env*9000)}});
+  const R=22050,L=Math.ceil(R*4.25),mix=new Float32Array(L),b=new Int16Array(L),notes=[[659,0,.22],[784,.2,.22],[988,.4,.28],[1318,.66,.62],[988,1.28,.18],[1174,1.44,.2],[1568,1.64,.72],[1318,2.35,.2],[1568,2.53,.2],[1976,2.73,.95],[1568,3.65,.18],[1976,3.8,.38]];
+  notes.forEach(([f,t,d])=>{const s0=Math.floor(t*R),n=Math.floor((d+.12)*R);for(let i=0;i<n&&s0+i<L;i++){const x=i/R,ph=(x*f)%1,tri=4*Math.abs(ph-.5)-1,env=Math.min(1,(x-t)/.012)*Math.exp(-4*Math.max(0,x-t)/(d+.12));mix[s0+i]+=tri*env*.19}});
+  let seed=87341;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+  [1.08,2.28,3.42].forEach((t,j)=>{const s0=Math.floor(t*R),n=Math.floor(R*(.48+j*.06));for(let i=0;i<n&&s0+i<L;i++){const x=i/R-t,env=Math.exp(-8*x);const crack=(rnd()*2-1)*.25+Math.sin(2*Math.PI*(1450+j*210)*x)*.12;mix[s0+i]+=crack*env}});
+  for(let i=0;i<L;i++)b[i]=Math.max(-32767,Math.min(32767,Math.round(mix[i]*24000)));
   const v=new DataView(new ArrayBuffer(44+L*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+L*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,L*2,true);
   for(let i=0;i<L;i++)v.setInt16(44+i*2,b[i],true);
@@ -438,12 +456,20 @@ function fanfare(){
 }
 function waFan(){
   if(!AC)return;
-  [[523,0,.18],[659,.18,.18],[784,.36,.18],[1047,.54,.5],[784,1.1,.15],[1047,1.25,.8]].forEach(([f,t,d])=>{
+  [[659,0,.22],[784,.2,.22],[988,.4,.28],[1318,.66,.62],[1174,1.44,.2],[1568,1.64,.72],[1568,2.53,.2],[1976,2.73,.95]].forEach(([f,t,d])=>{
     const o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+t;o.type='triangle';o.frequency.value=f;
-    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.35,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+d+.2);
+    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.28,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+d+.2);
     o.connect(g);g.connect(AC.destination);o.start(a);o.stop(a+d+.25)});
+  [1.08,2.28,3.42].forEach((t,j)=>{const len=Math.floor(AC.sampleRate*.5),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const src=AC.createBufferSource(),filter=AC.createBiquadFilter(),g=AC.createGain(),a=AC.currentTime+t;src.buffer=buf;filter.type='highpass';filter.frequency.value=850;g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(.23,a+.012);g.gain.exponentialRampToValueAtTime(.001,a+.46+j*.04);src.connect(filter);filter.connect(g);g.connect(AC.destination);src.start(a);src.stop(a+.5)});
 }
-function chkSam(){S.draft.forEach(x=>{if(x.ty!='samok')return;const k=x.key+':'+x.ts;if(seenS.has(k))return;seenS.add(k);if(Date.now()-T0>2500)fanfare()})}
+const seenAlerts=new Set();let comebackTimer=0;
+function showComeback(note){const box=$('#comeback');if(!box)return;$('#comeback-note').textContent=note;box.hidden=false;clearTimeout(comebackTimer);comebackTimer=setTimeout(()=>{box.hidden=true},9000)}
+function chkSam(){S.draft.forEach(x=>{const k=x.key+':'+x.ts;
+  if(x.ty=='samok'&&!seenS.has(k)){seenS.add(k);if(+x.ts>=T0)fanfare()}
+  if(!S.me||seenAlerts.has(k+':'+S.me))return;
+  let note='';if(x.ty=='cay'&&+x.a==S.me)note='Bạn vừa bị chặn sâm.';else if(x.ty=='chat'&&+x.b==S.me)note='Bạn vừa bị chặt 2.';else if(x.k=='game'&&(x.ch||[]).some(i=>+i==S.me))note='Bạn vừa bị cháy.';
+  if(note){seenAlerts.add(k+':'+S.me);if(+x.ts>=T0)showComeback(note)}
+})}
 function rDraft(){chkSam();
   const D=S.draft,tl={},wi=(eff(D).find(x=>x.k=='sam'&&x.w)||eff(D).find(x=>x.k=='game'&&x.w)||{}).w;
   eff(D).forEach(x=>Object.entries(x.d).forEach(([i,v])=>tl[i]=(tl[i]||0)+v));
@@ -451,6 +477,7 @@ function rDraft(){chkSam();
 }
 document.addEventListener('click',async e=>{
   const t=e.target,id=t.id;
+  if(id=='comeback-close'){clearTimeout(comebackTimer);$('#comeback').hidden=true;return}
   if(id=='winselected'){ $('#iwc').scrollTop=0;return }
   if(id=='samquick'||id=='samquicklocal'){
     if(AP().length<2){msg('Cần ít nhất 2 người trong bàn để ghi khoản.');actionView='bonus';rActionView();$('#bonuscard').scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -464,6 +491,7 @@ document.addEventListener('click',async e=>{
   }
   if(vo()&&t.closest&&t.closest('.lk'))return;
   if(id=='join')join();
+  else if(t.dataset.bmode){mode=t.dataset.bmode;bamt=null;armB=0;rBonus()}
   else if(t.dataset.md){if(!S.owner||!SYNC)return;w(DB.doc('mode/main').set({m:t.dataset.md}));if(t.dataset.md=='self')w(DB.doc('sec/main').delete())}
   else if(t.dataset.sec){if(!SYNC)return;if(t.dataset.sec=='claim'){if(!S.sec)w(DB.doc('sec/main').set({dev:DEV,ts:Date.now()}))}else if(S.owner||(S.sec&&S.sec.dev===DEV))w(DB.doc('sec/main').delete())}
   else if(t.dataset.leave){const id=+t.dataset.leave;if(cl==id){cl=0;clearTimeout(clT);ST.leave(id)}else{cl=id;clearTimeout(clT);clT=setTimeout(()=>{cl=0;rPl()},5000);rPl()}}
@@ -523,14 +551,14 @@ document.addEventListener('change',e=>{
   else if(t.id=='win'){win=+t.value;winT=true;arm=0;rGame()}
   else if(t.id=='mode'){mode=t.value;bamt=null;rBonus()}
   else if(t.id=='ba'){ba=+t.value;rBonus()}
-  else if(t.id=='bb')bb=+t.value;
+  else if(t.id=='bb'){bb=+t.value;rBonusPreview()}
   else if(t.dataset.ini!==undefined){const p=S.pl.find(q=>q.id==+t.dataset.ini);if(p)ST.setPl({...p,init:Math.round(+t.value)||0})}
   else if(t.dataset.ren!==undefined)ST.rename(+t.dataset.ren,t.value.trim())
   else if(t.id=='per'){PR.per=n(t.value);showPR()}
   else if(t.id=='chay'){PR.cm=n(t.value);showPR()}
   else if(t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}
 });
-document.addEventListener('input',e=>{const t=e.target;if(vo()&&t.closest&&t.closest('.lk'))return;if(t.id=='amt')bamt=n(t.value);if(t.dataset&&t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}if(t.id=='per'){PR.per=n(t.value);showPR()}if(t.id=='chay'){PR.cm=n(t.value);showPR()}if(t.classList.contains('lc')){S.lcv[t.dataset.id]=t.value;save();const u=t.parentNode.querySelector('.u');if(u)u.textContent=n(t.value)>=10?'lá · cháy':'lá'}});
+document.addEventListener('input',e=>{const t=e.target;if(vo()&&t.closest&&t.closest('.lk'))return;if(t.id=='amt'){bamt=n(t.value);rBonusPreview()}if(t.dataset&&t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}if(t.id=='per'){PR.per=n(t.value);showPR()}if(t.id=='chay'){PR.cm=n(t.value);showPR()}if(t.classList.contains('lc')){S.lcv[t.dataset.id]=t.value;save();const u=t.parentNode.querySelector('.u');if(u)u.textContent=n(t.value)>=10?'lá · cháy':'lá'}});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.type=='number')setTimeout(()=>{try{if(document.activeElement===t)t.select()}catch(x){}},0)});
 async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sam|'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'sam|'+s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
 const gotPass=()=>{try{return localStorage.getItem('tien-sam-pass')||''}catch(e){return ''}};
