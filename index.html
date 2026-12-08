@@ -192,9 +192,9 @@ function rPl(){
 
 let LG=null,ARC=[];try{ARC=JSON.parse(sessionStorage.getItem('tien-sam-arc')||'[]')}catch(e){}
 function trackArc(){
-  if(S.rounds.length||S.pl.length){
-    LG=S.rounds.length?{tot:tot(false).map(x=>[x.n,x.v]),rounds:S.rounds.map(r=>({n:r.n,t:r.t,w:r.w?nm(r.w):'',d:Object.entries(r.d).filter(e=>e[1]).map(([k,v])=>[nm(k),v])}))}:null;return}
-  if(LG){ARC.unshift(Object.assign({at:Date.now()},LG));LG=null;try{sessionStorage.setItem('tien-sam-arc',JSON.stringify(ARC))}catch(e){}rArc()}
+  if(S.rounds.length){LG={tot:tot(false).map(x=>[x.n,x.v]),rounds:S.rounds.map(r=>({n:r.n,t:r.t,w:r.w?nm(r.w):'',d:Object.entries(r.d).filter(e=>e[1]).map(([k,v])=>[nm(k),v])}))};return}
+  if(S.pl.length){if(LG&&!LG.z)LG.z=Date.now();return}
+  if(LG){if(!LG.z||Date.now()-LG.z<4000){const o=Object.assign({at:Date.now()},LG);delete o.z;ARC.unshift(o);try{sessionStorage.setItem('tien-sam-arc',JSON.stringify(ARC))}catch(e){}rArc()}LG=null}
 }
 function rArc(){const e=$('#arc');if(!e)return;
   e.innerHTML=ARC.length?ARC.map((a,i)=>'<details style="margin:8px 0"><summary style="font-size:16px">Bàn trước '+(ARC.length-i)+' · '+new Date(a.at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' · '+a.rounds.length+' ván</summary><div style="margin-top:6px">'
@@ -427,7 +427,7 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.leave){const id=+t.dataset.leave;if(cl==id){cl=0;clearTimeout(clT);ST.leave(id)}else{cl=id;clearTimeout(clT);clT=setTimeout(()=>{cl=0;rPl()},5000);rPl()}}
   else if(t.dataset.back)ST.back(+t.dataset.back)
   else if(t.dataset.del)ST.delPl(+t.dataset.del)
-  else if(id=='iwin'){iw=true;rGame()}
+  else if(id=='iwin'){lastN=S.rounds.length;iw=true;rGame()}
   else if(id=='inot'){iw=false;arm=0;rGame()}
   else if(id=='addg'){
     if(arm&&S.draft.some(x=>x.k=='game')){arm=0;clearTimeout(armT);ST.next();return}
@@ -484,11 +484,11 @@ document.addEventListener('change',e=>{
   else if(t.id=='bb')bb=+t.value;
   else if(t.dataset.ini!==undefined){const p=S.pl.find(q=>q.id==+t.dataset.ini);if(p)ST.setPl({...p,init:Math.round(+t.value)||0})}
   else if(t.dataset.ren!==undefined)ST.rename(+t.dataset.ren,t.value.trim())
-  else if(t.id=='per'){S.per=n(t.value);cfgSoon()}
-  else if(t.id=='chay'){S.cm=n(t.value);cfgSoon()}
+  else if(t.id=='per'){PR.per=n(t.value);showPR()}
+  else if(t.id=='chay'){PR.cm=n(t.value);showPR()}
   else if(t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}
 });
-document.addEventListener('input',e=>{const t=e.target;if(vo()&&t.closest&&t.closest('.lk'))return;if(t.id=='amt')bamt=n(t.value);if(t.dataset&&t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}if(t.id=='per'){PR.per=n(t.value);showPR()}if(t.id=='chay'){PR.cm=n(t.value);showPR()}if(t.dataset.rule){S.rules[t.dataset.rule]=n(t.value);cfgSoon()}if(t.classList.contains('lc')){S.lcv[t.dataset.id]=t.value;save();const u=t.parentNode.querySelector('.u');if(u)u.textContent=n(t.value)>=10?'lá · cháy':'lá'}});
+document.addEventListener('input',e=>{const t=e.target;if(vo()&&t.closest&&t.closest('.lk'))return;if(t.id=='amt')bamt=n(t.value);if(t.dataset&&t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}if(t.id=='per'){PR.per=n(t.value);showPR()}if(t.id=='chay'){PR.cm=n(t.value);showPR()}if(t.classList.contains('lc')){S.lcv[t.dataset.id]=t.value;save();const u=t.parentNode.querySelector('.u');if(u)u.textContent=n(t.value)>=10?'lá · cháy':'lá'}});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.type=='number')setTimeout(()=>{try{if(document.activeElement===t)t.select()}catch(x){}},0)});
 async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sam|'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'sam|'+s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
 const gotPass=()=>{try{return localStorage.getItem('tien-sam-pass')||''}catch(e){return ''}};
@@ -539,7 +539,7 @@ function subscribe(){
     S.pl=L;rPl();rScore();rHist();rDraft();rJoin();if(ch){rGame();rBonus()}
   },er);
   DB.collection('draft').onSnapshot(sn=>{S.draft=sn.docs.map(x=>pe(x.data())).sort((a,b)=>a.ts-b.ts);rDraft();lbl()},er);
-  DB.collection('rounds').onSnapshot(sn=>{S.rounds=sn.docs.map(x=>pe(x.data())).sort((a,b)=>a.n-b.n);rPl();rScore();rStats();rHist();rDraft();rReq()},er);
+  DB.collection('rounds').onSnapshot(sn=>{S.rounds=sn.docs.map(x=>pe(x.data())).sort((a,b)=>a.n-b.n);rGame();rPl();rScore();rStats();rHist();rDraft();rReq()},er);
   DB.doc('req/main').onSnapshot(sn=>{S.req=sn.exists?sn.data():null;rReq()},er);
   DB.doc('lock/main').onSnapshot(sn=>{S.lock=sn.exists?sn.data():null;rLock()},er);
   DB.doc('mode/main').onSnapshot(sn=>{S.cfgm=sn.exists?sn.data():null;rMode();rGame();rBonus();rPl();rJoin();rReq();rDraft()},er);
