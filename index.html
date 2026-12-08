@@ -49,6 +49,33 @@ details li{margin:5px 0;font-size:15px}
 textarea{width:100%;height:120px;margin-top:8px}
 #msg{background:#b3261e;color:#fff;border-radius:12px;padding:8px 12px;margin-bottom:12px}
 .locked>*:not(#gate):not(.hero):not(#st){display:none!important}
+
+/* ---- làm đẹp giao diện ---- */
+:root{--gold:#d9b45a}
+section{border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.7);animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}button{transition:none!important}}
+@media(prefers-color-scheme:dark){section{border-color:rgba(255,255,255,.08);box-shadow:0 10px 26px rgba(0,0,0,.45)}}
+.hero{box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.hero h1{font-size:34px;letter-spacing:.5px}
+#st{display:inline-block;background:rgba(0,0,0,.3);padding:5px 14px;border-radius:999px;font-size:14px;margin-bottom:14px}
+button{transition:transform .08s,filter .15s,box-shadow .15s}
+button:active:not(:disabled){transform:scale(.97)}
+button.p,.line button{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));box-shadow:0 4px 12px rgba(0,0,0,.25);font-weight:700;letter-spacing:.2px;border-radius:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,90,.4)}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.pos,.neg{font-weight:700}
+.t{padding:10px 14px;border:0;border-radius:14px;margin:6px 0;background:var(--in)}
+.t b{font-size:18px}
+.h{background:var(--in);border:0;border-radius:14px;padding:10px 14px;margin:10px 0}
+.chip{border:0;background:var(--in);border-radius:14px;padding:8px 12px;margin:8px 0}
+summary{display:flex;align-items:center;gap:6px;font-size:18px}
+details[open]>summary{color:var(--ac);margin-bottom:8px}
+.row{padding:2px 0}.row input{text-align:center;font-weight:700}
+.f{font-size:15px;font-weight:600}
+#msg{border-left:5px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#iwbar{border-top:3px solid var(--gold)}
+#iwbar button.p{font-size:19px;padding:16px;margin-top:0}
 </style></head><body><svg width='0' height='0' style='position:absolute;width:0;height:0;overflow:hidden' aria-hidden='true'><symbol id='gs' viewBox='0 0 32 58'><ellipse cx='16' cy='8' rx='3.2' ry='7' fill='#4f9d5d'/><ellipse cx='9' cy='13' rx='2.8' ry='6' transform='rotate(-38 9 13)' fill='#5fae6c'/><ellipse cx='23' cy='13' rx='2.8' ry='6' transform='rotate(38 23 13)' fill='#5fae6c'/><path d='M16 14V21' stroke='#3f8a4e' stroke-width='2' fill='none'/><circle cx='16' cy='14.5' r='2' fill='#e0453a'/><path d='M13 21C10 22 9 26 10 31C8 32 4 34 3 39C5 38 8 36 10 36C10 41 9 47 7 53C10 52 12 48 13 44C14 48 15 52 16 56C17 52 18 48 19 44C20 48 22 52 25 53C23 47 22 41 22 36C24 36 27 38 29 39C28 34 24 32 22 31C23 26 22 22 19 21Z' fill='#ecc98a' stroke='#b8924f' stroke-width='1' stroke-linejoin='round'/><path d='M11 25H21M10.5 28H21.5M10 31H22' stroke='#b8924f' stroke-width='.9' opacity='.7' fill='none'/><path d='M13 46L11 55M19 46L21 55M16 50V57' stroke='#c9a35f' stroke-width='.8' opacity='.8' fill='none'/></symbol></svg><main>
 <header class="hero"><h1>Sâm club 75</h1><div class="gp"><svg viewBox='0 0 32 58' height='46' width='25'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='64' width='35'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg></div></header>
 <p class="sub" id="st">Đang kết nối bàn chung…</p>
@@ -94,6 +121,7 @@ textarea{width:100%;height:120px;margin-top:8px}
 <div class="two" style="margin-bottom:10px"><button id="reopen">Mở lại ván cuối để sửa</button></div>
 <div class="two"><button id="undo">Xóa ván cuối</button><button id="reset">Chơi lại từ đầu</button></div>
 
+<div id="iwbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58vh;overflow-y:auto;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35)"><div id="iwc" style="max-width:520px;margin:0 auto;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))"></div></div>
 <footer class="ft"><div class="gr"><svg viewBox='0 0 32 58' height='40' width='22'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='44' width='24'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='56' width='31'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='42' width='23'><use href='#gs'/></svg></div><div class="t2">Sâm club 75</div></footer>
 <script>
 const $=s=>document.querySelector(s);
@@ -110,7 +138,7 @@ const vo=()=>secMode()&&!isSec();
 const joinedId=()=>{try{return +localStorage.getItem('tien-sam-joined')||0}catch(e){return 0}};
 const joinedOK=()=>{const j=joinedId();return !!j&&S.pl.some(p=>p.id==j)};
 const who=()=>secMode()?'Thư ký':(S.me?nm(S.me):'Một người');
-function applyVO(){const v=vo();['#joinsec','#pl','#game','#bonus','#draft','#rules','#per','#chay','#reopen','#undo'].forEach(q=>{const e=$(q);if(e)e.classList.toggle('lk',v)})}
+function applyVO(){const v=vo();['#joinsec','#pl','#game','#iwbar','#bonus','#draft','#rules','#per','#chay','#reopen','#undo'].forEach(q=>{const e=$(q);if(e)e.classList.toggle('lk',v)})}
 function rJoin(){
   const jm=$('#joinmsg'),f=$('#nm'),b=$('#join');let off=false,t='';
   if(secMode()){if(!isSec()){off=true;t='Chế độ thư ký: chỉ thư ký thêm người chơi.'}else t='Bạn là thư ký: thêm tên từng người chơi vào bàn.'}
@@ -174,17 +202,20 @@ function rArc(){const e=$('#arc');if(!e)return;
     +'<details style="margin-top:6px"><summary style="font-size:15px">Xem từng ván</summary>'+a.rounds.map(r=>'<div class="h"><b>Ván '+r.n+'</b>'+(r.w?' · Thắng: <b>'+esc(r.w)+'</b>':'')+'<br>'+esc(r.t||'')+'<small>'+r.d.map(([n,v])=>esc(n)+' '+fmt(v)).join(' · ')+'</small></div>').join('')+'</details></div></details>').join(''):'<div class="mut">Chưa có bàn nào được lưu.</div>'}
 function rGame(){trackArc();
   const P=AP();
-  if(P.length<2){$('#game').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
+  const bar=$('#iwbar'),gs=$('#game').parentElement,showBar=v=>{bar.hidden=!v;document.body.style.paddingBottom=v?(bar.offsetHeight+16)+'px':''};
+  if(P.length<2){gs.hidden=false;showBar(false);$('#game').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
   const BTN=SYNC&&!secMode();
+  if(!BTN){gs.hidden=false;showBar(false)}
   if(BTN){
     if(lastN!==S.rounds.length){iw=false;lastN=S.rounds.length}
-    if(!P.some(p=>p.id==S.me)){$('#game').innerHTML='<div class="c">Máy này chưa vào bàn. Nhập tên để vào bàn rồi mới ghi được ván.</div>';return}
+    if(!P.some(p=>p.id==S.me)){gs.hidden=false;showBar(false);$('#game').innerHTML='<div class="c">Máy này chưa vào bàn. Nhập tên để vào bàn rồi mới ghi được ván.</div>';return}
     win=S.me;
-    if(!iw){$('#game').innerHTML='<button class="p" id="iwin">🏆 Tôi thắng ván này</button><div class="mut" style="margin-top:8px">Máy của người thắng tự bấm nút này, rồi điền số lá của những người còn lại.</div>';return}
+    if(!iw){gs.hidden=true;$('#iwc').innerHTML='<button class="p" id="iwin" style="width:100%">🏆 Tôi thắng ván này</button><div class="mut" style="margin-top:6px;font-size:13px">Máy của người thắng bấm nút này rồi điền số lá của những người còn lại.</div>';showBar(true);return}
   }
   if(!P.some(p=>p.id==win))win=P.some(p=>p.id==S.me)?S.me:P[0].id;
   const NL=SYNC&&(secMode()?!isSec():S.me!=win);
-  $('#game').innerHTML=(BTN?'<div class="row" style="border:0"><b>🏆 Bạn thắng ván này</b><button type="button" id="inot" style="padding:6px 12px">Không phải</button></div>':`<label class="f" style="margin-top:0">Ai thắng ván này?</label><select id="win">${opt(P,win)}</select>`)+`<label class="f">Mỗi người còn lại thua bao nhiêu lá?</label>${NL?(secMode()?`<div class="mut" style="margin-bottom:8px">Chế độ thư ký: chỉ thư ký mới điền được số lá.</div>`:`<div class="mut" style="margin-bottom:8px">Chỉ <b>${esc(nm(win))}</b> (người thắng) mới điền được số lá. Nếu máy này thắng, hãy chọn tên mình ở ô “Ai thắng ván này?”. ${S.me?'Máy này đang là '+esc(nm(S.me))+'.':'Máy này chưa vào bàn.'}</div>`):''}`+P.filter(p=>p.id!=win).map(p=>`<div class="row"><span>${esc(p.name)}</span><input type="number" class="lc" data-id="${p.id}" min="0" max="10" inputmode="numeric" placeholder="0" value="${S.lcv[p.id]||''}"${NL?' disabled':''}><span class="mut u" style="flex:0;white-space:nowrap">${n(S.lcv[p.id])>=10?'lá · cháy':'lá'}</span></div>`).join('')+'<button class="p" id="addg"'+(NL?' disabled':'')+'>'+gl()+'</button>';
+  const HT=(BTN?'<div class="row" style="border:0"><b>🏆 Bạn thắng ván này</b><button type="button" id="inot" style="padding:6px 12px">Không phải</button></div>':`<label class="f" style="margin-top:0">Ai thắng ván này?</label><select id="win">${opt(P,win)}</select>`)+`<label class="f">Mỗi người còn lại thua bao nhiêu lá?</label>${NL?(secMode()?`<div class="mut" style="margin-bottom:8px">Chế độ thư ký: chỉ thư ký mới điền được số lá.</div>`:`<div class="mut" style="margin-bottom:8px">Chỉ <b>${esc(nm(win))}</b> (người thắng) mới điền được số lá. Nếu máy này thắng, hãy chọn tên mình ở ô “Ai thắng ván này?”. ${S.me?'Máy này đang là '+esc(nm(S.me))+'.':'Máy này chưa vào bàn.'}</div>`):''}`+P.filter(p=>p.id!=win).map(p=>`<div class="row"><span>${esc(p.name)}</span><input type="number" class="lc" data-id="${p.id}" min="0" max="10" inputmode="numeric" placeholder="0" value="${S.lcv[p.id]||''}"${NL?' disabled':''}><span class="mut u" style="flex:0;white-space:nowrap">${n(S.lcv[p.id])>=10?'lá · cháy':'lá'}</span></div>`).join('')+'<button class="p" id="addg"'+(NL?' disabled':'')+'>'+gl()+'</button>';
+  if(BTN){gs.hidden=true;$('#game').innerHTML='';$('#iwc').innerHTML=HT;showBar(true)}else $('#game').innerHTML=HT;
 }
 const ROLE={samok:['Ai báo sâm?'],cay:['Ai báo sâm bị chặn?','Ai chặn sâm?'],trang:['Ai ăn trắng?'],chat:['Ai chặt?','Ai bị chặt 2?'],thoi:['Ai nhận điểm?','Ai bị thối 2?']};
 const NOTE={samok:'Mỗi người còn lại trả người báo số điểm này. Ván này không tính lá. Bấm “Thêm khoản này” hai lần để qua ván khác.',cay:'Người báo mất số điểm này × tổng số người chơi, người chặn nhận đúng số điểm đó, những người khác không mất gì. Ván này không tính lá. Bấm “Thêm khoản này” hai lần để qua ván khác.',trang:'Mỗi người còn lại trả người ăn trắng số điểm này.',chat:'Người bị chặt 2 trả riêng người chặt số điểm này, lá vẫn tính cho người thắng ván. Mỗi ván chỉ tính một lần chặt tứ quý, bấm lại sẽ thay khoản cũ.',thoi:'Người bị thối 2 trả người nhận số điểm này.'};
