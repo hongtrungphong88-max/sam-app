@@ -52,6 +52,7 @@ textarea{width:100%;height:120px;margin-top:8px}
 #comeback .cb-card{position:relative;width:min(100%,440px);overflow:hidden;text-align:center;padding:28px 22px 20px;border:2px solid #f3c85b;border-radius:24px;color:#fff;background:radial-gradient(ellipse at top,#286844,#10271c 74%);box-shadow:0 16px 60px rgba(0,0,0,.55),0 0 36px rgba(243,200,91,.28)}
 #comeback .cb-fire{font-size:36px;line-height:1.1;letter-spacing:8px;animation:cb-pop .8s ease-in-out infinite alternate}
 #comeback .cb-fire.chicken{font-size:88px;letter-spacing:0;line-height:1}
+#comeback .cb-fire.ginseng{letter-spacing:0;line-height:1}#comeback .cb-fire.ginseng svg{display:block;width:min(220px,70vw);height:auto;margin:0 auto;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35))}
 #comeback strong{display:block;margin:12px 0 8px;color:#ffe17a;font-size:clamp(26px,8vw,38px);line-height:1.15;text-shadow:0 3px 18px rgba(255,190,50,.42)}
 #comeback-note{font-size:17px;font-weight:700}#comeback button{margin-top:18px;max-width:180px;background:#f2c65b;color:#2b2412}
 @keyframes comeback-in{from{opacity:0}to{opacity:1}}@keyframes cb-pop{from{transform:scale(.92)}to{transform:scale(1.08)}}
@@ -139,7 +140,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 
 <section id="lockset" hidden></section>
 <section><details><summary>▶ Luật bàn: sửa số điểm từng khoản</summary>
-<div class="g" style="margin-top:12px"><label>Điểm mỗi lá<input type="number" class="w" id="per" inputmode="numeric" min="0"></label><label>Điểm cháy: còn 10 lá<input type="number" class="w" id="chay" inputmode="numeric" min="0"></label></div><div class="row" style="margin-top:12px"><label style="flex:1"><input type="checkbox" id="snd" onchange="try{localStorage.setItem('tien-sam-snd',this.checked?'1':'0')}catch(e){}if(this.checked){unlock();fanfare()}"> Nhạc pháo ăn mừng khi báo sâm thành công</label><button type="button" onclick="unlock();setTimeout(fanfare,50)" style="padding:6px 12px">Nghe thử</button></div><div class="mut" id="sndn" style="font-size:14px;margin:6px 0">Đang dùng nhạc mặc định.</div><div class="row"><input type="file" accept="audio/*" id="sndf" style="flex:1;font-size:14px"><button type="button" id="sndr" style="padding:6px 12px">Nhạc mặc định</button></div><div class="mut" style="font-size:13px">Chọn tệp nhạc có sẵn trong máy bạn; nhạc chỉ lưu trên máy này và phát tối đa 20 giây.</div><div class="g" style="margin-top:12px" id="rules"></div><div id="rcf" style="position:sticky;bottom:10px;z-index:5;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:0 12px 10px;margin-top:10px"></div>
+<div class="g" style="margin-top:12px"><label>Điểm mỗi lá<input type="number" class="w" id="per" inputmode="numeric" min="0"></label><label>Điểm cháy: còn 10 lá<input type="number" class="w" id="chay" inputmode="numeric" min="0"></label></div><div class="g" style="margin-top:12px" id="rules"></div><div id="rcf" style="position:sticky;bottom:10px;z-index:5;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:0 12px 10px;margin-top:10px"></div>
 <p class="mut" style="font-size:14px">Số này tự điền khi thêm khoản; mỗi lần vẫn sửa được.</p></details></section>
 
 <section><details><summary>▶ Tóm tắt luật Sâm lốc</summary><ul>
@@ -161,7 +162,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 
 <div id="iwbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58vh;display:flex;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35)"><div id="iwc" style="max-width:520px;width:100%;margin:0 auto;padding:12px 16px;overflow-y:auto;flex:1 1 auto"></div><div id="iwactions" class="iw-actions"></div></div>
 <div id="sambar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--card);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)"><button class="p" id="samquicklocal" type="button" style="max-width:520px;display:block;margin:0 auto">♠ Báo sâm</button></div>
-<div id="comeback" hidden role="alert" aria-live="assertive" aria-atomic="true"><div class="cb-card"><div class="cb-fire" id="comeback-art" aria-hidden="true">🎆 💥 🎇</div><strong id="comeback-title">Còn thở là còn Gỡ</strong><div id="comeback-note"></div><button id="comeback-close" type="button">Đã hiểu</button></div></div>
+<div id="comeback" hidden role="alert" aria-live="assertive" aria-atomic="true"><div class="cb-card"><div class="cb-fire" id="comeback-art" aria-hidden="true"></div><strong id="comeback-title">Còn thở là còn Gỡ</strong><div id="comeback-note"></div><button id="comeback-close" type="button">Đã hiểu</button></div></div>
 <footer class="ft"><div class="gr"><svg viewBox='0 0 32 58' height='40' width='22'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='44' width='24'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='56' width='31'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='42' width='23'><use href='#gs'/></svg></div><div class="t2">Sâm club 75</div></footer>
 <script>
 const $=s=>document.querySelector(s);
@@ -429,9 +430,7 @@ function push(t,d,k,f,tr,wn,ex){
   lastT=now;
   ST.setDraft({...(ex||{}),key,t,d,k,f:!!f,tr,ts:now,w:wn||0});
 }
-const T0=Date.now(),seenS=new Set();let AC=null;
-const sndOn=()=>{try{return localStorage.getItem('tien-sam-snd')!='0'}catch(e){return true}};
-let SA=null;
+const T0=Date.now();
 const ROUND_TRACKS=[{name:'Đường Đến Ngày Vinh Quang',url:'music/duong-den-ngay-vinh-quang.mp3'},{name:'Lưu Niên',url:'music/luu-nien.mp3'},{name:'Không Môn Đăng Hộ Đối Remix',url:'music/khong-mon-dang-ho-doi-remix.mp3'}];let roundMusicOn=(()=>{try{return localStorage.getItem('tien-sam-round-music')!=='0'}catch(e){return true}})(),roundMusicStarted=false,roundTrackIndex=0,roundLoadedIndex=-1,roundFadeTimer=0;const roundAudio=$('#roundmusic');
 function roundMusicStatus(s){$('#musicStatus').textContent=s}
 function syncMusicButton(){if($('#musicToggle'))$('#musicToggle').textContent=roundMusicOn?'♫ Tắt nhạc':'♫ Bật nhạc'}
@@ -443,48 +442,10 @@ function toggleRoundMusic(){roundMusicOn=!roundMusicOn;try{localStorage.setItem(
 function nextRoundTrack(){roundTrackIndex=(roundTrackIndex+1)%ROUND_TRACKS.length;roundLoadedIndex=-1;loadRoundTrack();if(roundMusicOn&&!S.draft.length)playRoundMusic();else roundMusicStatus('Bài đã đổi sang: '+ROUND_TRACKS[roundTrackIndex].name)}
 function autoStartRoundMusic(e){if(!roundMusicOn||roundMusicStarted||document.querySelector('main').classList.contains('locked'))return;if(e.target.closest&&e.target.closest('#musicToggle'))return;roundMusicStarted=true;playRoundMusic()}
 syncMusicButton();roundAudio.addEventListener('ended',()=>{if(roundMusicOn&&!S.draft.length)nextRoundTrack()});roundAudio.addEventListener('error',()=>roundMusicStatus('Không tải được bài nhạc. Hãy kiểm tra kết nối mạng.'));$('#musicVolume').addEventListener('input',e=>{roundAudio.volume=(+e.target.value||0)/100;try{localStorage.setItem('tien-sam-round-volume',e.target.value)}catch(x){}});try{const v=localStorage.getItem('tien-sam-round-volume');if(v!==null){$('#musicVolume').value=v;roundAudio.volume=+v/100}}catch(e){}
-function mkWav(){
-  const R=22050,L=Math.ceil(R*4.25),mix=new Float32Array(L),b=new Int16Array(L),notes=[[659,0,.22],[784,.2,.22],[988,.4,.28],[1318,.66,.62],[988,1.28,.18],[1174,1.44,.2],[1568,1.64,.72],[1318,2.35,.2],[1568,2.53,.2],[1976,2.73,.95],[1568,3.65,.18],[1976,3.8,.38]];
-  notes.forEach(([f,t,d])=>{const s0=Math.floor(t*R),n=Math.floor((d+.12)*R);for(let i=0;i<n&&s0+i<L;i++){const x=i/R,ph=(x*f)%1,tri=4*Math.abs(ph-.5)-1,env=Math.min(1,(x-t)/.012)*Math.exp(-4*Math.max(0,x-t)/(d+.12));mix[s0+i]+=tri*env*.19}});
-  let seed=87341;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
-  [1.08,2.28,3.42].forEach((t,j)=>{const s0=Math.floor(t*R),n=Math.floor(R*(.48+j*.06));for(let i=0;i<n&&s0+i<L;i++){const x=i/R-t,env=Math.exp(-8*x);const crack=(rnd()*2-1)*.25+Math.sin(2*Math.PI*(1450+j*210)*x)*.12;mix[s0+i]+=crack*env}});
-  for(let i=0;i<L;i++)b[i]=Math.max(-32767,Math.min(32767,Math.round(mix[i]*24000)));
-  const v=new DataView(new ArrayBuffer(44+L*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
-  w(0,'RIFF');v.setUint32(4,36+L*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,R,true);v.setUint32(28,R*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,L*2,true);
-  for(let i=0;i<L;i++)v.setInt16(44+i*2,b[i],true);
-  let bin='';const u=new Uint8Array(v.buffer);for(let i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
-  return 'data:audio/wav;base64,'+btoa(bin);
-}
-function unlock(){
-  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  try{if(!SA){SA=new Audio(mkWav());SA.preload='auto'}if(!SA.dataset.ok){SA.dataset.ok=1;SA.muted=true;const q=SA.play();if(q&&q.then)q.then(()=>{SA.pause();SA.currentTime=0;SA.muted=false}).catch(()=>{SA.muted=false})}}catch(e){}
-  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){}
-}
-['click','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,autoStartRoundMusic,{passive:true}));
-let stT=0;
-function fanfare(){
-  if(!sndOn())return;
-  try{if(SA){SA.muted=false;SA.currentTime=0;clearTimeout(stT);stT=setTimeout(()=>{try{SA.pause()}catch(e){}},20000);const q=SA.play();if(q&&q.catch)q.catch(waFan);return}}catch(e){}
-  waFan();
-}
-function waFan(){
-  if(!AC)return;
-  [[659,0,.22],[784,.2,.22],[988,.4,.28],[1318,.66,.62],[1174,1.44,.2],[1568,1.64,.72],[1568,2.53,.2],[1976,2.73,.95]].forEach(([f,t,d])=>{
-    const o=AC.createOscillator(),g=AC.createGain(),a=AC.currentTime+t;o.type='triangle';o.frequency.value=f;
-    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(.28,a+.02);g.gain.exponentialRampToValueAtTime(.001,a+d+.2);
-    o.connect(g);g.connect(AC.destination);o.start(a);o.stop(a+d+.25)});
-  [1.08,2.28,3.42].forEach((t,j)=>{const len=Math.floor(AC.sampleRate*.5),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const src=AC.createBufferSource(),filter=AC.createBiquadFilter(),g=AC.createGain(),a=AC.currentTime+t;src.buffer=buf;filter.type='highpass';filter.frequency.value=850;g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(.23,a+.012);g.gain.exponentialRampToValueAtTime(.001,a+.46+j*.04);src.connect(filter);filter.connect(g);g.connect(AC.destination);src.start(a);src.stop(a+.5)});
-}
 const seenAlerts=new Set();let comebackTimer=0;
-function showComeback(note,chicken=false){const box=$('#comeback');if(!box)return;$('#comeback-title').textContent=chicken?'Con Gà':'Còn thở là còn Gỡ';const art=$('#comeback-art');art.textContent=chicken?'🐔':'🎆 💥 🎇';art.classList.toggle('chicken',chicken);$('#comeback-note').textContent=note;box.hidden=false;clearTimeout(comebackTimer);comebackTimer=setTimeout(()=>{box.hidden=true},9000)}
-function chkSam(){S.draft.forEach(x=>{const k=x.key+':'+x.ts;
-  if(x.ty=='samok'&&!seenS.has(k)){seenS.add(k);if(+x.ts>=T0)fanfare()}
-  if(!S.me||seenAlerts.has(k+':'+S.me))return;
-  let note='',chicken=false;const lc=Number(x.lc&&x.lc[S.me]);if(x.ty=='cay'&&+x.a==S.me)note='Bạn vừa bị chặn sâm.';else if(x.ty=='samok'&&+x.a!=S.me&&Number(x.d&&x.d[S.me])<0)note='Bạn vừa bị báo sâm thành công và mất điểm.';else if(x.ty=='chat'&&+x.b==S.me)note='Bạn vừa bị chặt 2.';else if(x.k=='game'&&!dead(S.draft,x)&&lc>=7&&lc<=9){note='Bạn còn '+lc+' lá trong ván này.';chicken=true}else if(x.k=='game'&&(x.ch||[]).some(i=>+i==S.me))note='Bạn vừa bị cháy.';
-  if(note){seenAlerts.add(k+':'+S.me);if(+x.ts>=T0)showComeback(note,chicken)}
-})}
-function rDraft(){chkSam();updateRoundMusic();
+function showComeback(note,chicken=false,samSuccess=false){const box=$('#comeback');if(!box)return;$('#comeback-title').textContent=samSuccess?'Đào sâm thành công':(chicken?'Con Gà':'Còn thở là còn Gỡ');const art=$('#comeback-art');art.innerHTML=samSuccess?'<svg viewBox="0 0 180 110" role="img" aria-label="Ba củ sâm"><g fill="none" stroke="#f1d18a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M90 43 C87 59 85 73 78 86 C74 93 74 99 78 103 M90 59 C97 72 99 82 96 91 C94 97 96 102 100 105 M83 70 C76 77 70 82 69 91 M99 75 C106 81 111 87 111 95"/><path d="M90 42 C80 34 76 27 78 19 C88 22 93 29 90 42Z M90 42 C94 30 101 26 109 28 C107 37 100 42 90 42Z M88 40 C77 41 69 37 67 30 C77 26 85 31 88 40Z" fill="#77b55d" stroke="#a9d77e" stroke-width="3"/><path d="M90 47 L89 59 M90 47 C86 50 82 51 78 50 M91 49 C95 52 100 53 104 52" stroke="#9ccc74" stroke-width="3"/></g></svg>':(chicken?'🐔':'');art.classList.toggle('chicken',chicken);art.classList.toggle('ginseng',samSuccess);$('#comeback-note').textContent=note;box.hidden=false;clearTimeout(comebackTimer);comebackTimer=setTimeout(()=>{box.hidden=true},9000)}
+function chkSam(){S.draft.forEach(x=>{const k=x.key+':'+x.ts;if(!S.me||seenAlerts.has(k+':'+S.me))return;let note='',chicken=false,samSuccess=false;const lc=Number(x.lc&&x.lc[S.me]);if(x.ty=='samok'&&+x.a==S.me){note='Bạn đã báo sâm thành công.';samSuccess=true}else if(x.ty=='cay'&&+x.a==S.me)note='Bạn vừa bị chặn sâm.';else if(x.ty=='samok'&&+x.a!=S.me&&Number(x.d&&x.d[S.me])<0)note='Bạn vừa bị báo sâm thành công và mất điểm.';else if(x.ty=='chat'&&+x.b==S.me)note='Bạn vừa bị chặt 2.';else if(x.k=='game'&&!dead(S.draft,x)&&lc>=7&&lc<=9){note='Bạn còn '+lc+' lá trong ván này.';chicken=true}else if(x.k=='game'&&(x.ch||[]).some(i=>+i==S.me))note='Bạn vừa bị cháy.';if(note){seenAlerts.add(k+':'+S.me);if(+x.ts>=T0)showComeback(note,chicken,samSuccess)}})}function rDraft(){chkSam();updateRoundMusic();
   const D=S.draft,tl={},wi=(eff(D).find(x=>x.k=='sam'&&x.w)||eff(D).find(x=>x.k=='game'&&x.w)||{}).w;
   eff(D).forEach(x=>Object.entries(x.d).forEach(([i,v])=>tl[i]=(tl[i]||0)+v));
   $('#draft').innerHTML=`<div class="mut">Ván ${S.rounds.length+1} · ${wi?'Người thắng: <b>'+esc(nm(wi))+'</b>':'chưa ghi người thắng'} (chưa tính vào dư nợ)</div>`+(D.length?D.map(x=>`<div class="h"><button data-ud="${x.key}" style="float:right;padding:2px 10px" aria-label="Bỏ khoản này">×</button>${esc(x.t)}${dead(D,x)?' <i class="mut">(không tính vì đã báo sâm)</i>':''}<small>${detail(x)}</small></div>`).join('')+'<div class="f">Dự tính ván này (chưa cộng vào tổng):</div>'+Object.entries(tl).filter(e=>e[1]).map(([id,v])=>`<div class="t"><span>${esc(nm(id))}</span><b class="${cls(v)}">${fmt(v)}</b></div>`).join(''):'<div class="c">Chưa ghi gì trong ván này.</div>')+(D.some(x=>x.k=='game')?'<div class="mut" style="font-size:13px;margin-top:8px">Bấm nút ghi kết quả ván hai lần để qua ván khác.</div>':'');
@@ -679,13 +640,7 @@ async function mkDB(){
     user:{isOwner:async()=>own,can:async()=>true}
   };
 }
-$('#snd').checked=sndOn();
-function idb(mode,fn){return new Promise((res,rej)=>{const r=indexedDB.open('tien-sam-snd',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{const t=r.result.transaction('f',mode),o=fn(t.objectStore('f'));t.oncomplete=()=>res(o&&o.result);t.onerror=()=>rej(t.error)};r.onerror=()=>rej(r.error)})}
-async function loadCustom(){try{const b=await idb('readonly',x=>x.get('mine'));if(b){SA=new Audio(URL.createObjectURL(b));SA.preload='auto';$('#sndn').textContent='Đang dùng nhạc: '+(b.name||'của bạn')}}catch(e){}}
-$('#sndf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
-  try{await idb('readwrite',x=>x.put(f,'mine'));SA=new Audio(URL.createObjectURL(f));$('#sndn').textContent='Đang dùng nhạc: '+f.name;unlock();setTimeout(fanfare,100)}catch(x){$('#sndn').textContent='Không lưu được tệp này trên máy.'}});
-$('#sndr').addEventListener('click',async()=>{try{await idb('readwrite',x=>x.delete('mine'))}catch(e){}SA=null;$('#sndf').value='';$('#sndn').textContent='Đang dùng nhạc mặc định.';unlock()});
-loadCustom();
+
 (async()=>{
   const L=lload();if(L)S=L;S.me=meLoad();S.req=null;
   all();
