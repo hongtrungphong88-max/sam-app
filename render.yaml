@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: tien-sam
+    runtime: node
+    plan: free
+    buildCommand: echo ok
+    startCommand: node server.js
