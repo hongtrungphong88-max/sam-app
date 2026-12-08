@@ -58,29 +58,29 @@ textarea{width:100%;height:120px;margin-top:8px}
 <section id="modebox" hidden></section>
 <section id="joinsec"><div id="joinmsg" class="mut" style="margin-bottom:8px"></div><label class="f" style="margin-top:0">Nhập tên của bạn để vào bàn</label>
 <div class="line"><input type="text" id="nm" placeholder="Tên của bạn" maxlength="20"><button id="join">Vào bàn</button></div></section>
-<section id="pl"></section>
 
+<section><div id="game"></div></section>
 <section id="draft"></section>
 <section><div class="mut">Báo sâm, cháy, chặt tứ quý, thối 2, ăn trắng</div>
 <div id="bonus"></div></section>
-<section><div id="game"></div>
+<section id="pl"></section>
 </section>
 
 
 
 <section id="lockset" hidden></section>
-<section><details><summary>▶ Luật bàn: sửa số tiền từng khoản</summary>
-<div class="g" style="margin-top:12px"><label>Tiền mỗi lá (điểm)<input type="number" class="w" id="per" inputmode="numeric" min="0"></label><label>Tiền cháy: còn 10 lá (điểm)<input type="number" class="w" id="chay" inputmode="numeric" min="0"></label></div><div class="row" style="margin-top:12px"><label style="flex:1"><input type="checkbox" id="snd" onchange="try{localStorage.setItem('tien-sam-snd',this.checked?'1':'0')}catch(e){}if(this.checked){unlock();fanfare()}"> Nhạc chiến thắng khi báo sâm thành công</label><button type="button" onclick="unlock();setTimeout(fanfare,50)" style="padding:6px 12px">Nghe thử</button></div><div class="mut" id="sndn" style="font-size:14px;margin:6px 0">Đang dùng nhạc mặc định.</div><div class="row"><input type="file" accept="audio/*" id="sndf" style="flex:1;font-size:14px"><button type="button" id="sndr" style="padding:6px 12px">Nhạc mặc định</button></div><div class="mut" style="font-size:13px">Chọn tệp nhạc có sẵn trong máy bạn; nhạc chỉ lưu trên máy này và phát tối đa 20 giây.</div><div class="g" style="margin-top:12px" id="rules"></div>
+<section><details><summary>▶ Luật bàn: sửa số điểm từng khoản</summary>
+<div class="g" style="margin-top:12px"><label>Điểm mỗi lá<input type="number" class="w" id="per" inputmode="numeric" min="0"></label><label>Điểm cháy: còn 10 lá<input type="number" class="w" id="chay" inputmode="numeric" min="0"></label></div><div class="row" style="margin-top:12px"><label style="flex:1"><input type="checkbox" id="snd" onchange="try{localStorage.setItem('tien-sam-snd',this.checked?'1':'0')}catch(e){}if(this.checked){unlock();fanfare()}"> Nhạc chiến thắng khi báo sâm thành công</label><button type="button" onclick="unlock();setTimeout(fanfare,50)" style="padding:6px 12px">Nghe thử</button></div><div class="mut" id="sndn" style="font-size:14px;margin:6px 0">Đang dùng nhạc mặc định.</div><div class="row"><input type="file" accept="audio/*" id="sndf" style="flex:1;font-size:14px"><button type="button" id="sndr" style="padding:6px 12px">Nhạc mặc định</button></div><div class="mut" style="font-size:13px">Chọn tệp nhạc có sẵn trong máy bạn; nhạc chỉ lưu trên máy này và phát tối đa 20 giây.</div><div class="g" style="margin-top:12px" id="rules"></div><div id="rcf" style="position:sticky;bottom:10px;z-index:5;background:var(--card);border:2px solid var(--ac);border-radius:14px;padding:0 12px 10px;margin-top:10px"></div>
 <p class="mut" style="font-size:14px">Số này tự điền khi thêm khoản; mỗi lần vẫn sửa được.</p></details></section>
 
 <section><details><summary>▶ Tóm tắt luật Sâm lốc</summary><ul>
 <li>2–5 người, bộ bài Tây 52 lá, mỗi người 10 lá. Thứ tự: 3 &lt; 4 &lt; … &lt; K &lt; A &lt; 2 (2 là “heo”).</li>
 <li>Đánh lẻ, đôi, ba, tứ quý hoặc sảnh từ 3 lá (sảnh không có 2). Người sau đánh cùng loại và lớn hơn, hoặc bỏ lượt.</li>
 <li>Tứ quý (hoặc 3 đôi thông, tuỳ bàn) chặt được heo.</li>
-<li>Ai hết bài trước thắng; người còn lại trả theo số lá còn trên tay. Heo kẹt trên tay là “thối 2”. Còn nguyên 10 lá là “cháy”, bị tính nặng hơn (trả một khoản tiền cháy riêng).</li>
+<li>Ai hết bài trước thắng; người còn lại trả theo số lá còn trên tay. Heo kẹt trên tay là “thối 2”. Còn nguyên 10 lá là “cháy”, bị tính nặng hơn (trả một khoản điểm cháy riêng).</li>
 <li>Báo sâm: đánh hết 10 lá mà không ai đánh được lá nào. Thành công thì ăn từng người, bị chặn thì “cháy” và phải đền.</li>
 <li>Ăn trắng: bài đẹp ngay khi chia (ví dụ tứ quý 3, 5 đôi, sảnh rồng), thắng luôn không cần đánh.</li>
-</ul><p class="mut" style="font-size:14px">Luật cụ thể khác nhau theo từng bàn nên mọi số tiền đều chỉnh được. Ứng dụng chỉ ghi và cộng trừ số; đánh bạc ăn tiền thật là trái pháp luật, hãy chơi vui.</p></details></section>
+</ul><p class="mut" style="font-size:14px">Luật cụ thể khác nhau theo từng bàn nên mọi số điểm đều chỉnh được. Ứng dụng chỉ ghi và cộng trừ số; dùng để đánh bạc ăn thua thật là trái pháp luật, hãy chơi vui.</p></details></section>
 
 <section><div class="mut">Kết sổ cuối buổi</div><div id="score"></div>
 <button id="copy" style="margin-top:10px">Sao chép kết sổ để gửi nhóm</button><div id="cpmsg" class="mut"></div>
@@ -89,6 +89,7 @@ textarea{width:100%;height:120px;margin-top:8px}
 <section id="stats"></section>
 <section id="req" hidden></section>
 <section id="hist"></section>
+<section><details><summary>▶ Bàn đã chơi trước (lưu đến khi thoát app)</summary><div id="arc" style="margin-top:8px"></div></details></section>
 <section><details><summary>▶ Nhật ký sửa ván</summary><div id="log" style="margin-top:8px"></div></details></section>
 <div class="two" style="margin-bottom:10px"><button id="reopen">Mở lại ván cuối để sửa</button></div>
 <div class="two"><button id="undo">Xóa ván cuối</button><button id="reset">Chơi lại từ đầu</button></div>
@@ -138,7 +139,7 @@ const errT=e=>'Không ghi được lên bàn chung ('+((e&&e.code)||'lỗi')+').
 function w(p){p.then(()=>msg('')).catch(e=>msg(errT(e)))}
 const ser=e=>({...e,f:!!e.f,tr:JSON.stringify(e.tr||[])});
 function pe(x){let tr=x.tr,en=x.ents;if(typeof tr=='string'){try{tr=JSON.parse(tr)}catch(e){tr=[]}}if(typeof en=='string'){try{en=JSON.parse(en)}catch(e){en=null}}return {...x,tr:tr||[],ents:en||undefined}}
-let arm=0,armT=0,winT=false,win=null,mode='samok',ba=null,bb=null,bamt=null;
+let iw=false,lastN=-1,PR={},armB=0,armBT=0,arm=0,armT=0,winT=false,win=null,mode='samok',ba=null,bb=null,bamt=null;
 const TYPES={samok:'Báo sâm thành công',cay:'Báo sâm bị chặn',chat:'Chặt tứ quý (chặt 2)',thoi:'Thối 2',trang:'Ăn trắng'};
 const RL={samok:'Sâm thành công',cay:'Sâm bị chặn (nhân số người chơi)',chat:'Chặt tứ quý',thoi:'Thối 2',trang:'Ăn trắng'};
 const n=v=>Math.max(0,Math.round(+v)||0);
@@ -160,14 +161,33 @@ function rPl(){
     const act=S.rounds.length?(p.left?`<button data-back="${x.id}">Quay lại</button>`:`<button data-leave="${x.id}">${cl==x.id?'Bấm lại để chốt':'Rời bàn'}</button>`):`<button data-del="${x.id}" aria-label="Xóa">×</button>`;
     return `<div class="chip" style="flex-wrap:wrap"><input class="rn" data-ren="${x.id}"${SYNC&&S.rounds.length?' readonly':''} value="${esc(x.n)}" maxlength="20" style="flex:1;min-width:90px;padding:6px 10px">${act}${ini}${p.left?`<div class="mut" style="flex:1 1 100%;font-size:13px">Đã rời bàn, đã chốt ${fmt(p.fin||0)}</div>`:''}</div>`}).join(''):'<div class="c">Chưa có ai trong bàn. Nhập tên để vào.</div>';
 }
-function rGame(){
+
+let LG=null,ARC=[];try{ARC=JSON.parse(sessionStorage.getItem('tien-sam-arc')||'[]')}catch(e){}
+function trackArc(){
+  if(S.rounds.length||S.pl.length){
+    LG=S.rounds.length?{tot:tot(false).map(x=>[x.n,x.v]),rounds:S.rounds.map(r=>({n:r.n,t:r.t,w:r.w?nm(r.w):'',d:Object.entries(r.d).filter(e=>e[1]).map(([k,v])=>[nm(k),v])}))}:null;return}
+  if(LG){ARC.unshift(Object.assign({at:Date.now()},LG));LG=null;try{sessionStorage.setItem('tien-sam-arc',JSON.stringify(ARC))}catch(e){}rArc()}
+}
+function rArc(){const e=$('#arc');if(!e)return;
+  e.innerHTML=ARC.length?ARC.map((a,i)=>'<details style="margin:8px 0"><summary style="font-size:16px">Bàn trước '+(ARC.length-i)+' · '+new Date(a.at).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})+' · '+a.rounds.length+' ván</summary><div style="margin-top:6px">'
+    +a.tot.map(([n,v])=>'<div style="display:flex;justify-content:space-between;padding:3px 0"><span>'+esc(n)+'</span><b class="'+cls(v)+'">'+fmt(v)+'</b></div>').join('')
+    +'<details style="margin-top:6px"><summary style="font-size:15px">Xem từng ván</summary>'+a.rounds.map(r=>'<div class="h"><b>Ván '+r.n+'</b>'+(r.w?' · Thắng: <b>'+esc(r.w)+'</b>':'')+'<br>'+esc(r.t||'')+'<small>'+r.d.map(([n,v])=>esc(n)+' '+fmt(v)).join(' · ')+'</small></div>').join('')+'</details></div></details>').join(''):'<div class="mut">Chưa có bàn nào được lưu.</div>'}
+function rGame(){trackArc();
   const P=AP();
   if(P.length<2){$('#game').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
-  if(!winT&&SYNC&&!secMode()&&P.some(p=>p.id==S.me))win=S.me;if(!P.some(p=>p.id==win))win=P.some(p=>p.id==S.me)?S.me:P[0].id;const NL=SYNC&&(secMode()?!isSec():S.me!=win);
-  $('#game').innerHTML=`<label class="f" style="margin-top:0">Ai thắng ván này?</label><select id="win">${opt(P,win)}</select><label class="f">Mỗi người còn lại thua bao nhiêu lá?</label>${NL?(secMode()?`<div class="mut" style="margin-bottom:8px">Chế độ thư ký: chỉ thư ký mới điền được số lá.</div>`:`<div class="mut" style="margin-bottom:8px">Chỉ <b>${esc(nm(win))}</b> (người thắng) mới điền được số lá. Nếu máy này thắng, hãy chọn tên mình ở ô “Ai thắng ván này?”. ${S.me?'Máy này đang là '+esc(nm(S.me))+'.':'Máy này chưa vào bàn.'}</div>`):''}`+P.filter(p=>p.id!=win).map(p=>`<div class="row"><span>${esc(p.name)}</span><input type="number" class="lc" data-id="${p.id}" min="0" max="10" inputmode="numeric" placeholder="0" value="${S.lcv[p.id]||''}"${NL?' disabled':''}><span class="mut u" style="flex:0;white-space:nowrap">${n(S.lcv[p.id])>=10?'lá · cháy':'lá'}</span></div>`).join('')+'<button class="p" id="addg"'+(NL?' disabled':'')+'>'+gl()+'</button>';
+  const BTN=SYNC&&!secMode();
+  if(BTN){
+    if(lastN!==S.rounds.length){iw=false;lastN=S.rounds.length}
+    if(!P.some(p=>p.id==S.me)){$('#game').innerHTML='<div class="c">Máy này chưa vào bàn. Nhập tên để vào bàn rồi mới ghi được ván.</div>';return}
+    win=S.me;
+    if(!iw){$('#game').innerHTML='<button class="p" id="iwin">🏆 Tôi thắng ván này</button><div class="mut" style="margin-top:8px">Máy của người thắng tự bấm nút này, rồi điền số lá của những người còn lại.</div>';return}
+  }
+  if(!P.some(p=>p.id==win))win=P.some(p=>p.id==S.me)?S.me:P[0].id;
+  const NL=SYNC&&(secMode()?!isSec():S.me!=win);
+  $('#game').innerHTML=(BTN?'<div class="row" style="border:0"><b>🏆 Bạn thắng ván này</b><button type="button" id="inot" style="padding:6px 12px">Không phải</button></div>':`<label class="f" style="margin-top:0">Ai thắng ván này?</label><select id="win">${opt(P,win)}</select>`)+`<label class="f">Mỗi người còn lại thua bao nhiêu lá?</label>${NL?(secMode()?`<div class="mut" style="margin-bottom:8px">Chế độ thư ký: chỉ thư ký mới điền được số lá.</div>`:`<div class="mut" style="margin-bottom:8px">Chỉ <b>${esc(nm(win))}</b> (người thắng) mới điền được số lá. Nếu máy này thắng, hãy chọn tên mình ở ô “Ai thắng ván này?”. ${S.me?'Máy này đang là '+esc(nm(S.me))+'.':'Máy này chưa vào bàn.'}</div>`):''}`+P.filter(p=>p.id!=win).map(p=>`<div class="row"><span>${esc(p.name)}</span><input type="number" class="lc" data-id="${p.id}" min="0" max="10" inputmode="numeric" placeholder="0" value="${S.lcv[p.id]||''}"${NL?' disabled':''}><span class="mut u" style="flex:0;white-space:nowrap">${n(S.lcv[p.id])>=10?'lá · cháy':'lá'}</span></div>`).join('')+'<button class="p" id="addg"'+(NL?' disabled':'')+'>'+gl()+'</button>';
 }
-const ROLE={samok:['Ai báo sâm?'],cay:['Ai báo sâm bị chặn?','Ai chặn sâm?'],trang:['Ai ăn trắng?'],chat:['Ai chặt?','Ai bị chặt 2?'],thoi:['Ai nhận tiền?','Ai bị thối 2?']};
-const NOTE={samok:'Mỗi người còn lại trả người báo số tiền này. Ván này không tính lá. Mỗi ván chỉ tính một lần báo sâm, bấm lại sẽ thay khoản cũ.',cay:'Người báo bị phạt, người chặn nhận số tiền này × tổng số người chơi. Ván này không tính lá. Mỗi ván chỉ tính một lần báo sâm, bấm lại sẽ thay khoản cũ.',trang:'Mỗi người còn lại trả người ăn trắng số tiền này.',chat:'Người bị chặt 2 trả riêng người chặt số tiền này, lá vẫn tính cho người thắng ván. Mỗi ván chỉ tính một lần chặt tứ quý, bấm lại sẽ thay khoản cũ.',thoi:'Người bị thối 2 trả người nhận số tiền này.'};
+const ROLE={samok:['Ai báo sâm?'],cay:['Ai báo sâm bị chặn?','Ai chặn sâm?'],trang:['Ai ăn trắng?'],chat:['Ai chặt?','Ai bị chặt 2?'],thoi:['Ai nhận điểm?','Ai bị thối 2?']};
+const NOTE={samok:'Mỗi người còn lại trả người báo số điểm này. Ván này không tính lá. Bấm “Thêm khoản này” hai lần để qua ván khác.',cay:'Người báo mất số điểm này × tổng số người chơi, người chặn nhận đúng số điểm đó, những người khác không mất gì. Ván này không tính lá. Bấm “Thêm khoản này” hai lần để qua ván khác.',trang:'Mỗi người còn lại trả người ăn trắng số điểm này.',chat:'Người bị chặt 2 trả riêng người chặt số điểm này, lá vẫn tính cho người thắng ván. Mỗi ván chỉ tính một lần chặt tứ quý, bấm lại sẽ thay khoản cũ.',thoi:'Người bị thối 2 trả người nhận số điểm này.'};
 function rBonus(){
   const P=AP();
   if(P.length<2){$('#bonus').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
@@ -176,7 +196,7 @@ function rBonus(){
   const two=ROLE[mode].length==2,Q=P.filter(p=>p.id!=ba);
   if(two&&!Q.some(p=>p.id==bb))bb=Q[0].id;
   if(bamt==null)bamt=S.rules[mode];
-  $('#bonus').innerHTML=`<select id="mode" style="margin:10px 0">${Object.entries(TYPES).filter(([k])=>AL.includes(k)).map(([k,v])=>`<option value="${k}"${k==mode?' selected':''}>${v}</option>`).join('')}</select><label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số tiền (điểm)</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}"><button class="p" id="addb">Thêm khoản này</button><p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;
+  $('#bonus').innerHTML=`<select id="mode" style="margin:10px 0">${Object.entries(TYPES).filter(([k])=>AL.includes(k)).map(([k,v])=>`<option value="${k}"${k==mode?' selected':''}>${v}</option>`).join('')}</select><label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số điểm</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}"><button class="p" id="addb">${(mode=='samok'||mode=='cay')&&armB&&S.draft.some(x=>x.k=='sam')?'Bấm lần nữa để qua ván khác':'Thêm khoản này'}</button><p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;
 }
 function rRules(){$('#rules').innerHTML=Object.keys(RL).map(k=>`<label>${RL[k]}<input type="number" class="w" data-rule="${k}" inputmode="numeric" min="0" value="${S.rules[k]}"></label>`).join('')}
 function pairs(){
@@ -214,9 +234,9 @@ function rScore(){
 let hp=0;
 function hdebt(i){
   const R=S.rounds.slice(0,i),r=R[i-1];
-  return '<div style="margin-top:6px;border-top:1px dashed var(--bd);padding-top:4px"><small>Dư nợ sau ván '+i+':</small>'+S.pl.map(p=>{
+  return '<div style="margin-top:6px;border-top:1px dashed var(--bd);padding-top:4px"><small>Dư nợ cộng dồn sau ván '+i+' (ván này → tổng):</small>'+S.pl.map(p=>{
     const c=r.d[p.id]||0,v=(p.init||0)+R.reduce((a,x)=>a+(x.d[p.id]||0),0);
-    return '<div class="t" style="padding:3px 0;font-size:14px"><span>'+esc(p.name)+(c?' <span class="'+cls(c)+'">('+fmt(c)+')</span>':'')+'</span><b class="'+cls(v)+'">'+fmt(v)+'</b></div>'}).join('')+'</div>';
+    return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:14px"><span>'+esc(p.name)+'</span><span><span class="'+cls(c)+'">'+(c?fmt(c):'0')+'</span> → <b class="'+cls(v)+'">'+(v?fmt(v):'0')+'</b></span></div>'}).join('')+'</div>';
 }
 function histHTML(){
   const N=S.rounds.length,pg=Math.ceil(N/2);
@@ -228,7 +248,7 @@ function histHTML(){
 function rHist(){
   $('#hist').innerHTML=S.rounds.length?histHTML():'<div class="c">Chưa có ván nào. Nhập số lá rồi bấm “Ghi kết quả ván”, bấm lần nữa để qua ván khác.</div>';
 }
-function all(){rPl();rGame();rBonus();rRules();rScore();rStats();rLog();rHist();rDraft();rReq();rJoin();rMode();($('#per')||{}).value=S.per;($('#chay')||{}).value=S.cm??40000}
+function all(){rPl();rGame();rBonus();rRules();rScore();rStats();rLog();rHist();rDraft();rReq();rJoin();rMode();showPR();rArc();($('#per')||{}).value=S.per;($('#chay')||{}).value=S.cm??40000}
 const eff=D=>D.some(x=>x.f)?D.filter(x=>x.k!='game'):D;const dead=(D,x)=>x.k=='game'&&D.some(y=>y.f);
 function derive(d){const P=[],N=[];Object.entries(d).forEach(([i,v])=>{if(v>0)P.push([+i,v]);else if(v<0)N.push([+i,-v])});const o=[];let a=0;N.forEach(([f,v])=>{while(v>0&&a<P.length){const m=Math.min(v,P[a][1]);o.push([f,P[a][0],m]);v-=m;P[a][1]-=m;if(P[a][1]<=0)a++}});return o}
 function pairLines(tr){
@@ -253,8 +273,10 @@ function rReq(){
   el.hidden=false;el.innerHTML='<div class="mut">Yêu cầu sửa ván</div>'+h;
 }
 const gl=()=>S.draft.some(x=>x.k=='game')?(arm?'Bấm lần nữa để qua ván khác':'Cập nhật kết quả ván'):'Ghi kết quả ván';
+function showPR(){const e=$('#rcf');if(!e)return;const k=Object.keys(PR).length;e.innerHTML='<div class="mut" style="margin:10px 0 6px">'+(k?'Bạn vừa sửa số điểm. Bấm Xác nhận thì mới áp dụng cho cả bàn.':'Sửa số điểm xong, bấm Xác nhận để áp dụng cho cả bàn.')+'</div><button class="p" id="rok"'+(k?'':' disabled')+'>Xác nhận</button> <button id="rno" style="padding:8px 14px"'+(k?'':' disabled')+'>Huỷ</button>'}
 function lbl(){rBonus();const b=$('#addg');if(b)b.textContent=gl()}
-document.addEventListener('input',e=>{if(arm&&e.target.classList&&e.target.classList.contains('lc')){arm=0;lbl()}});
+document.addEventListener('change',e=>{if(['mode','ba','bb','amt'].includes(e.target.id))armB=0});
+document.addEventListener('input',e=>{if(e.target.id=='amt')armB=0;if(arm&&e.target.classList&&e.target.classList.contains('lc')){arm=0;lbl()}});
 const nextN=()=>Math.max(0,...S.rounds.map(r=>r.n))+1;
 function buildRound(){const E=eff(S.draft),d={};E.forEach(x=>Object.entries(x.d).forEach(([i,v])=>d[i]=(d[i]||0)+v));return {t:E.map(x=>x.t).join('; '),d,tr:E.flatMap(x=>x.tr||[]),w:(E.find(x=>x.k=='sam'&&x.w)||E.find(x=>x.k=='game'&&x.w)||{}).w||0,ents:S.draft.map(x=>({key:x.key,t:x.t,d:x.d,k:x.k,f:!!x.f,tr:x.tr||[],ts:x.ts,w:x.w||0,ch:x.ch||[],lc:x.lc||{},ty:x.ty||'',a:x.a||0,b:x.b||0}))}}
 const ST={
@@ -265,7 +287,7 @@ const ST={
     if(S.draft.length){msg('Ván hiện tại đang có khoản. Bấm nút ghi kết quả ván hai lần để qua ván, hoặc bỏ các khoản trước khi cho ai đó rời bàn.');return}
     const p=S.pl.find(x=>x.id==id),v=tot().find(x=>x.id==id).v;if(!p)return;
     ST.setPl({id:p.id,name:p.name,init:p.init||0,left:true,lt:Date.now(),fin:v});
-    logEv(p.name+' rời bàn, chốt số tiền '+fmt(v));
+    logEv(p.name+' rời bàn, chốt số điểm '+fmt(v));
   },
   back(id){const p=S.pl.find(x=>x.id==id);if(!p)return;ST.setPl({id:p.id,name:p.name,init:p.init||0});logEv(p.name+' quay lại bàn')},
   rename(id,name){const p=S.pl.find(x=>x.id==id);if(!p||!name||name==p.name)return;ST.setPl({...p,name});logEv(p.name+' đổi tên thành '+name)},
@@ -278,7 +300,7 @@ const ST={
       const r=buildRound();r.n=nextN();r.ts=Date.now();
       if(SYNC){await DB.doc('rounds/r'+pad(r.n)).set({...r,tr:JSON.stringify(r.tr),ents:JSON.stringify(r.ents)});await Promise.all(S.draft.map(x=>DB.doc('draft/'+x.key).delete()));msg('')}
       else{S.rounds.push(r);S.draft=[];all()}
-      afterNext(r);winT=false;S.lcv={};hp=0;save();rGame();rHist();
+      afterNext(r);winT=false;iw=false;S.lcv={};hp=0;save();rGame();rHist();
     }catch(e){msg(errT(e))}
     busy=false;
   },
@@ -374,17 +396,23 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.leave){const id=+t.dataset.leave;if(cl==id){cl=0;clearTimeout(clT);ST.leave(id)}else{cl=id;clearTimeout(clT);clT=setTimeout(()=>{cl=0;rPl()},5000);rPl()}}
   else if(t.dataset.back)ST.back(+t.dataset.back)
   else if(t.dataset.del)ST.delPl(+t.dataset.del)
+  else if(id=='iwin'){iw=true;rGame()}
+  else if(id=='inot'){iw=false;arm=0;rGame()}
   else if(id=='addg'){
     if(arm&&S.draft.some(x=>x.k=='game')){arm=0;clearTimeout(armT);ST.next();return}
     flushCfg();if(SYNC&&(secMode()?!isSec():S.me!=win)){msg('Chỉ người thắng ván mới điền được số lá. Hãy chọn đúng “Ai thắng ván này?”.');return}const d={};const tr=[],ch=[],lc={};d[win]=0;let txt='';
     document.querySelectorAll('.lc').forEach(i=>{const l=n(i.value),u=l>=10?(S.cm??40000):l*S.per;lc[i.dataset.id]=l;d[i.dataset.id]=-u;d[win]+=u;tr.push([+i.dataset.id,win,u]);if(l>=10){txt+=(txt?', ':'')+nm(i.dataset.id)+' cháy';ch.push(+i.dataset.id)}});
     arm=1;clearTimeout(armT);armT=setTimeout(()=>{arm=0;lbl()},10000);
     push(nm(win)+' thắng ván'+(txt?' ('+txt+')':''),d,'game',false,tr,win,{ch,lc});
-  }else if(id=='addb'){
+  }else if(id=='rok'){Object.entries(PR).forEach(([k,v])=>{if(k=='per')S.per=v;else if(k=='cm')S.cm=v;else S.rules[k]=v});PR={};cfgSoon();flushCfg();showPR();rRules();bamt=null;rBonus();msg('Đã áp dụng số điểm mới.')}
+  else if(id=='rno'){PR={};showPR();rRules();($('#per')||{}).value=S.per;($('#chay')||{}).value=S.cm;bamt=null;rBonus()}
+  else if(id=='addb'){
+    if((mode=='samok'||mode=='cay')&&armB&&S.draft.some(x=>x.k=='sam')){armB=0;clearTimeout(armBT);ST.next();return}
     flushCfg();const a=+$('#ba').value,amt=n($('#amt').value),o=AP().filter(p=>p.id!=a),d={},tr=[];
     if(mode=='samok'||mode=='trang'){d[a]=amt*o.length;o.forEach(p=>{d[p.id]=-amt;tr.push([p.id,a,amt])})}
     else if(mode=='cay'){const b=+$('#bb').value;d[a]=-amt*AP().length;d[b]=amt*AP().length;tr.push([a,b,amt*AP().length])}
     else{const b=+$('#bb').value;d[a]=amt;d[b]=-amt;tr.push([b,a,amt])}
+    if(mode=='samok'||mode=='cay'){armB=1;clearTimeout(armBT);armBT=setTimeout(()=>{armB=0;rBonus()},10000)}
     push(TYPES[mode]+': '+nm(a)+(mode=='chat'||mode=='thoi'||mode=='cay'?' / '+nm($('#bb').value):''),d,(mode=='samok'||mode=='cay')?'sam':mode=='chat'?'chat':'b',mode=='samok'||mode=='cay',tr,mode=='samok'?a:mode=='cay'?+$('#bb').value:0,{ty:mode,a,b:(mode=='chat'||mode=='thoi'||mode=='cay')?+$('#bb').value:0});
   }else if(id=='next')ST.next();
   else if(t.dataset.ud!==undefined)ST.delDraft(t.dataset.ud)
@@ -396,7 +424,7 @@ document.addEventListener('click',async e=>{
   else if(id=='reopen')ST.reqOpen()
   else if(id=='reopen2')ST.reopen()
   else if(t.dataset.rq){const v=t.dataset.rq,q=S.req;if(SYNC){w(v=='clear'?DB.doc('req/main').delete():DB.doc('req/main').set({...S.req,state:v}));if(q)logEv(who()+(v=='approved'?' cho phép sửa ván '+q.n+' ('+nm(q.by)+' xin)':v=='denied'?' không cho sửa ván '+q.n+' ('+nm(q.by)+' xin)':' đóng yêu cầu sửa ván '+q.n))}}
-  else if(id=='undo')ST.undo()
+  else if(id=='undo'){if(t.dataset.s){ST.undo();t.dataset.s='';t.textContent='Xóa ván cuối'}else{t.dataset.s=1;t.textContent='Bấm lần nữa để xóa ván cuối';setTimeout(()=>{t.dataset.s='';t.textContent='Xóa ván cuối'},6000)}}
   else if(id=='reset'){if(SYNC&&!S.owner){msg('Chỉ chủ app mới được bấm “Chơi lại từ đầu”.');return}if(t.dataset.s){ST.reset();t.dataset.s='';t.textContent='Chơi lại từ đầu'}else{t.dataset.s=1;t.textContent='Bấm lần nữa để xóa hết ván và danh sách người chơi'}}
   else if(id=='copy'){
     const s=sumText();let ok=false;
@@ -427,9 +455,9 @@ document.addEventListener('change',e=>{
   else if(t.dataset.ren!==undefined)ST.rename(+t.dataset.ren,t.value.trim())
   else if(t.id=='per'){S.per=n(t.value);cfgSoon()}
   else if(t.id=='chay'){S.cm=n(t.value);cfgSoon()}
-  else if(t.dataset.rule){S.rules[t.dataset.rule]=n(t.value);cfgSoon();if(t.dataset.rule==mode){bamt=null;rBonus()}}
+  else if(t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}
 });
-document.addEventListener('input',e=>{const t=e.target;if(vo()&&t.closest&&t.closest('.lk'))return;if(t.id=='amt')bamt=n(t.value);if(t.id=='per'){S.per=n(t.value);cfgSoon()}if(t.id=='chay'){S.cm=n(t.value);cfgSoon()}if(t.dataset.rule){S.rules[t.dataset.rule]=n(t.value);cfgSoon()}if(t.classList.contains('lc')){S.lcv[t.dataset.id]=t.value;save();const u=t.parentNode.querySelector('.u');if(u)u.textContent=n(t.value)>=10?'lá · cháy':'lá'}});
+document.addEventListener('input',e=>{const t=e.target;if(vo()&&t.closest&&t.closest('.lk'))return;if(t.id=='amt')bamt=n(t.value);if(t.dataset&&t.dataset.rule){PR[t.dataset.rule]=n(t.value);showPR()}if(t.id=='per'){PR.per=n(t.value);showPR()}if(t.id=='chay'){PR.cm=n(t.value);showPR()}if(t.dataset.rule){S.rules[t.dataset.rule]=n(t.value);cfgSoon()}if(t.classList.contains('lc')){S.lcv[t.dataset.id]=t.value;save();const u=t.parentNode.querySelector('.u');if(u)u.textContent=n(t.value)>=10?'lá · cháy':'lá'}});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.type=='number')setTimeout(()=>{try{if(document.activeElement===t)t.select()}catch(x){}},0)});
 async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sam|'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'sam|'+s)h=(h*31+c.charCodeAt(0))|0;return 'x'+h}}
 const gotPass=()=>{try{return localStorage.getItem('tien-sam-pass')||''}catch(e){return ''}};
@@ -448,7 +476,7 @@ function afterNext(r){
   const e=S.edit;if(!e||e.n!=r.n)return;
   const o=typeof e.old=='string'?JSON.parse(e.old):e.old,ids=[...new Set([...Object.keys(o),...Object.keys(r.d)])];
   const df=ids.filter(i=>(o[i]||0)!=(r.d[i]||0)).map(i=>nm(i)+' '+fmt(o[i]||0)+' → '+fmt(r.d[i]||0));
-  logEv(who()+' chốt lại ván '+r.n+' sau khi sửa'+(df.length?': '+df.join('; '):' (số tiền không đổi)'));
+  logEv(who()+' chốt lại ván '+r.n+' sau khi sửa'+(df.length?': '+df.join('; '):' (số điểm không đổi)'));
   if(SYNC)w(DB.doc('edit/main').delete());else S.edit=null;
 }
 function rLog(){
@@ -468,7 +496,7 @@ function rStats(){
   const top=(o,u)=>{const m=Math.max(0,...Object.values(o));return m?Object.keys(o).filter(i=>o[i]==m).map(i=>esc(nm(i))).join(', ')+' ('+m+' '+u+')':'<span class="mut">chưa có</span>'};
   const T=tot(false),mx=Math.max(...T.map(x=>x.v)),mn=Math.min(...T.map(x=>x.v));
   const money=(v,ok)=>ok?T.filter(x=>x.v==v).map(x=>esc(x.n)).join(', ')+' ('+fmt(v)+')':'<span class="mut">chưa có</span>';
-  const rows=[['Thắng nhiều ván nhất',top(W,'ván')],['Cháy nhiều nhất',top(CH,'lần')],['Báo sâm thành công',top(SO,'lần')],['Báo sâm bị chặn',top(SF,'lần')],['Bị chặt 2 nhiều nhất',top(C2,'lần')],['Thắng tiền nhiều nhất',money(mx,mx>0)],['Thua tiền nhiều nhất',money(mn,mn<0)]];
+  const rows=[['Thắng nhiều ván nhất',top(W,'ván')],['Cháy nhiều nhất',top(CH,'lần')],['Báo sâm thành công',top(SO,'lần')],['Báo sâm bị chặn',top(SF,'lần')],['Bị chặt 2 nhiều nhất',top(C2,'lần')],['Thắng điểm nhiều nhất',money(mx,mx>0)],['Thua điểm nhiều nhất',money(mn,mn<0)]];
   el.innerHTML='<div class="mut">Thống kê buổi</div>'+rows.map(([a,b])=>`<div class="t"><span>${a}</span><b style="text-align:right">${b}</b></div>`).join('')+'<p class="mut" style="font-size:13px;margin:8px 0 0">Thống kê lá và khoản chỉ tính các ván ghi từ bản này trở đi.</p>';
 }
 function cfgSoon(){clearTimeout(cfgT);cfgT=setTimeout(()=>{cfgT=0;ST.cfg()},600)}
@@ -491,7 +519,7 @@ function subscribe(){
     if(cfgT||!sn.exists)return;
     const c=sn.data();S.per=c.per;S.cm=c.cm;S.rules={...DEFR,...(c.rules||{})};
     const f=document.activeElement;
-    if(!f||f.tagName!='INPUT'){rRules();($('#per')||{}).value=S.per;($('#chay')||{}).value=S.cm;bamt=null;rBonus()}
+    if((!f||f.tagName!='INPUT')&&!Object.keys(PR).length){rRules();($('#per')||{}).value=S.per;($('#chay')||{}).value=S.cm;bamt=null;rBonus()}
   },er);
 }
 async function mkDB(){
@@ -500,17 +528,20 @@ async function mkDB(){
   const sD=p=>({exists:p in docs,data:()=>docs[p]}),sC=c=>({docs:Object.keys(docs).filter(k=>k.startsWith(c+'/')).map(k=>({data:()=>docs[k]}))});
   const fire=l=>{try{l.cb(l.c?sC(l.c):sD(l.p))}catch(e){console.error(e)}};
   const hit=p=>Ls.forEach(l=>{if(l.c?p.startsWith(l.c+'/'):l.p==p)fire(l)});
-  const post=(u,o)=>fetch(u,{method:'POST',body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw {code:r.status}});
+  const post=(u,o)=>{const go=()=>fetch(u,{method:'POST',body:JSON.stringify(o)}).then(r=>{if(r.status>=500)throw 0}).catch(()=>setTimeout(go,3000));return go()};
+  let bkT=0;const bk=()=>{clearTimeout(bkT);bkT=setTimeout(()=>{try{localStorage.setItem('tien-sam-bk',JSON.stringify({t:Date.now(),d:docs}))}catch(e){}},300)};
   let first;const got=new Promise(r=>first=r);
   const es=new EventSource('/api/stream');
   es.onmessage=e=>{const m=JSON.parse(e.data);
-    if(m.t=='init'){Object.keys(docs).forEach(k=>delete docs[k]);Object.assign(docs,m.docs);ready=true;Ls.forEach(fire);first(true)}
-    else{if(m.t=='set')docs[m.p]=m.d;else delete docs[m.p];hit(m.p)}};
+    if(m.t=='init'){Object.keys(docs).forEach(k=>delete docs[k]);Object.assign(docs,m.docs);ready=true;
+      try{const k=JSON.parse(localStorage.getItem('tien-sam-bk')||'null');if(k&&Date.now()-k.t<432e5&&!Object.keys(docs).length&&Object.keys(k.d||{}).length){Object.keys(k.d).forEach(x=>{docs[x]=k.d[x];post('/api/set',{p:x,d:k.d[x]})})}}catch(e){}
+      Ls.forEach(fire);first(true);bk()}
+    else{if(m.t=='set')docs[m.p]=m.d;else delete docs[m.p];hit(m.p);bk()}};
   es.onerror=()=>{if(!ready)first(false)};
   if(!(await Promise.race([got,new Promise(r=>setTimeout(()=>r(false),5000))]))){es.close();return null}
   const on=(l,cb)=>{l.cb=cb;Ls.push(l);if(ready)fire(l)};
   return {
-    doc:p=>({set:d=>{docs[p]=JSON.parse(JSON.stringify(d));hit(p);return post('/api/set',{p,d})},delete:()=>{delete docs[p];hit(p);return post('/api/del',{p})},onSnapshot:(cb)=>on({p},cb)}),
+    doc:p=>({set:d=>{docs[p]=JSON.parse(JSON.stringify(d));hit(p);bk();return post('/api/set',{p,d})},delete:()=>{delete docs[p];hit(p);bk();return post('/api/del',{p})},onSnapshot:(cb)=>on({p},cb)}),
     collection:c=>({onSnapshot:(cb)=>on({c},cb)}),
     user:{isOwner:async()=>own,can:async()=>true}
   };
