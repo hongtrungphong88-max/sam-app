@@ -7,6 +7,7 @@ Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.js
 - Mỗi máy chỉ vào bàn một lần (máy nhớ tên đã vào).
 - Chế độ thư ký: chủ app (máy mở đầu tiên) chọn "Thư ký ghi"; một máy nhận làm thư ký ghi cho cả bàn, các máy khác chỉ xem. Thư ký thêm đủ người chơi.
 - Các máy tự cập nhật cùng một sổ.
+- Nhạc nền tự bắt đầu nhỏ sau thao tác đầu tiên trên app, phát luân phiên ba bài, tạm nghỉ lúc ghi kết quả và tiếp tục ở ván mới. Mỗi máy có thể tắt nhạc hoặc đổi âm lượng riêng.
 - Báo sâm thành công phát nhạc pháo ăn mừng; người bị mất điểm vì báo sâm thành công, người báo sâm bị chặn, người bị chặt 2 hoặc bị cháy sẽ thấy biểu ngữ “Còn thở là còn Gỡ”. Người thua từ 7–9 lá sẽ thấy biểu ngữ “Con Gà” kèm hình gà. Các biểu ngữ hiện trên máy đã vào bàn bằng tên của người đó.
 - Trong bàn chung ở chế độ người chơi, chỉ người được chọn là người báo sâm thành công mới xác nhận khoản báo sâm; nếu bị chặn, chỉ người được chọn là người chặn sâm mới xác nhận khoản đó. Chế độ thư ký vẫn ghi dữ liệu theo quyền thư ký.
 

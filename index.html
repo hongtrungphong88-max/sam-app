@@ -91,7 +91,8 @@ details[open]>summary{color:var(--ac);margin-bottom:8px}
 .bonus-mode.active{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 65%,transparent)}
 #bonuspreview{background:var(--in);border-radius:14px;padding:12px;margin-top:12px}
 #bonuspreview .t{margin:4px 0;padding:7px 10px}
-.music-card{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--gold) 13%,var(--card)))}.music-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.music-song{font-weight:700;color:var(--ac)}.music-controls{display:flex;gap:8px;align-items:center;margin-top:10px}.music-controls button{flex:1}.music-vol{display:flex;align-items:center;gap:6px;font-size:13px}.music-vol input{width:90px}
+.music-card{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--gold) 13%,var(--card)));padding:12px 14px}.music-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.music-title{min-width:0}.music-song{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--mut)}.music-head button{flex:0 0 auto;padding:8px 12px}.music-options{margin-top:8px}.music-options summary{font-size:13px}.music-options .music-controls{display:flex;gap:8px;align-items:center;margin-top:8px}.music-vol{display:flex;align-items:center;gap:6px;font-size:13px}.music-vol input{width:100px}
+.fold{padding:14px 16px}.fold summary{font-weight:700;color:var(--ac)}.fold details[open]{padding-bottom:8px}.fold details>summary{cursor:pointer}
 /* Giao diện điều hướng nhanh và ưu tiên thao tác trên điện thoại */
 main{max-width:760px}
 .hero{height:270px;border-radius:0 0 20px 20px;margin-bottom:10px}
@@ -113,7 +114,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 <p class="sub" id="st">Đang kết nối bàn chung…</p>
 <nav class="quicknav" aria-label="Đi đến mục"><a href="#joinsec">Vào bàn</a><a href="#gamecard">Ghi ván</a><a href="#bonuscard">Khoản thêm</a><a href="#scorecard">Kết sổ</a><a href="#howto">Cách tính & lưu</a></nav>
 <div id="msg" hidden></div>
-<section id="musiccard" class="music-card"><div class="music-head"><b>🎵 Nhạc chờ ván</b><span class="music-song" id="musicname">Đường Đến Ngày Vinh Quang</span></div><div class="music-controls"><button id="musicToggle" type="button">▶ Bật nhạc</button><button id="musicNext" type="button">⏭ Đổi bài</button><label class="music-vol">Âm lượng <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div><div class="mut" id="musicStatus" style="font-size:13px;margin-top:8px">Bật nhạc khi bắt đầu chơi. Nhạc tạm dừng lúc ghi kết quả và phát lại khi sang ván mới.</div><audio id="roundmusic" preload="none"></audio></section>
+<section id="musiccard" class="music-card"><div class="music-head"><div class="music-title"><b>🎵 Nhạc nền ván chơi</b><span class="music-song" id="musicname">Đường Đến Ngày Vinh Quang</span></div><button id="musicToggle" type="button">♫ Tắt nhạc</button></div><div class="mut" id="musicStatus" style="font-size:13px;margin-top:5px">Tự phát nhỏ sau lần chạm đầu tiên; tạm nghỉ khi ghi kết quả.</div><details class="music-options"><summary>Chọn bài hoặc chỉnh âm lượng</summary><div class="music-controls"><button id="musicNext" type="button">Đổi bài</button><label class="music-vol">Âm lượng <input id="musicVolume" type="range" min="0" max="100" value="16"></label></div></details><audio id="roundmusic" preload="none"></audio></section>
 <section id="gate" hidden><label class="f" style="margin-top:0">Nhập mã bàn để vào</label><div class="line"><input type="password" id="gp" inputmode="numeric" placeholder="Mã bàn"><button id="gok">Vào</button></div><div id="gerr" class="mut" style="margin-top:8px"></div></section>
 
 <section id="modebox" hidden></section>
@@ -154,13 +155,9 @@ section[id],#scorecard{scroll-margin-top:64px}
 <button id="copy" style="margin-top:10px">Sao chép kết sổ để gửi nhóm</button><div id="cpmsg" class="mut"></div>
 <textarea id="cp" hidden readonly></textarea></section>
 
-<section id="stats"></section>
 <section id="req" hidden></section>
-<section id="hist"></section>
-<section><details><summary>▶ Bàn đã chơi trước (lưu đến khi thoát app)</summary><div id="arc" style="margin-top:8px"></div></details></section>
-<section><details><summary>▶ Nhật ký sửa ván</summary><div id="log" style="margin-top:8px"></div></details></section>
-<div class="two" style="margin-bottom:10px"><button id="reopen">Mở lại ván cuối để sửa</button></div>
-<div class="two"><button id="undo">Xóa ván cuối</button><button id="reset">Chơi lại từ đầu</button></div>
+<section class="fold"><details><summary>📊 Thống kê, lịch sử và bàn trước</summary><div id="stats" style="margin-top:10px"></div><div id="hist" style="margin-top:10px"></div><details style="margin-top:10px"><summary>🗂 Bàn đã chơi trước</summary><div id="arc" style="margin-top:8px"></div></details><details style="margin-top:10px"><summary>📝 Nhật ký sửa ván</summary><div id="log" style="margin-top:8px"></div></details></details></section>
+<section class="fold"><details><summary>⚙ Sửa hoặc xóa dữ liệu</summary><div class="two" style="margin:12px 0 8px"><button id="reopen">Mở lại ván cuối để sửa</button></div><div class="two" style="margin-bottom:4px"><button id="undo">Xóa ván cuối</button><button id="reset">Chơi lại từ đầu</button></div></details></section>
 
 <div id="iwbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58vh;display:flex;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35)"><div id="iwc" style="max-width:520px;width:100%;margin:0 auto;padding:12px 16px;overflow-y:auto;flex:1 1 auto"></div><div id="iwactions" class="iw-actions"></div></div>
 <div id="sambar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--card);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)"><button class="p" id="samquicklocal" type="button" style="max-width:520px;display:block;margin:0 auto">♠ Báo sâm</button></div>
@@ -435,14 +432,17 @@ function push(t,d,k,f,tr,wn,ex){
 const T0=Date.now(),seenS=new Set();let AC=null;
 const sndOn=()=>{try{return localStorage.getItem('tien-sam-snd')!='0'}catch(e){return true}};
 let SA=null;
-const ROUND_TRACKS=[{name:'Đường Đến Ngày Vinh Quang',url:'music/duong-den-ngay-vinh-quang.mp3'},{name:'Lưu Niên',url:'music/luu-nien.mp3'},{name:'Không Môn Đăng Hộ Đối Remix',url:'music/khong-mon-dang-ho-doi-remix.mp3'}];let roundMusicOn=false,roundTrackIndex=0,roundLoadedIndex=-1;const roundAudio=$('#roundmusic');
+const ROUND_TRACKS=[{name:'Đường Đến Ngày Vinh Quang',url:'music/duong-den-ngay-vinh-quang.mp3'},{name:'Lưu Niên',url:'music/luu-nien.mp3'},{name:'Không Môn Đăng Hộ Đối Remix',url:'music/khong-mon-dang-ho-doi-remix.mp3'}];let roundMusicOn=(()=>{try{return localStorage.getItem('tien-sam-round-music')!=='0'}catch(e){return true}})(),roundMusicStarted=false,roundTrackIndex=0,roundLoadedIndex=-1,roundFadeTimer=0;const roundAudio=$('#roundmusic');
 function roundMusicStatus(s){$('#musicStatus').textContent=s}
+function syncMusicButton(){if($('#musicToggle'))$('#musicToggle').textContent=roundMusicOn?'♫ Tắt nhạc':'♫ Bật nhạc'}
 function loadRoundTrack(){if(roundLoadedIndex==roundTrackIndex)return;roundLoadedIndex=roundTrackIndex;roundAudio.src=ROUND_TRACKS[roundTrackIndex].url;$('#musicname').textContent=ROUND_TRACKS[roundTrackIndex].name;roundAudio.load()}
-function playRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();$('#musicToggle').textContent='▶ Nhạc chờ ván sau';roundMusicStatus('Nhạc đang tạm nghỉ trong lúc ghi kết quả; sẽ phát tiếp khi sang ván mới.');return}loadRoundTrack();roundAudio.volume=(+$('#musicVolume').value||0)/100;roundAudio.play().then(()=>{$('#musicToggle').textContent='⏸ Tạm dừng nhạc';roundMusicStatus('Đang phát: '+ROUND_TRACKS[roundTrackIndex].name)}).catch(()=>{roundMusicStatus('Chưa phát được. Chạm “Bật nhạc” lần nữa để cho phép trình duyệt phát nhạc.')})}
-function updateRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();$('#musicToggle').textContent='▶ Nhạc chờ ván sau';roundMusicStatus('Nhạc đang tạm nghỉ trong lúc ghi kết quả; sẽ phát tiếp khi sang ván mới.')}else if(roundAudio.paused)playRoundMusic()}
-function toggleRoundMusic(){if(roundMusicOn){roundMusicOn=false;roundAudio.pause();$('#musicToggle').textContent='▶ Bật nhạc';roundMusicStatus('Nhạc đã tạm dừng.')}else{roundMusicOn=true;unlock();playRoundMusic()}}
+function fadeRoundMusic(){clearInterval(roundFadeTimer);const target=(+$('#musicVolume').value||0)/100,start=Date.now();roundAudio.volume=0;roundFadeTimer=setInterval(()=>{if(roundAudio.paused){clearInterval(roundFadeTimer);return}const f=Math.min(1,(Date.now()-start)/2200);roundAudio.volume=target*f;if(f>=1)clearInterval(roundFadeTimer)},80)}
+function playRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();syncMusicButton();roundMusicStatus('Nhạc nghỉ trong lúc nhập kết quả; sẽ phát tiếp ở ván mới.');return}loadRoundTrack();roundAudio.volume=0;try{const p=roundAudio.play(),ok=()=>{fadeRoundMusic();roundMusicStatus('Đang phát nhẹ: '+ROUND_TRACKS[roundTrackIndex].name)};if(p&&p.then)p.then(ok).catch(()=>{roundMusicStarted=false;roundMusicStatus('Chạm vào màn hình một lần để bật nhạc nền.')});else ok()}catch(e){roundMusicStarted=false;roundMusicStatus('Chạm vào màn hình một lần để bật nhạc nền.')}syncMusicButton()}
+function updateRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();clearInterval(roundFadeTimer);syncMusicButton();roundMusicStatus('Nhạc nghỉ trong lúc nhập kết quả; sẽ phát tiếp ở ván mới.')}else if(roundAudio.paused)playRoundMusic()}
+function toggleRoundMusic(){roundMusicOn=!roundMusicOn;try{localStorage.setItem('tien-sam-round-music',roundMusicOn?'1':'0')}catch(e){}if(roundMusicOn){roundMusicStarted=true;unlock();playRoundMusic()}else{roundAudio.pause();clearInterval(roundFadeTimer);syncMusicButton();roundMusicStatus('Đã tắt nhạc nền.')}}
 function nextRoundTrack(){roundTrackIndex=(roundTrackIndex+1)%ROUND_TRACKS.length;roundLoadedIndex=-1;loadRoundTrack();if(roundMusicOn&&!S.draft.length)playRoundMusic();else roundMusicStatus('Bài đã đổi sang: '+ROUND_TRACKS[roundTrackIndex].name)}
-roundAudio.addEventListener('ended',()=>{if(roundMusicOn&&!S.draft.length)nextRoundTrack()});roundAudio.addEventListener('error',()=>roundMusicStatus('Không tải được bài nhạc. Hãy kiểm tra kết nối mạng.'));$('#musicVolume').addEventListener('input',e=>roundAudio.volume=(+e.target.value||0)/100);
+function autoStartRoundMusic(e){if(!roundMusicOn||roundMusicStarted||document.querySelector('main').classList.contains('locked'))return;if(e.target.closest&&e.target.closest('#musicToggle'))return;roundMusicStarted=true;playRoundMusic()}
+syncMusicButton();roundAudio.addEventListener('ended',()=>{if(roundMusicOn&&!S.draft.length)nextRoundTrack()});roundAudio.addEventListener('error',()=>roundMusicStatus('Không tải được bài nhạc. Hãy kiểm tra kết nối mạng.'));$('#musicVolume').addEventListener('input',e=>{roundAudio.volume=(+e.target.value||0)/100;try{localStorage.setItem('tien-sam-round-volume',e.target.value)}catch(x){}});try{const v=localStorage.getItem('tien-sam-round-volume');if(v!==null){$('#musicVolume').value=v;roundAudio.volume=+v/100}}catch(e){}
 function mkWav(){
   const R=22050,L=Math.ceil(R*4.25),mix=new Float32Array(L),b=new Int16Array(L),notes=[[659,0,.22],[784,.2,.22],[988,.4,.28],[1318,.66,.62],[988,1.28,.18],[1174,1.44,.2],[1568,1.64,.72],[1318,2.35,.2],[1568,2.53,.2],[1976,2.73,.95],[1568,3.65,.18],[1976,3.8,.38]];
   notes.forEach(([f,t,d])=>{const s0=Math.floor(t*R),n=Math.floor((d+.12)*R);for(let i=0;i<n&&s0+i<L;i++){const x=i/R,ph=(x*f)%1,tri=4*Math.abs(ph-.5)-1,env=Math.min(1,(x-t)/.012)*Math.exp(-4*Math.max(0,x-t)/(d+.12));mix[s0+i]+=tri*env*.19}});
@@ -461,6 +461,7 @@ function unlock(){
   try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){}
 }
 ['click','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
+['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,autoStartRoundMusic,{passive:true}));
 let stT=0;
 function fanfare(){
   if(!sndOn())return;
