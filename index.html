@@ -60,11 +60,11 @@ textarea{width:100%;height:120px;margin-top:8px}
 <div class="line"><input type="text" id="nm" placeholder="Tên của bạn" maxlength="20"><button id="join">Vào bàn</button></div></section>
 <section id="pl"></section>
 
+<section><div class="mut">Báo sâm, cháy, chặt tứ quý, thối 2, ăn trắng</div>
+<div id="bonus"></div></section>
 <section><div id="game"></div>
 </section>
 
-<section><div class="mut">Báo sâm, cháy, chặt tứ quý, thối 2, ăn trắng</div>
-<div id="bonus"></div></section>
 
 <section id="draft"></section>
 
@@ -172,10 +172,11 @@ function rBonus(){
   const P=AP();
   if(P.length<2){$('#bonus').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
   if(!P.some(p=>p.id==ba))ba=P[0].id;
+  const AL=S.draft.some(x=>x.k=='game')?['chat','thoi']:Object.keys(TYPES);if(!AL.includes(mode)){mode=AL[0];bamt=null}
   const two=ROLE[mode].length==2,Q=P.filter(p=>p.id!=ba);
   if(two&&!Q.some(p=>p.id==bb))bb=Q[0].id;
   if(bamt==null)bamt=S.rules[mode];
-  $('#bonus').innerHTML=`<select id="mode" style="margin:10px 0">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k==mode?' selected':''}>${v}</option>`).join('')}</select><label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số tiền (điểm)</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}"><button class="p" id="addb">Thêm khoản này</button><p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;
+  $('#bonus').innerHTML=`<select id="mode" style="margin:10px 0">${Object.entries(TYPES).filter(([k])=>AL.includes(k)).map(([k,v])=>`<option value="${k}"${k==mode?' selected':''}>${v}</option>`).join('')}</select><label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số tiền (điểm)</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}"><button class="p" id="addb">Thêm khoản này</button><p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;
 }
 function rRules(){$('#rules').innerHTML=Object.keys(RL).map(k=>`<label>${RL[k]}<input type="number" class="w" data-rule="${k}" inputmode="numeric" min="0" value="${S.rules[k]}"></label>`).join('')}
 function pairs(){
@@ -251,7 +252,7 @@ function rReq(){
   else h=`<div><b>${wn}</b> không cho sửa ván ${q.n}.</div><button data-rq="clear" style="margin-top:10px">Đóng</button>`;
   el.hidden=false;el.innerHTML='<div class="mut">Yêu cầu sửa ván</div>'+h;
 }
-function lbl(){const b=$('#addg');if(b)b.textContent=S.draft.some(x=>x.k=='game')?'Cập nhật kết quả ván':'Ghi kết quả ván'}
+function lbl(){rBonus();const b=$('#addg');if(b)b.textContent=S.draft.some(x=>x.k=='game')?'Cập nhật kết quả ván':'Ghi kết quả ván'}
 const nextN=()=>Math.max(0,...S.rounds.map(r=>r.n))+1;
 function buildRound(){const E=eff(S.draft),d={};E.forEach(x=>Object.entries(x.d).forEach(([i,v])=>d[i]=(d[i]||0)+v));return {t:E.map(x=>x.t).join('; '),d,tr:E.flatMap(x=>x.tr||[]),w:(E.find(x=>x.k=='sam'&&x.w)||E.find(x=>x.k=='game'&&x.w)||{}).w||0,ents:S.draft.map(x=>({key:x.key,t:x.t,d:x.d,k:x.k,f:!!x.f,tr:x.tr||[],ts:x.ts,w:x.w||0,ch:x.ch||[],lc:x.lc||{},ty:x.ty||'',a:x.a||0,b:x.b||0}))}}
 const ST={
