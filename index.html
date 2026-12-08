@@ -105,7 +105,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 <section id="howto" class="guide"><details><summary>Hướng dẫn nhanh · cách tính điểm và lưu sổ</summary>
 <div class="steps"><div class="step"><b>1 · Vào bàn</b>Nhập tên một lần trên máy này.</div><div class="step"><b>2 · Ghi ván</b>Chọn người thắng, nhập số lá từng người còn lại.</div><div class="step"><b>3 · Chốt ván</b>Kiểm tra phần dự tính rồi bấm nút ghi hai lần để chốt.</div></div>
 <p><b>Tính điểm ván thường:</b> mỗi lá còn lại × điểm mỗi lá; còn đủ 10 lá thì tính điểm cháy. Người thắng nhận tổng điểm người khác trả.</p>
-<p><b>Khoản đặc biệt:</b> chọn loại khoản, người liên quan và số điểm. Báo sâm/ăn trắng: mỗi người còn lại trả mức đã đặt. Sâm bị chặn: người báo trả mức đó × số người trong bàn cho người chặn. Chặt 2 và thối 2 chuyển điểm giữa hai người được chọn.</p>
+<p><b>Khoản đặc biệt:</b> chọn loại khoản, người liên quan và số điểm. Phần nhập ván thường sẽ ẩn để gọn. Dùng nút cố định để xác nhận báo sâm, chặt 2 hoặc khoản đặc biệt khác. Báo sâm/ăn trắng: mỗi người còn lại trả mức đã đặt; sâm bị chặn: người báo trả mức đó × số người trong bàn cho người chặn.</p>
 <p><b>Sửa ván cuối:</b> dùng “Mở lại ván cuối để sửa”, chỉnh số lá/khoản rồi chốt lại. Trong bàn chung, người thắng ván cần đồng ý nếu người khác xin sửa. “Xóa ván cuối” xóa hẳn ván đó.</p>
 <p><b>Lưu dữ liệu:</b> bàn chung lưu trên máy chủ và tự đồng bộ; trình duyệt giữ bản sao để khôi phục khi máy chủ trống trong vòng 12 giờ. Máy chủ cần ổ lưu trữ bền nếu muốn giữ dữ liệu qua lần khởi động lại. Chế độ một máy lưu trong trình duyệt của máy đó.</p>
 </details></section>
@@ -148,7 +148,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 <div class="two"><button id="undo">Xóa ván cuối</button><button id="reset">Chơi lại từ đầu</button></div>
 
 <div id="iwbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58vh;display:flex;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35)"><div id="iwc" style="max-width:520px;width:100%;margin:0 auto;padding:12px 16px;overflow-y:auto;flex:1 1 auto"></div><div id="iwactions" class="iw-actions"></div></div>
-<div id="sambar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--card);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)"><button class="p" id="samquick" type="button" style="max-width:520px;display:block;margin:0 auto">♠ Báo sâm</button></div>
+<div id="sambar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--card);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)"><button class="p" id="samquicklocal" type="button" style="max-width:520px;display:block;margin:0 auto">♠ Báo sâm</button></div>
 <footer class="ft"><div class="gr"><svg viewBox='0 0 32 58' height='40' width='22'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='44' width='24'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='56' width='31'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='42' width='23'><use href='#gs'/></svg></div><div class="t2">Sâm club 75</div></footer>
 <script>
 const $=s=>document.querySelector(s);
@@ -194,7 +194,7 @@ const errT=e=>'Không ghi được lên bàn chung ('+((e&&e.code)||'lỗi')+').
 function w(p){p.then(()=>msg('')).catch(e=>msg(errT(e)))}
 const ser=e=>({...e,f:!!e.f,tr:JSON.stringify(e.tr||[])});
 function pe(x){let tr=x.tr,en=x.ents;if(typeof tr=='string'){try{tr=JSON.parse(tr)}catch(e){tr=[]}}if(typeof en=='string'){try{en=JSON.parse(en)}catch(e){en=null}}return {...x,tr:tr||[],ents:en||undefined}}
-let iw=false,lastN=-1,PR={},armB=0,armBT=0,arm=0,armT=0,winT=false,win=null,mode='samok',ba=null,bb=null,bamt=null;
+let iw=false,lastN=-1,PR={},armB=0,armBT=0,arm=0,armT=0,winT=false,win=null,mode='samok',ba=null,bb=null,bamt=null,samOpen=false,actionView='none';
 const TYPES={samok:'Báo sâm thành công',cay:'Báo sâm bị chặn',chat:'Chặt tứ quý (chặt 2)',thoi:'Thối 2',trang:'Ăn trắng'};
 const RL={samok:'Sâm thành công',cay:'Sâm bị chặn (nhân số người chơi)',chat:'Chặt tứ quý',thoi:'Thối 2',trang:'Ăn trắng'};
 const n=v=>Math.max(0,Math.round(+v)||0);
@@ -245,8 +245,10 @@ function rGame(){trackArc();
   if(BTN){gs.hidden=true;$('#game').innerHTML='';$('#iwc').innerHTML=HT;$('#iwactions').innerHTML='<button class="p" id="winselected" type="button">✓ Tôi thắng ván này</button><button class="p" id="samquick" type="button">♠ Báo sâm</button>';showBar(true)}else $('#game').innerHTML=HT;
 }
 function rSamBar(){const b=$('#sambar');if(!b)return;const allowed=!SYNC||(secMode()?isSec():true);b.hidden=!allowed||!$('#iwbar').hidden;if($('#iwbar').hidden)document.body.style.paddingBottom=b.hidden?'':(b.offsetHeight+12)+'px'}
+function rActionView(){const g=$('#gamecard'),b=$('#bonuscard');if(g)g.hidden=actionView=='bonus';if(b)b.hidden=actionView=='game'}
 const ROLE={samok:['Ai báo sâm?'],cay:['Ai báo sâm bị chặn?','Ai chặn sâm?'],trang:['Ai ăn trắng?'],chat:['Ai chặt?','Ai bị chặt 2?'],thoi:['Ai nhận điểm?','Ai bị thối 2?']};
-const NOTE={samok:'Mỗi người còn lại trả người báo số điểm này. Ván này không tính lá. Bấm “Thêm khoản này” hai lần để qua ván khác.',cay:'Người báo mất số điểm này × tổng số người chơi, người chặn nhận đúng số điểm đó, những người khác không mất gì. Ván này không tính lá. Bấm “Thêm khoản này” hai lần để qua ván khác.',trang:'Mỗi người còn lại trả người ăn trắng số điểm này.',chat:'Người bị chặt 2 trả riêng người chặt số điểm này, lá vẫn tính cho người thắng ván. Mỗi ván chỉ tính một lần chặt tứ quý, bấm lại sẽ thay khoản cũ.',thoi:'Người bị thối 2 trả người nhận số điểm này.'};
+const NOTE={samok:'Mỗi người còn lại trả người báo số điểm này. Ván này không tính lá. Dùng nút cố định để xác nhận, bấm lại để chốt ván.',cay:'Người báo mất số điểm này × tổng số người chơi, người chặn nhận đúng số điểm đó, những người khác không mất gì. Dùng nút cố định để xác nhận, bấm lại để chốt ván.',trang:'Mỗi người còn lại trả người ăn trắng số điểm này.',chat:'Người bị chặt 2 trả riêng người chặt số điểm này, lá vẫn tính cho người thắng ván. Mỗi ván chỉ tính một lần chặt tứ quý; dùng nút cố định để xác nhận hoặc thay khoản cũ.',thoi:'Người bị thối 2 trả người nhận số điểm này.'};
+function samBtnLabel(){const s=armB&&S.draft.some(x=>x.k=='sam');let t='♠ Báo sâm';if(samOpen&&actionView=='bonus')t=s?'✓ Bấm lại để chốt ván':'✓ Xác nhận '+(TYPES[mode]||'khoản này').toLowerCase();document.querySelectorAll('#samquick,#samquicklocal').forEach(b=>b.textContent=t)}
 function rBonus(){
   const P=AP();
   if(P.length<2){$('#bonus').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
@@ -255,7 +257,8 @@ function rBonus(){
   const two=ROLE[mode].length==2,Q=P.filter(p=>p.id!=ba);
   if(two&&!Q.some(p=>p.id==bb))bb=Q[0].id;
   if(bamt==null)bamt=S.rules[mode];
-  $('#bonus').innerHTML=`<select id="mode" style="margin:10px 0">${Object.entries(TYPES).filter(([k])=>AL.includes(k)).map(([k,v])=>`<option value="${k}"${k==mode?' selected':''}>${v}</option>`).join('')}</select><label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số điểm</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}"><button class="p" id="addb">${(mode=='samok'||mode=='cay')&&armB&&S.draft.some(x=>x.k=='sam')?'Bấm lần nữa để qua ván khác':'Thêm khoản này'}</button><p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;
+  const action='<button id="addb" hidden type="button"></button><p class="mut" style="margin:10px 0 0">Dùng nút cố định để xác nhận khoản này.</p>';
+  $('#bonus').innerHTML=`<select id="mode" style="margin:10px 0">${Object.entries(TYPES).filter(([k])=>AL.includes(k)).map(([k,v])=>`<option value="${k}"${k==mode?' selected':''}>${v}</option>`).join('')}</select><label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số điểm</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}">`+action+`<p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;samBtnLabel();
 }
 function rRules(){$('#rules').innerHTML=Object.keys(RL).map(k=>`<label>${RL[k]}<input type="number" class="w" data-rule="${k}" inputmode="numeric" min="0" value="${S.rules[k]}"></label>`).join('')}
 function pairs(){
@@ -333,9 +336,9 @@ function rReq(){
 }
 const gl=()=>S.draft.some(x=>x.k=='game')?(arm?'Bấm lần nữa để qua ván khác':'Cập nhật kết quả ván'):'Ghi kết quả ván';
 function showPR(){const e=$('#rcf');if(!e)return;const k=Object.keys(PR).length;e.innerHTML='<div class="mut" style="margin:10px 0 6px">'+(k?'Bạn vừa sửa số điểm. Bấm Xác nhận thì mới áp dụng cho cả bàn.':'Sửa số điểm xong, bấm Xác nhận để áp dụng cho cả bàn.')+'</div><button class="p" id="rok"'+(k?'':' disabled')+'>Xác nhận</button> <button id="rno" style="padding:8px 14px"'+(k?'':' disabled')+'>Huỷ</button>'}
-function lbl(){rBonus();const b=$('#addg');if(b)b.textContent=gl()}
-document.addEventListener('change',e=>{if(['mode','ba','bb','amt'].includes(e.target.id))armB=0});
-document.addEventListener('input',e=>{if(e.target.id=='amt')armB=0;if(arm&&e.target.classList&&e.target.classList.contains('lc')){arm=0;lbl()}});
+function lbl(){rBonus();const b=$('#addg');if(b)b.textContent=gl();samBtnLabel()}
+document.addEventListener('change',e=>{if(['mode','ba','bb','amt'].includes(e.target.id))armB=0;samBtnLabel()});
+document.addEventListener('input',e=>{if(e.target.id=='amt')armB=0;if(arm&&e.target.classList&&e.target.classList.contains('lc')){arm=0;lbl()}samBtnLabel()});
 const nextN=()=>Math.max(0,...S.rounds.map(r=>r.n))+1;
 function buildRound(){const E=eff(S.draft),d={};E.forEach(x=>Object.entries(x.d).forEach(([i,v])=>d[i]=(d[i]||0)+v));return {t:E.map(x=>x.t).join('; '),d,tr:E.flatMap(x=>x.tr||[]),w:(E.find(x=>x.k=='sam'&&x.w)||E.find(x=>x.k=='game'&&x.w)||{}).w||0,ents:S.draft.map(x=>({key:x.key,t:x.t,d:x.d,k:x.k,f:!!x.f,tr:x.tr||[],ts:x.ts,w:x.w||0,ch:x.ch||[],lc:x.lc||{},ty:x.ty||'',a:x.a||0,b:x.b||0}))}}
 const ST={
@@ -359,7 +362,7 @@ const ST={
       const r=buildRound();r.n=nextN();r.ts=Date.now();
       if(SYNC){await DB.doc('rounds/r'+pad(r.n)).set({...r,tr:JSON.stringify(r.tr),ents:JSON.stringify(r.ents)});await Promise.all(S.draft.map(x=>DB.doc('draft/'+x.key).delete()));msg('')}
       else{S.rounds.push(r);S.draft=[];all()}
-      afterNext(r);winT=false;iw=false;S.lcv={};hp=0;save();rGame();rHist();
+      afterNext(r);winT=false;iw=false;samOpen=false;actionView='none';rActionView();S.lcv={};hp=0;save();rGame();rHist();samBtnLabel();
     }catch(e){msg(errT(e))}
     busy=false;
   },
@@ -449,7 +452,16 @@ function rDraft(){chkSam();
 document.addEventListener('click',async e=>{
   const t=e.target,id=t.id;
   if(id=='winselected'){ $('#iwc').scrollTop=0;return }
-  if(id=='samquick'){mode='samok';bamt=S.rules.samok;armB=0;iw=false;$('#iwbar').hidden=true;rSamBar();rBonus();$('#bonuscard').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(id=='samquick'||id=='samquicklocal'){
+    if(AP().length<2){msg('Cần ít nhất 2 người trong bàn để ghi khoản.');actionView='bonus';rActionView();$('#bonuscard').scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(S.draft.some(x=>x.k=='game')&&samOpen&&(mode=='samok'||mode=='cay')){msg('Ván này đã có kết quả thường. Hãy bỏ khoản đó trước khi ghi báo sâm.');return}
+    if(samOpen&&actionView=='bonus'&&$('#addb')){$('#addb').click();return}
+    mode='samok';bamt=S.rules.samok;armB=0;iw=false;samOpen=true;actionView='bonus';rActionView();
+    const keepDock=SYNC&&!secMode()&&AP().some(p=>p.id==S.me);
+    if(keepDock){$('#iwc').innerHTML='<div class="mut" style="font-size:13px">Điền người và số điểm trong phần khoản đặc biệt; xác nhận bằng nút bên dưới.</div>';$('#iwactions').innerHTML='<button class="p" id="iwin" type="button">🏆 Tôi là người chiến thắng</button><button class="p" id="samquick" type="button">♠ Báo sâm</button>';$('#iwbar').hidden=false}
+    else $('#iwbar').hidden=true;
+    rSamBar();rBonus();$('#bonuscard').scrollIntoView({behavior:'smooth',block:'start'});return
+  }
   if(vo()&&t.closest&&t.closest('.lk'))return;
   if(id=='join')join();
   else if(t.dataset.md){if(!S.owner||!SYNC)return;w(DB.doc('mode/main').set({m:t.dataset.md}));if(t.dataset.md=='self')w(DB.doc('sec/main').delete())}
@@ -457,8 +469,8 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.leave){const id=+t.dataset.leave;if(cl==id){cl=0;clearTimeout(clT);ST.leave(id)}else{cl=id;clearTimeout(clT);clT=setTimeout(()=>{cl=0;rPl()},5000);rPl()}}
   else if(t.dataset.back)ST.back(+t.dataset.back)
   else if(t.dataset.del)ST.delPl(+t.dataset.del)
-  else if(id=='iwin'){lastN=S.rounds.length;iw=true;rGame()}
-  else if(id=='inot'){iw=false;arm=0;rGame()}
+  else if(id=='iwin'){lastN=S.rounds.length;iw=true;samOpen=false;actionView='game';rActionView();rGame()}
+  else if(id=='inot'){iw=false;arm=0;samOpen=false;actionView='none';rActionView();rGame()}
   else if(id=='addg'){
     if(arm&&S.draft.some(x=>x.k=='game')){arm=0;clearTimeout(armT);ST.next();return}
     flushCfg();if(SYNC&&(secMode()?!isSec():S.me!=win)){msg('Chỉ người thắng ván mới điền được số lá. Hãy chọn đúng “Ai thắng ván này?”.');return}const d={};const tr=[],ch=[],lc={};d[win]=0;let txt='';
