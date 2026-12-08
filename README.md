@@ -14,7 +14,13 @@ Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.js
 ## Đưa lên Render
 1. New > Web Service (không phải Static Site), chọn repository.
 2. Runtime: Node. Build Command: echo ok. Start Command: node server.js.
-3. Máy MỞ LINK ĐẦU TIÊN sẽ là chủ app: hãy tự mở trước khi gửi link cho mọi người.
+3. Trong Environment của dịch vụ, đặt `SAM_ACCESS_CODE` thành mã truy cập dài ít nhất 8 ký tự. Gửi mã này riêng cho người chơi; mã được lưu trong trình duyệt sau lần nhập đầu.
+4. Máy đầu tiên nhập mã và mở link sẽ là chủ app. Người không có mã chỉ xem được sổ; các thao tác ghi, sửa, xóa đều cần phiên truy cập hợp lệ.
+
+## Chạy máy chủ riêng
+- Đặt biến môi trường `SAM_ACCESS_CODE` trước khi chạy `node server.js` (ví dụ PowerShell: `$env:SAM_ACCESS_CODE='ma-rieng-dai-it-nhat-8-ky-tu'; node server.js`).
+- Nếu chưa cấu hình biến này, máy chủ từ chối xác thực và không cho ghi sổ.
+- Phiên ghi có hiệu lực 12 giờ. Sau khi hết hạn hoặc máy chủ khởi động lại, tải lại trang và nhập lại mã.
 
 ## Lưu ý
 - Gói Free của Render ngủ khi lâu không dùng và có thể mất dữ liệu khi khởi động lại. Nên bấm "Sao chép kết sổ" cuối buổi. Muốn giữ lâu hơn, gắn Disk và đặt biến DATA_DIR về thư mục của Disk.
@@ -28,3 +34,15 @@ Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.js
 
 ## Bàn đã chơi trước
 - Khi bấm "Chơi lại từ đầu", kết sổ và từng ván của bàn cũ được giữ trong mục "Bàn đã chơi trước" trên mỗi máy, đến khi thoát app (đóng tab/trình duyệt).
+
+## Cách tính điểm
+- Ván thường: mỗi người thua trả người thắng số lá còn lại nhân với "Điểm mỗi lá"; còn 10 lá thì dùng "Điểm cháy". Người thắng nhận tổng số điểm đó.
+- Báo sâm thành công và ăn trắng: mỗi người còn lại trả mức điểm tương ứng cho người thắng.
+- Báo sâm bị chặn: người báo trả mức điểm sâm bị chặn nhân tổng số người đang chơi cho người chặn.
+- Chặt 2 và thối 2: chuyển khoản điểm giữa hai người được chọn. Các mức điểm có thể đổi trong mục "Luật bàn".
+
+## Sửa kết quả đã ghi
+- "Mở lại ván cuối để sửa" đưa ván gần nhất về phần đang ghi; sửa số lá/khoản rồi bấm nút ghi kết quả hai lần để chốt lại.
+- Trong bàn chung, người thắng ván cần duyệt yêu cầu sửa nếu một người khác mở ván. Chủ bàn cũng có thể xóa ván cuối. "Chơi lại từ đầu" xóa toàn bộ bàn hiện tại, nên chỉ dùng khi muốn bắt đầu buổi mới.
+- Ứng dụng ghi nhật ký thao tác sửa/xóa và giữ danh sách bàn trước trên trình duyệt đến khi đóng tab.
+- Nút nổi "Báo sâm" cố định ở cạnh dưới màn hình; bấm nút để mở nhanh mục ghi báo sâm.
