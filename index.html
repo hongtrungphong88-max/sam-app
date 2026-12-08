@@ -51,6 +51,7 @@ textarea{width:100%;height:120px;margin-top:8px}
 #comeback[hidden]{display:none}#comeback{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:rgba(8,18,13,.78);backdrop-filter:blur(5px);animation:comeback-in .25s ease-out}
 #comeback .cb-card{position:relative;width:min(100%,440px);overflow:hidden;text-align:center;padding:28px 22px 20px;border:2px solid #f3c85b;border-radius:24px;color:#fff;background:radial-gradient(ellipse at top,#286844,#10271c 74%);box-shadow:0 16px 60px rgba(0,0,0,.55),0 0 36px rgba(243,200,91,.28)}
 #comeback .cb-fire{font-size:36px;line-height:1.1;letter-spacing:8px;animation:cb-pop .8s ease-in-out infinite alternate}
+#comeback .cb-fire.chicken{font-size:88px;letter-spacing:0;line-height:1}
 #comeback strong{display:block;margin:12px 0 8px;color:#ffe17a;font-size:clamp(26px,8vw,38px);line-height:1.15;text-shadow:0 3px 18px rgba(255,190,50,.42)}
 #comeback-note{font-size:17px;font-weight:700}#comeback button{margin-top:18px;max-width:180px;background:#f2c65b;color:#2b2412}
 @keyframes comeback-in{from{opacity:0}to{opacity:1}}@keyframes cb-pop{from{transform:scale(.92)}to{transform:scale(1.08)}}
@@ -90,6 +91,7 @@ details[open]>summary{color:var(--ac);margin-bottom:8px}
 .bonus-mode.active{background:var(--ac);color:var(--on);border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 65%,transparent)}
 #bonuspreview{background:var(--in);border-radius:14px;padding:12px;margin-top:12px}
 #bonuspreview .t{margin:4px 0;padding:7px 10px}
+.music-card{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--gold) 13%,var(--card)))}.music-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.music-song{font-weight:700;color:var(--ac)}.music-controls{display:flex;gap:8px;align-items:center;margin-top:10px}.music-controls button{flex:1}.music-vol{display:flex;align-items:center;gap:6px;font-size:13px}.music-vol input{width:90px}
 /* Giao diện điều hướng nhanh và ưu tiên thao tác trên điện thoại */
 main{max-width:760px}
 .hero{height:270px;border-radius:0 0 20px 20px;margin-bottom:10px}
@@ -111,6 +113,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 <p class="sub" id="st">Đang kết nối bàn chung…</p>
 <nav class="quicknav" aria-label="Đi đến mục"><a href="#joinsec">Vào bàn</a><a href="#gamecard">Ghi ván</a><a href="#bonuscard">Khoản thêm</a><a href="#scorecard">Kết sổ</a><a href="#howto">Cách tính & lưu</a></nav>
 <div id="msg" hidden></div>
+<section id="musiccard" class="music-card"><div class="music-head"><b>🎵 Nhạc chờ ván</b><span class="music-song" id="musicname">Đường Đến Ngày Vinh Quang</span></div><div class="music-controls"><button id="musicToggle" type="button">▶ Bật nhạc</button><button id="musicNext" type="button">⏭ Đổi bài</button><label class="music-vol">Âm lượng <input id="musicVolume" type="range" min="0" max="100" value="28"></label></div><div class="mut" id="musicStatus" style="font-size:13px;margin-top:8px">Bật nhạc khi bắt đầu chơi. Nhạc tạm dừng lúc ghi kết quả và phát lại khi sang ván mới.</div><audio id="roundmusic" preload="none"></audio></section>
 <section id="gate" hidden><label class="f" style="margin-top:0">Nhập mã bàn để vào</label><div class="line"><input type="password" id="gp" inputmode="numeric" placeholder="Mã bàn"><button id="gok">Vào</button></div><div id="gerr" class="mut" style="margin-top:8px"></div></section>
 
 <section id="modebox" hidden></section>
@@ -161,7 +164,7 @@ section[id],#scorecard{scroll-margin-top:64px}
 
 <div id="iwbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58vh;display:flex;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35)"><div id="iwc" style="max-width:520px;width:100%;margin:0 auto;padding:12px 16px;overflow-y:auto;flex:1 1 auto"></div><div id="iwactions" class="iw-actions"></div></div>
 <div id="sambar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--card);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)"><button class="p" id="samquicklocal" type="button" style="max-width:520px;display:block;margin:0 auto">♠ Báo sâm</button></div>
-<div id="comeback" hidden role="alert" aria-live="assertive" aria-atomic="true"><div class="cb-card"><div class="cb-fire" aria-hidden="true">🎆 💥 🎇</div><strong>Còn thở là còn Gỡ</strong><div id="comeback-note"></div><button id="comeback-close" type="button">Đã hiểu</button></div></div>
+<div id="comeback" hidden role="alert" aria-live="assertive" aria-atomic="true"><div class="cb-card"><div class="cb-fire" id="comeback-art" aria-hidden="true">🎆 💥 🎇</div><strong id="comeback-title">Còn thở là còn Gỡ</strong><div id="comeback-note"></div><button id="comeback-close" type="button">Đã hiểu</button></div></div>
 <footer class="ft"><div class="gr"><svg viewBox='0 0 32 58' height='40' width='22'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='44' width='24'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='56' width='31'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='42' width='23'><use href='#gs'/></svg></div><div class="t2">Sâm club 75</div></footer>
 <script>
 const $=s=>document.querySelector(s);
@@ -262,7 +265,8 @@ function rActionView(){const g=$('#gamecard'),b=$('#bonuscard');if(g)g.hidden=ac
 const ROLE={samok:['Ai báo sâm?'],cay:['Ai báo sâm bị chặn?','Ai chặn sâm?'],trang:['Ai ăn trắng?'],chat:['Ai chặt?','Ai bị chặt 2?'],thoi:['Ai nhận điểm?','Ai bị thối 2?']};
 const BNAME={samok:'Báo sâm',cay:'Sâm bị chặn',chat:'Chặt 2',thoi:'Thối 2',trang:'Ăn trắng'};
 const NOTE={samok:'Mỗi người còn lại trả người báo số điểm này. Ván này không tính lá. Dùng nút cố định để xác nhận, bấm lại để chốt ván.',cay:'Người báo mất số điểm này × tổng số người chơi, người chặn nhận đúng số điểm đó, những người khác không mất gì. Dùng nút cố định để xác nhận, bấm lại để chốt ván.',trang:'Mỗi người còn lại trả người ăn trắng số điểm này.',chat:'Người bị chặt 2 trả riêng người chặt số điểm này, lá vẫn tính cho người thắng ván. Mỗi ván chỉ tính một lần chặt tứ quý; dùng nút cố định để xác nhận hoặc thay khoản cũ.',thoi:'Người bị thối 2 trả người nhận số điểm này.'};
-function samBtnLabel(){const s=armB&&S.draft.some(x=>x.k=='sam');let t='♠ Báo sâm';if(samOpen&&actionView=='bonus')t=s?'✓ Bấm lại để chốt ván':'✓ Xác nhận '+(BNAME[mode]||'khoản này').toLowerCase();document.querySelectorAll('#samquick,#samquicklocal').forEach(b=>b.textContent=t)}
+function canEnterSam(){if(!SYNC||secMode()||(mode!='samok'&&mode!='cay'))return true;const actor=mode=='samok'?+($('#ba')||{}).value:+($('#bb')||{}).value;return !!S.me&&S.me==actor}
+function samBtnLabel(){const s=armB&&S.draft.some(x=>x.k=='sam'),confirming=samOpen&&actionView=='bonus',guarded=confirming&&SYNC&&!secMode()&&(mode=='samok'||mode=='cay');let t='♠ Báo sâm';if(confirming)t=s?'✓ Bấm lại để chốt ván':'✓ Xác nhận '+(BNAME[mode]||'khoản này').toLowerCase();if(guarded&&!canEnterSam())t=mode=='samok'?'Chỉ người báo sâm mới xác nhận':'Chỉ người chặn sâm mới xác nhận';document.querySelectorAll('#samquick,#samquicklocal').forEach(b=>{b.textContent=t;b.disabled=!!(guarded&&!canEnterSam())})}
 function rBonus(){
   const P=AP();
   if(P.length<2){$('#bonus').innerHTML='<div class="c">Cần ít nhất 2 người trong bàn.</div>';return}
@@ -271,7 +275,8 @@ function rBonus(){
   const two=ROLE[mode].length==2,Q=P.filter(p=>p.id!=ba);
   if(two&&!Q.some(p=>p.id==bb))bb=Q[0].id;
   if(bamt==null)bamt=S.rules[mode];
-  const action='<div id="bonuspreview"></div><button id="addb" hidden type="button"></button><p class="mut" style="margin:10px 0 0">Dùng nút cố định để xác nhận khoản này.</p>';
+  const hint=SYNC&&!secMode()&&mode=='samok'?'Trên bàn chung, chỉ người báo sâm thành công được chọn ở trên mới xác nhận.':SYNC&&!secMode()&&mode=='cay'?'Trên bàn chung, chỉ người chặn sâm được chọn ở trên mới xác nhận.':'Dùng nút cố định để xác nhận khoản này.';
+  const action='<div id="bonuspreview"></div><button id="addb" hidden type="button"></button><p class="mut" style="margin:10px 0 0">'+hint+'</p>';
   const modes='<div class="bonus-modes">'+AL.map(k=>`<button type="button" class="bonus-mode${k==mode?' active':''}" data-bmode="${k}">${BNAME[k]}</button>`).join('')+'</div>';
   $('#bonus').innerHTML=modes+`<label class="f"><b>${ROLE[mode][0]}</b></label><select id="ba">${opt(P,ba)}</select>`+(two?`<label class="f"><b>${ROLE[mode][1]}</b></label><select id="bb">${opt(Q,bb)}</select>`:'')+`<label class="f">Số điểm</label><input type="number" class="w" id="amt" inputmode="numeric" min="0" value="${bamt}">`+action+`<p class="mut" style="margin:10px 0 0">${NOTE[mode]}</p>`;rBonusPreview();samBtnLabel();
 }
@@ -430,6 +435,14 @@ function push(t,d,k,f,tr,wn,ex){
 const T0=Date.now(),seenS=new Set();let AC=null;
 const sndOn=()=>{try{return localStorage.getItem('tien-sam-snd')!='0'}catch(e){return true}};
 let SA=null;
+const ROUND_TRACKS=[{name:'Đường Đến Ngày Vinh Quang',url:'music/duong-den-ngay-vinh-quang.mp3'},{name:'Lưu Niên',url:'music/luu-nien.mp3'},{name:'Không Môn Đăng Hộ Đối Remix',url:'music/khong-mon-dang-ho-doi-remix.mp3'}];let roundMusicOn=false,roundTrackIndex=0,roundLoadedIndex=-1;const roundAudio=$('#roundmusic');
+function roundMusicStatus(s){$('#musicStatus').textContent=s}
+function loadRoundTrack(){if(roundLoadedIndex==roundTrackIndex)return;roundLoadedIndex=roundTrackIndex;roundAudio.src=ROUND_TRACKS[roundTrackIndex].url;$('#musicname').textContent=ROUND_TRACKS[roundTrackIndex].name;roundAudio.load()}
+function playRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();$('#musicToggle').textContent='▶ Nhạc chờ ván sau';roundMusicStatus('Nhạc đang tạm nghỉ trong lúc ghi kết quả; sẽ phát tiếp khi sang ván mới.');return}loadRoundTrack();roundAudio.volume=(+$('#musicVolume').value||0)/100;roundAudio.play().then(()=>{$('#musicToggle').textContent='⏸ Tạm dừng nhạc';roundMusicStatus('Đang phát: '+ROUND_TRACKS[roundTrackIndex].name)}).catch(()=>{roundMusicStatus('Chưa phát được. Chạm “Bật nhạc” lần nữa để cho phép trình duyệt phát nhạc.')})}
+function updateRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();$('#musicToggle').textContent='▶ Nhạc chờ ván sau';roundMusicStatus('Nhạc đang tạm nghỉ trong lúc ghi kết quả; sẽ phát tiếp khi sang ván mới.')}else if(roundAudio.paused)playRoundMusic()}
+function toggleRoundMusic(){if(roundMusicOn){roundMusicOn=false;roundAudio.pause();$('#musicToggle').textContent='▶ Bật nhạc';roundMusicStatus('Nhạc đã tạm dừng.')}else{roundMusicOn=true;unlock();playRoundMusic()}}
+function nextRoundTrack(){roundTrackIndex=(roundTrackIndex+1)%ROUND_TRACKS.length;roundLoadedIndex=-1;loadRoundTrack();if(roundMusicOn&&!S.draft.length)playRoundMusic();else roundMusicStatus('Bài đã đổi sang: '+ROUND_TRACKS[roundTrackIndex].name)}
+roundAudio.addEventListener('ended',()=>{if(roundMusicOn&&!S.draft.length)nextRoundTrack()});roundAudio.addEventListener('error',()=>roundMusicStatus('Không tải được bài nhạc. Hãy kiểm tra kết nối mạng.'));$('#musicVolume').addEventListener('input',e=>roundAudio.volume=(+e.target.value||0)/100);
 function mkWav(){
   const R=22050,L=Math.ceil(R*4.25),mix=new Float32Array(L),b=new Int16Array(L),notes=[[659,0,.22],[784,.2,.22],[988,.4,.28],[1318,.66,.62],[988,1.28,.18],[1174,1.44,.2],[1568,1.64,.72],[1318,2.35,.2],[1568,2.53,.2],[1976,2.73,.95],[1568,3.65,.18],[1976,3.8,.38]];
   notes.forEach(([f,t,d])=>{const s0=Math.floor(t*R),n=Math.floor((d+.12)*R);for(let i=0;i<n&&s0+i<L;i++){const x=i/R,ph=(x*f)%1,tri=4*Math.abs(ph-.5)-1,env=Math.min(1,(x-t)/.012)*Math.exp(-4*Math.max(0,x-t)/(d+.12));mix[s0+i]+=tri*env*.19}});
@@ -463,27 +476,29 @@ function waFan(){
   [1.08,2.28,3.42].forEach((t,j)=>{const len=Math.floor(AC.sampleRate*.5),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const src=AC.createBufferSource(),filter=AC.createBiquadFilter(),g=AC.createGain(),a=AC.currentTime+t;src.buffer=buf;filter.type='highpass';filter.frequency.value=850;g.gain.setValueAtTime(.0001,a);g.gain.linearRampToValueAtTime(.23,a+.012);g.gain.exponentialRampToValueAtTime(.001,a+.46+j*.04);src.connect(filter);filter.connect(g);g.connect(AC.destination);src.start(a);src.stop(a+.5)});
 }
 const seenAlerts=new Set();let comebackTimer=0;
-function showComeback(note){const box=$('#comeback');if(!box)return;$('#comeback-note').textContent=note;box.hidden=false;clearTimeout(comebackTimer);comebackTimer=setTimeout(()=>{box.hidden=true},9000)}
+function showComeback(note,chicken=false){const box=$('#comeback');if(!box)return;$('#comeback-title').textContent=chicken?'Con Gà':'Còn thở là còn Gỡ';const art=$('#comeback-art');art.textContent=chicken?'🐔':'🎆 💥 🎇';art.classList.toggle('chicken',chicken);$('#comeback-note').textContent=note;box.hidden=false;clearTimeout(comebackTimer);comebackTimer=setTimeout(()=>{box.hidden=true},9000)}
 function chkSam(){S.draft.forEach(x=>{const k=x.key+':'+x.ts;
   if(x.ty=='samok'&&!seenS.has(k)){seenS.add(k);if(+x.ts>=T0)fanfare()}
   if(!S.me||seenAlerts.has(k+':'+S.me))return;
-  let note='';if(x.ty=='cay'&&+x.a==S.me)note='Bạn vừa bị chặn sâm.';else if(x.ty=='chat'&&+x.b==S.me)note='Bạn vừa bị chặt 2.';else if(x.k=='game'&&(x.ch||[]).some(i=>+i==S.me))note='Bạn vừa bị cháy.';
-  if(note){seenAlerts.add(k+':'+S.me);if(+x.ts>=T0)showComeback(note)}
+  let note='',chicken=false;const lc=Number(x.lc&&x.lc[S.me]);if(x.ty=='cay'&&+x.a==S.me)note='Bạn vừa bị chặn sâm.';else if(x.ty=='samok'&&+x.a!=S.me&&Number(x.d&&x.d[S.me])<0)note='Bạn vừa bị báo sâm thành công và mất điểm.';else if(x.ty=='chat'&&+x.b==S.me)note='Bạn vừa bị chặt 2.';else if(x.k=='game'&&!dead(S.draft,x)&&lc>=7&&lc<=9){note='Bạn còn '+lc+' lá trong ván này.';chicken=true}else if(x.k=='game'&&(x.ch||[]).some(i=>+i==S.me))note='Bạn vừa bị cháy.';
+  if(note){seenAlerts.add(k+':'+S.me);if(+x.ts>=T0)showComeback(note,chicken)}
 })}
-function rDraft(){chkSam();
+function rDraft(){chkSam();updateRoundMusic();
   const D=S.draft,tl={},wi=(eff(D).find(x=>x.k=='sam'&&x.w)||eff(D).find(x=>x.k=='game'&&x.w)||{}).w;
   eff(D).forEach(x=>Object.entries(x.d).forEach(([i,v])=>tl[i]=(tl[i]||0)+v));
   $('#draft').innerHTML=`<div class="mut">Ván ${S.rounds.length+1} · ${wi?'Người thắng: <b>'+esc(nm(wi))+'</b>':'chưa ghi người thắng'} (chưa tính vào dư nợ)</div>`+(D.length?D.map(x=>`<div class="h"><button data-ud="${x.key}" style="float:right;padding:2px 10px" aria-label="Bỏ khoản này">×</button>${esc(x.t)}${dead(D,x)?' <i class="mut">(không tính vì đã báo sâm)</i>':''}<small>${detail(x)}</small></div>`).join('')+'<div class="f">Dự tính ván này (chưa cộng vào tổng):</div>'+Object.entries(tl).filter(e=>e[1]).map(([id,v])=>`<div class="t"><span>${esc(nm(id))}</span><b class="${cls(v)}">${fmt(v)}</b></div>`).join(''):'<div class="c">Chưa ghi gì trong ván này.</div>')+(D.some(x=>x.k=='game')?'<div class="mut" style="font-size:13px;margin-top:8px">Bấm nút ghi kết quả ván hai lần để qua ván khác.</div>':'');
 }
 document.addEventListener('click',async e=>{
   const t=e.target,id=t.id;
+  if(id=='musicToggle'){toggleRoundMusic();return}
+  if(id=='musicNext'){nextRoundTrack();return}
   if(id=='comeback-close'){clearTimeout(comebackTimer);$('#comeback').hidden=true;return}
   if(id=='winselected'){ $('#iwc').scrollTop=0;return }
   if(id=='samquick'||id=='samquicklocal'){
     if(AP().length<2){msg('Cần ít nhất 2 người trong bàn để ghi khoản.');actionView='bonus';rActionView();$('#bonuscard').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(S.draft.some(x=>x.k=='game')&&samOpen&&(mode=='samok'||mode=='cay')){msg('Ván này đã có kết quả thường. Hãy bỏ khoản đó trước khi ghi báo sâm.');return}
     if(samOpen&&actionView=='bonus'&&$('#addb')){$('#addb').click();return}
-    mode='samok';bamt=S.rules.samok;armB=0;iw=false;samOpen=true;actionView='bonus';rActionView();
+    mode='samok';if(SYNC&&!secMode()&&S.me)ba=S.me;bamt=S.rules.samok;armB=0;iw=false;samOpen=true;actionView='bonus';rActionView();
     const keepDock=SYNC&&!secMode()&&AP().some(p=>p.id==S.me);
     if(keepDock){$('#iwc').innerHTML='<div class="mut" style="font-size:13px">Điền người và số điểm trong phần khoản đặc biệt; xác nhận bằng nút bên dưới.</div>';$('#iwactions').innerHTML='<button class="p" id="iwin" type="button">🏆 Tôi là người chiến thắng</button><button class="p" id="samquick" type="button">♠ Báo sâm</button>';$('#iwbar').hidden=false}
     else $('#iwbar').hidden=true;
@@ -491,7 +506,7 @@ document.addEventListener('click',async e=>{
   }
   if(vo()&&t.closest&&t.closest('.lk'))return;
   if(id=='join')join();
-  else if(t.dataset.bmode){mode=t.dataset.bmode;bamt=null;armB=0;rBonus()}
+  else if(t.dataset.bmode){mode=t.dataset.bmode;if(SYNC&&!secMode()&&S.me){if(mode=='samok')ba=S.me;if(mode=='cay'){bb=S.me;if(+ba==S.me)ba=AP().find(p=>p.id!=S.me)?.id||ba}}bamt=null;armB=0;rBonus()}
   else if(t.dataset.md){if(!S.owner||!SYNC)return;w(DB.doc('mode/main').set({m:t.dataset.md}));if(t.dataset.md=='self')w(DB.doc('sec/main').delete())}
   else if(t.dataset.sec){if(!SYNC)return;if(t.dataset.sec=='claim'){if(!S.sec)w(DB.doc('sec/main').set({dev:DEV,ts:Date.now()}))}else if(S.owner||(S.sec&&S.sec.dev===DEV))w(DB.doc('sec/main').delete())}
   else if(t.dataset.leave){const id=+t.dataset.leave;if(cl==id){cl=0;clearTimeout(clT);ST.leave(id)}else{cl=id;clearTimeout(clT);clT=setTimeout(()=>{cl=0;rPl()},5000);rPl()}}
@@ -509,10 +524,12 @@ document.addEventListener('click',async e=>{
   else if(id=='rno'){PR={};showPR();rRules();($('#per')||{}).value=S.per;($('#chay')||{}).value=S.cm;bamt=null;rBonus()}
   else if(id=='addb'){
     if((mode=='samok'||mode=='cay')&&armB&&S.draft.some(x=>x.k=='sam')){armB=0;clearTimeout(armBT);ST.next();return}
-    flushCfg();const a=+$('#ba').value,amt=n($('#amt').value),o=AP().filter(p=>p.id!=a),d={},tr=[];
+    flushCfg();const a=+$('#ba').value,bid=+($('#bb')||{}).value,amt=n($('#amt').value),o=AP().filter(p=>p.id!=a),d={},tr=[];
+    if(SYNC&&!secMode()&&mode=='samok'&&S.me!=a){msg('Chỉ người báo sâm thành công được chọn mới có thể nhập khoản này.');return}
+    if(SYNC&&!secMode()&&mode=='cay'&&S.me!=bid){msg('Chỉ người chặn sâm được chọn mới có thể nhập khoản này.');return}
     if(mode=='samok'||mode=='trang'){d[a]=amt*o.length;o.forEach(p=>{d[p.id]=-amt;tr.push([p.id,a,amt])})}
-    else if(mode=='cay'){const b=+$('#bb').value;d[a]=-amt*AP().length;d[b]=amt*AP().length;tr.push([a,b,amt*AP().length])}
-    else{const b=+$('#bb').value;d[a]=amt;d[b]=-amt;tr.push([b,a,amt])}
+    else if(mode=='cay'){const b=bid;d[a]=-amt*AP().length;d[b]=amt*AP().length;tr.push([a,b,amt*AP().length])}
+    else{const b=bid;d[a]=amt;d[b]=-amt;tr.push([b,a,amt])}
     if(mode=='samok'||mode=='cay'){armB=1;clearTimeout(armBT);armBT=setTimeout(()=>{armB=0;rBonus()},10000)}
     push(TYPES[mode]+': '+nm(a)+(mode=='chat'||mode=='thoi'||mode=='cay'?' / '+nm($('#bb').value):''),d,(mode=='samok'||mode=='cay')?'sam':mode=='chat'?'chat':'b',mode=='samok'||mode=='cay',tr,mode=='samok'?a:mode=='cay'?+$('#bb').value:0,{ty:mode,a,b:(mode=='chat'||mode=='thoi'||mode=='cay')?+$('#bb').value:0});
   }else if(id=='next')ST.next();

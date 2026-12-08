@@ -28,6 +28,8 @@ http.createServer(async(q,s)=>{
     if(!validSession(q)){s.writeHead(401);return s.end('Sign in required')}
     const b=await body(q);if(!D._owner&&b.d){D._owner=b.d;save()}
     s.writeHead(200,{'Content-Type':'application/json'});return s.end(JSON.stringify({owner:!!b.d&&D._owner===b.d}))}
+  const audioFiles={'/music/duong-den-ngay-vinh-quang.mp3':path.join(__dirname,'music','duong-den-ngay-vinh-quang.mp3'),'/music/luu-nien.mp3':path.join(__dirname,'music','luu-nien.mp3'),'/music/khong-mon-dang-ho-doi-remix.mp3':path.join(__dirname,'music','khong-mon-dang-ho-doi-remix.mp3')};
+  if(audioFiles[u]){fs.stat(audioFiles[u],(e,st)=>{if(e){s.writeHead(404);return s.end('Not found')}const m=(q.headers.range||'').match(/^bytes=(\d*)-(\d*)$/);let start=0,end=st.size-1;if(m){start=m[1]?Number(m[1]):0;end=m[2]?Math.min(Number(m[2]),st.size-1):end;if(start>end||start>=st.size){s.writeHead(416,{'Content-Range':'bytes */'+st.size});return s.end()}s.writeHead(206,{'Content-Type':'audio/mpeg','Content-Length':end-start+1,'Content-Range':'bytes '+start+'-'+end+'/'+st.size,'Accept-Ranges':'bytes','Cache-Control':'public, max-age=86400'})}else s.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':st.size,'Accept-Ranges':'bytes','Cache-Control':'public, max-age=86400'});fs.createReadStream(audioFiles[u],{start,end}).pipe(s)});return}
   if(u=='/'||u=='/index.html'){
     fs.readFile(path.join(__dirname,'index.html'),(e,x)=>{s.writeHead(e?404:200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'});s.end(x)});return}
   s.writeHead(404);s.end();
