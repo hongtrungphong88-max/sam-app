@@ -1,6 +1,6 @@
 # Sâm club 75
 
-Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.json, render.yaml và thư mục music chứa ba bài nhạc chờ.
+Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.json, render.yaml và thư mục music chứa các bài nhạc chờ.
 
 ## Tính năng
 - Có thể sao chép link ứng dụng trong Cài đặt để mở bằng trình duyệt khác; trong chế độ bàn chung, trình duyệt mới có thể tiếp tục bằng tên người chơi đang có.
@@ -9,9 +9,10 @@ Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.js
 - Chế độ thư ký: chủ app (máy mở đầu tiên) chọn "Thư ký ghi"; một máy nhận làm thư ký ghi cho cả bàn, các máy khác chỉ xem. Thư ký thêm đủ người chơi.
 - Các máy tự cập nhật cùng một sổ.
 - Có thể chuyển cả bàn giữa Sâm (mặc định) và Phỏm. Lịch sử, ván đang nhập và kết sổ được tách riêng theo trò; danh sách người chơi vẫn dùng chung.
+- Sau khi đã chốt ván đầu tiên, nút đổi trò bị khóa trong suốt buổi chơi. Muốn chuyển giữa Sâm và Phỏm, chủ bàn chọn “Chơi lại từ đầu” để bắt đầu buổi mới.
 - Phỏm: nhập điểm bài rác từng người, tự xếp thứ hạng (điểm thấp thắng), đánh dấu Móm, hoặc ghi Ù/Ù đền và ăn chốt. Mức phạt tùy chỉnh ở Luật bàn; mặc định thứ hạng sau nhất tăng từng bậc 1.000, Móm 4.000, Ù 20.000/người, Ù đền 60.000, ăn chốt 10.000.
 - Khi lưu khoản nhập hoặc chốt ván thành công, ứng dụng rung nhẹ và phát tiếng bíp. Có thể bật/tắt riêng từng phản hồi trong Cài đặt; lựa chọn được nhớ trên từng trình duyệt.
-- Nhạc nền phát nhẹ sau thao tác đầu tiên trên app, phát luân phiên ba bài, tạm nghỉ lúc ghi kết quả và tiếp tục ở ván mới. Mỗi máy có thể tắt nhạc hoặc đổi âm lượng riêng.
+- Nhạc nền phát nhẹ sau thao tác đầu tiên trên app, phát luân phiên các bài trong thư mục music, tạm nghỉ lúc ghi kết quả và tiếp tục ở ván mới. Mỗi máy có thể tắt nhạc hoặc đổi âm lượng riêng.
 - Có nút “Qua bài” cạnh nút phát/dừng để chuyển nhanh sang bài kế tiếp; danh sách bài vẫn có thể mở trong “Chọn bài · Âm lượng”.
 - Người bị mất điểm vì báo sâm thành công, người báo sâm bị chặn, người bị chặt 2 hoặc bị cháy sẽ thấy biểu ngữ “Còn thở là còn Gỡ”. Người thua từ 7–9 lá sẽ thấy biểu ngữ “Con Gà” kèm hình gà. Các biểu ngữ hiện trên máy đã vào bàn bằng tên của người đó.
 - Biểu ngữ chỉ hiện sau khi chốt ván; trên mỗi trình duyệt, biểu ngữ giữ nguyên cho đến khi người chơi bấm “Đã hiểu”. Nếu máy mất kết nối tạm thời, ván mới đã chốt sẽ được nhận lại khi đồng bộ.
