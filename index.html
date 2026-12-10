@@ -159,6 +159,13 @@ input[type=number]{font-variant-numeric:tabular-nums;font-weight:760}input[type=
 .ft{color:rgba(241,248,242,.72)}.ft .t2{font-weight:800;letter-spacing:.09em}
 @media(max-width:520px){main{padding:12px 12px 24px}.hero{height:190px;margin:-12px -12px 12px;border-radius:0 0 22px 22px}.hero h1{margin:0 15px 15px;font-size:30px}.quicknav{margin-inline:-3px;padding:7px 3px 8px;gap:5px}.quicknav-links{gap:6px}.quicknav a{min-height:42px;padding:8px 11px;font-size:12px}.quicknav .join-quick{padding-inline:11px}.watchbar{top:51px;grid-template-columns:minmax(96px,.72fr) minmax(0,1.28fr);gap:5px;padding:6px;border-radius:15px}.watch-card{min-height:52px;padding:3px 5px}.watch-card>span{font-size:10px}.watch-card>b{font-size:14px}.watch-card small{font-size:11px}.watch-totals{gap:4px}.watch-chip{padding:4px 7px;font-size:11px}section{padding:14px;border-radius:17px}.line{gap:7px}.line button{padding-inline:12px}.two{gap:8px}#iwc{padding:10px 12px!important}#iwc .row input.lc{flex-basis:82px;width:82px;height:56px;font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.quicknav .join-quick{min-height:48px;padding:10px 18px;font-size:14px;font-weight:850;letter-spacing:.01em;box-shadow:0 6px 18px rgba(212,168,73,.24)}
+#joinbackdrop[hidden]{display:none!important}#joinbackdrop{position:fixed;inset:0;z-index:24;background:rgba(4,15,10,.58);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#joinsec.join-panel-open{position:fixed!important;left:50%;right:auto;bottom:0;z-index:25;width:min(100vw,560px);max-height:min(46vh,360px);overflow-y:auto;margin:0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);border:1px solid var(--bd);border-bottom:0;border-radius:24px 24px 0 0;background:var(--card);box-shadow:0 -16px 44px rgba(0,0,0,.28)}
+.join-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.join-panel-head>div{display:grid;gap:3px}.join-panel-head strong{color:var(--ac);font-size:18px}.join-panel-head small{color:var(--mut);font-size:13px}.join-panel-head button{flex:0 0 44px;width:44px;min-height:44px;padding:8px;border-radius:50%;font-size:17px}
+#joinsec .line input{height:52px;font-size:17px}#joinsec #join{flex:0 0 auto;min-width:116px;min-height:52px;padding:11px 18px;border-color:var(--ac);background:var(--ac);color:var(--on);font-weight:850}
+@media(max-width:520px){.quicknav .join-quick{min-height:48px;padding:10px 14px;font-size:13px}#joinsec.join-panel-open{width:100vw;max-height:min(42vh,330px);padding:16px 15px calc(16px + env(safe-area-inset-bottom,0px))}#joinsec #join{min-width:105px}}
 </style></head><body><svg width='0' height='0' style='position:absolute;width:0;height:0;overflow:hidden' aria-hidden='true'><symbol id='gs' viewBox='0 0 32 58'><ellipse cx='16' cy='8' rx='3.2' ry='7' fill='#4f9d5d'/><ellipse cx='9' cy='13' rx='2.8' ry='6' transform='rotate(-38 9 13)' fill='#5fae6c'/><ellipse cx='23' cy='13' rx='2.8' ry='6' transform='rotate(38 23 13)' fill='#5fae6c'/><path d='M16 14V21' stroke='#3f8a4e' stroke-width='2' fill='none'/><circle cx='16' cy='14.5' r='2' fill='#e0453a'/><path d='M13 21C10 22 9 26 10 31C8 32 4 34 3 39C5 38 8 36 10 36C10 41 9 47 7 53C10 52 12 48 13 44C14 48 15 52 16 56C17 52 18 48 19 44C20 48 22 52 25 53C23 47 22 41 22 36C24 36 27 38 29 39C28 34 24 32 22 31C23 26 22 22 19 21Z' fill='#ecc98a' stroke='#b8924f' stroke-width='1' stroke-linejoin='round'/><path d='M11 25H21M10.5 28H21.5M10 31H22' stroke='#b8924f' stroke-width='.9' opacity='.7' fill='none'/><path d='M13 46L11 55M19 46L21 55M16 50V57' stroke='#c9a35f' stroke-width='.8' opacity='.8' fill='none'/></symbol></svg><main>
 <header class="hero"><h1>Sâm club 75</h1><div class="gp"><svg viewBox='0 0 32 58' height='46' width='25'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='64' width='35'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg></div></header>
 <p class="sub" id="st">Đang kết nối bàn chung…</p>
@@ -177,7 +184,7 @@ input[type=number]{font-variant-numeric:tabular-nums;font-weight:760}input[type=
 <p><b>Sửa ván cuối:</b> dùng “Mở lại ván cuối để sửa”, chỉnh số lá/khoản rồi chốt lại. Trong bàn chung, người thắng ván cần đồng ý nếu người khác xin sửa. “Xóa ván cuối” xóa hẳn ván đó.</p>
 <p><b>Lưu dữ liệu:</b> bàn chung lưu trên máy chủ và tự đồng bộ; trình duyệt giữ bản sao để khôi phục khi máy chủ trống trong vòng 12 giờ. Máy chủ cần ổ lưu trữ bền nếu muốn giữ dữ liệu qua lần khởi động lại. Chế độ một máy lưu trong trình duyệt của máy đó.</p>
 </details></section>
-<section id="joinsec" class="toolbar-managed toolbar-hidden"><details id="joindetails"><summary>👤 Thông tin vào bàn</summary><div id="joinmsg" class="mut" style="margin:8px 0"></div><label class="f" style="margin-top:0">Nhập tên của bạn để vào bàn</label><div class="line"><input type="text" id="nm" placeholder="Tên của bạn" maxlength="20"><button id="join">Vào bàn</button></div></details></section>
+<div id="joinbackdrop" hidden></div><section id="joinsec" class="toolbar-managed toolbar-hidden"><div class="join-panel-head"><div><strong>👤 Vào bàn</strong><small>Nhập tên để tham gia và theo dõi ván chơi</small></div><button id="closejoin" type="button" aria-label="Đóng bảng vào bàn">✕</button></div><div id="joinmsg" class="mut" style="margin:8px 0"></div><label class="f" style="margin-top:0" for="nm">Tên của bạn</label><div class="line"><input type="text" id="nm" placeholder="Nhập tên của bạn" maxlength="20" autocomplete="name"><button id="join">Vào bàn</button></div></section>
 
 <section id="gamecard" class="toolbar-managed toolbar-hidden"><details id="gamedetails"><summary>✍️ Ghi kết quả ván</summary><div id="game"></div></details></section>
 <section id="draftcard" class="toolbar-managed toolbar-hidden"><details><summary id="draftsummary">Chi tiết ván đang nhập</summary><div id="draft"></div></details></section>
@@ -496,11 +503,16 @@ syncMusicButton();$('#musicSelect').value=String(roundTrackIndex);$('#musicSelec
 function showToolbarSection(id,toggle=true){
   const targets=id==='gamecard'?[$('#gamecard'),$('#draftcard')].filter(Boolean):[$('#'+id)].filter(Boolean);
   const wasOpen=targets.length&&targets.every(x=>!x.classList.contains('toolbar-hidden'));
-  document.querySelectorAll('.toolbar-managed').forEach(x=>x.classList.add('toolbar-hidden'));
+  document.querySelectorAll('.toolbar-managed').forEach(x=>{x.classList.add('toolbar-hidden');x.classList.remove('join-panel-open')});
+  $('#joinbackdrop').hidden=true;
   if(toggle&&wasOpen)return;
   if(id==='gamecard'){actionView='game';rActionView()}
   if(id==='bonuscard'){actionView='bonus';rActionView()}
   targets.forEach(x=>x.classList.remove('toolbar-hidden'));
+  if(id==='joinsec'){
+    targets[0].classList.add('join-panel-open');$('#joinbackdrop').hidden=false;
+    requestAnimationFrame(()=>$('#nm')?.focus({preventScroll:true}));return;
+  }
   targets.forEach(x=>{const d=x.querySelector('details');if(d&&x.id!=='draftcard')d.open=true});
   if(targets[0])targets[0].scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -514,6 +526,7 @@ function chkSam(){S.draft.forEach(x=>{const k=x.key+':'+x.ts;if(!S.me||seenAlert
 }
 document.addEventListener('click',async e=>{
   const t=e.target,id=t.id;
+  if(id=='closejoin'||id=='joinbackdrop'){showToolbarSection('joinsec');return}
   if(id=='musicToggle'){toggleRoundMusic();return}
   if(id=='musicNext'){nextRoundTrack();return}
   if(id=='comeback-close'){clearTimeout(comebackTimer);$('#comeback').hidden=true;return}
