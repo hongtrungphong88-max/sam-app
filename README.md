@@ -8,6 +8,8 @@ Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.js
 - Mỗi máy chỉ vào bàn một lần (máy nhớ tên đã vào).
 - Chế độ thư ký: chủ app (máy mở đầu tiên) chọn "Thư ký ghi"; một máy nhận làm thư ký ghi cho cả bàn, các máy khác chỉ xem. Thư ký thêm đủ người chơi.
 - Các máy tự cập nhật cùng một sổ.
+- Có thể chuyển cả bàn giữa Sâm (mặc định) và Phỏm. Lịch sử, ván đang nhập và kết sổ được tách riêng theo trò; danh sách người chơi vẫn dùng chung.
+- Phỏm: nhập điểm bài rác từng người, tự xếp thứ hạng (điểm thấp thắng), đánh dấu Móm, hoặc ghi Ù/Ù đền và ăn chốt. Mức phạt tùy chỉnh ở Luật bàn; mặc định thứ hạng sau nhất tăng từng bậc 1.000, Móm 4.000, Ù 20.000/người, Ù đền 60.000, ăn chốt 10.000.
 - Khi lưu khoản nhập hoặc chốt ván thành công, ứng dụng rung nhẹ và phát tiếng bíp. Có thể bật/tắt riêng từng phản hồi trong Cài đặt; lựa chọn được nhớ trên từng trình duyệt.
 - Nhạc nền phát nhẹ sau thao tác đầu tiên trên app, phát luân phiên ba bài, tạm nghỉ lúc ghi kết quả và tiếp tục ở ván mới. Mỗi máy có thể tắt nhạc hoặc đổi âm lượng riêng.
 - Có nút “Qua bài” cạnh nút phát/dừng để chuyển nhanh sang bài kế tiếp; danh sách bài vẫn có thể mở trong “Chọn bài · Âm lượng”.
