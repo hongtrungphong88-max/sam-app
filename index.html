@@ -121,7 +121,7 @@ section[id],#scorecard{scroll-margin-top:130px}
 body{color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;background:radial-gradient(900px 520px at 50% -150px,rgba(55,112,81,.45),transparent 70%),linear-gradient(180deg,#10251d 0%,#142c22 42%,#10251d 100%);background-attachment:fixed}
 body::before{opacity:.12;filter:saturate(.65)}
 main{width:min(100%,800px);padding:16px clamp(12px,3.4vw,24px) 28px}
-.hero{height:clamp(184px,27vh,230px);margin:calc(-1 * clamp(12px,3.4vw,24px)) calc(-1 * clamp(12px,3.4vw,24px)) 15px;border-radius:0 0 28px 28px;background-position:center 48%;background-size:cover;box-shadow:0 16px 34px rgba(0,0,0,.24);isolation:isolate}
+.hero{height:clamp(230px,32vh,300px);margin:calc(-1 * clamp(12px,3.4vw,24px)) calc(-1 * clamp(12px,3.4vw,24px)) 15px;border-radius:0 0 28px 28px;background-position:center 8%;background-size:cover;box-shadow:0 16px 34px rgba(0,0,0,.24);isolation:isolate}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(7,24,17,.06) 10%,rgba(7,24,17,.22) 48%,rgba(7,24,17,.9) 100%);pointer-events:none}
 .hero h1{z-index:2;margin:0 20px 18px;font-size:clamp(30px,7vw,42px);font-weight:850;letter-spacing:.015em;text-shadow:0 3px 16px rgba(0,0,0,.72)}
 .gp{z-index:2;right:18px;bottom:14px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.42))}
@@ -157,7 +157,7 @@ input[type=number]{font-variant-numeric:tabular-nums;font-weight:760}input[type=
 #comeback .cb-card{border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
 .guide{border:1px solid color-mix(in srgb,var(--gold) 60%,var(--bd));background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--gold-soft) 55%,var(--card)))}.guide .step{border:1px solid var(--bd);border-radius:14px;background:var(--in);line-height:1.4}
 .ft{color:rgba(241,248,242,.72)}.ft .t2{font-weight:800;letter-spacing:.09em}
-@media(max-width:520px){main{padding:12px 12px 24px}.hero{height:190px;margin:-12px -12px 12px;border-radius:0 0 22px 22px}.hero h1{margin:0 15px 15px;font-size:30px}.quicknav{margin-inline:-3px;padding:7px 3px 8px;gap:5px}.quicknav-links{gap:6px}.quicknav a{min-height:42px;padding:8px 11px;font-size:12px}.quicknav .join-quick{padding-inline:11px}.watchbar{top:51px;grid-template-columns:minmax(96px,.72fr) minmax(0,1.28fr);gap:5px;padding:6px;border-radius:15px}.watch-card{min-height:52px;padding:3px 5px}.watch-card>span{font-size:10px}.watch-card>b{font-size:14px}.watch-card small{font-size:11px}.watch-totals{gap:4px}.watch-chip{padding:4px 7px;font-size:11px}section{padding:14px;border-radius:17px}.line{gap:7px}.line button{padding-inline:12px}.two{gap:8px}#iwc{padding:10px 12px!important}#iwc .row input.lc{flex-basis:82px;width:82px;height:56px;font-size:21px}}
+@media(max-width:520px){main{padding:12px 12px 24px}.hero{height:230px;margin:-12px -12px 12px;border-radius:0 0 22px 22px;background-position:center 8%}.hero h1{margin:0 15px 15px;font-size:30px}.quicknav{margin-inline:-3px;padding:7px 3px 8px;gap:5px}.quicknav-links{gap:6px}.quicknav a{min-height:42px;padding:8px 11px;font-size:12px}.quicknav .join-quick{padding-inline:11px}.watchbar{top:51px;grid-template-columns:minmax(96px,.72fr) minmax(0,1.28fr);gap:5px;padding:6px;border-radius:15px}.watch-card{min-height:52px;padding:3px 5px}.watch-card>span{font-size:10px}.watch-card>b{font-size:14px}.watch-card small{font-size:11px}.watch-totals{gap:4px}.watch-chip{padding:4px 7px;font-size:11px}section{padding:14px;border-radius:17px}.line{gap:7px}.line button{padding-inline:12px}.two{gap:8px}#iwc{padding:10px 12px!important}#iwc .row input.lc{flex-basis:82px;width:82px;height:56px;font-size:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .quicknav .join-quick{min-height:48px;padding:10px 18px;font-size:14px;font-weight:850;letter-spacing:.01em;box-shadow:0 6px 18px rgba(212,168,73,.24)}
@@ -180,6 +180,13 @@ dialog.join-dialog::backdrop{background:rgba(4,15,10,.62);backdrop-filter:blur(4
 .join-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.join-panel-head>div{display:grid;gap:3px}.join-panel-head strong{color:var(--ac);font-size:20px}.join-panel-head small{color:var(--mut);font-size:14px}.join-panel-head button{flex:0 0 46px;width:46px;min-height:46px;padding:8px;border-radius:50%;font-size:18px}
 #joinsec .line{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:stretch;gap:12px}#joinsec .line input{width:100%;min-width:0;min-height:60px;height:60px;font-size:18px}#joinsec #join{width:100%;min-width:0;min-height:60px;padding:12px 14px;border-radius:14px;border-color:var(--ac);background:var(--ac);color:var(--on);font-size:17px;font-weight:850;white-space:normal}
 @media(max-width:520px){dialog.join-dialog{width:100vw;max-height:min(72vh,560px);padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}#joinsec .line{grid-template-columns:1fr;gap:10px}#joinsec .line input{min-height:58px;height:58px}#joinsec #join{min-height:60px;font-size:18px}}
+
+#rejoinbox{margin:10px 0 14px;padding:13px;border:1px solid var(--bd);border-radius:15px;background:var(--in)}#rejoinbox[hidden]{display:none}#rejoinbox .rejoin-label{margin-bottom:9px;color:var(--fg);font-size:14px;font-weight:700;line-height:1.4}#rejoinbox .line{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:9px}#rejoinbox select{min-width:0;width:100%}#rejoinbox button{background:var(--ac);color:var(--on);font-weight:800}
+@media(max-width:520px){#rejoinbox .line{grid-template-columns:1fr}#rejoinbox button{min-height:50px}}
+
+.feedback-setting{margin-bottom:10px}.feedback-options{display:flex;gap:18px;flex-wrap:wrap;margin-top:9px}.feedback-options label{display:flex;align-items:center;gap:8px;color:var(--fg);font-size:14px;font-weight:650}.feedback-options input[type=checkbox]{width:19px;height:19px;min-height:19px;margin:0;padding:0;accent-color:var(--ac);box-shadow:none}
+.radio-controls{grid-template-columns:1fr;gap:8px}.radio-buttons{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:8px;min-width:0}.radio-next{min-height:48px;padding:8px 10px;border:1px solid #8e967d;border-radius:10px;background:linear-gradient(180deg,#d7dfce,#aab69c);color:#20261e;font-weight:800;font-size:14px;white-space:nowrap}
+@media(max-width:430px){.radio-buttons{grid-template-columns:minmax(0,1fr) 120px}}
 </style></head><body><svg width='0' height='0' style='position:absolute;width:0;height:0;overflow:hidden' aria-hidden='true'><symbol id='gs' viewBox='0 0 32 58'><ellipse cx='16' cy='8' rx='3.2' ry='7' fill='#4f9d5d'/><ellipse cx='9' cy='13' rx='2.8' ry='6' transform='rotate(-38 9 13)' fill='#5fae6c'/><ellipse cx='23' cy='13' rx='2.8' ry='6' transform='rotate(38 23 13)' fill='#5fae6c'/><path d='M16 14V21' stroke='#3f8a4e' stroke-width='2' fill='none'/><circle cx='16' cy='14.5' r='2' fill='#e0453a'/><path d='M13 21C10 22 9 26 10 31C8 32 4 34 3 39C5 38 8 36 10 36C10 41 9 47 7 53C10 52 12 48 13 44C14 48 15 52 16 56C17 52 18 48 19 44C20 48 22 52 25 53C23 47 22 41 22 36C24 36 27 38 29 39C28 34 24 32 22 31C23 26 22 22 19 21Z' fill='#ecc98a' stroke='#b8924f' stroke-width='1' stroke-linejoin='round'/><path d='M11 25H21M10.5 28H21.5M10 31H22' stroke='#b8924f' stroke-width='.9' opacity='.7' fill='none'/><path d='M13 46L11 55M19 46L21 55M16 50V57' stroke='#c9a35f' stroke-width='.8' opacity='.8' fill='none'/></symbol></svg><main>
 <header class="hero"><h1>Sâm club 75</h1><div class="gp"><svg viewBox='0 0 32 58' height='46' width='25'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='64' width='35'><use href='#gs'/></svg><svg viewBox='0 0 32 58' height='52' width='29'><use href='#gs'/></svg></div></header>
 <p class="sub" id="st">Đang kết nối bàn chung…</p>
@@ -187,7 +194,7 @@ dialog.join-dialog::backdrop{background:rgba(4,15,10,.62);backdrop-filter:blur(4
 <div id="watchbar" class="watchbar" aria-label="Theo dõi ván và kết sổ"><a class="watch-card" href="#historycard"><span>📜 Lịch sử</span><b id="watch-rounds">0 ván</b><small id="watch-last">Chưa có ván nào</small></a><a class="watch-card" href="#scorecard"><span>📊 Kết sổ</span><div id="watch-totals" class="watch-totals"><span>Chưa có người chơi</span></div></a></div>
 <section id="historycard" class="fold toolbar-managed toolbar-hidden"><details><summary>📊 Thống kê, lịch sử và bàn trước</summary><div id="stats" style="margin-top:10px"></div><div id="hist" style="margin-top:10px"></div><details style="margin-top:10px"><summary>🗂 Bàn đã chơi trước</summary><div id="arc" style="margin-top:8px"></div></details><details style="margin-top:10px"><summary>📝 Nhật ký sửa ván</summary><div id="log" style="margin-top:8px"></div></details></details></section>
 <div id="msg" hidden></div>
-<section id="musiccard" class="music-card"><div class="radio-case"><div class="radio-top"><b class="radio-logo">SONY</b><span class="radio-model">FM / AM · STEREO</span><span class="radio-led" aria-label="Trình phát sẵn sàng"></span></div><div class="radio-face"><div class="radio-speaker" aria-hidden="true"><span>MEGA BASS</span></div><div class="radio-display"><div class="radio-display-head"><span>FM TUNER</span><span>88—108 MHz</span></div><div class="radio-scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span><i></i></div><strong class="music-song" id="musicname">Đường Đến Ngày Vinh Quang</strong><div class="radio-status" id="musicStatus" aria-live="polite">Nhạc phát nhẹ sau lần chạm đầu; tự nghỉ khi đang nhập kết quả.</div></div></div><div class="radio-controls"><button id="musicToggle" class="radio-play" type="button" aria-label="Dừng nhạc nền">■ Dừng nhạc</button><details class="music-options"><summary>Chọn bài · Âm lượng</summary><div class="music-controls"><label class="radio-select-label">Bài đang phát<select id="musicSelect" aria-label="Chọn bài nhạc"><option value="0">Đường Đến Ngày Vinh Quang</option><option value="1">Lưu Niên</option><option value="2">Không Môn Đăng Hộ Đối Remix</option></select></label><label class="music-vol">Âm lượng <input id="musicVolume" type="range" min="0" max="100" value="16"></label></div></details></div><audio id="roundmusic" preload="metadata"></audio></div></section>
+<section id="musiccard" class="music-card"><div class="radio-case"><div class="radio-top"><b class="radio-logo">SONY</b><span class="radio-model">FM / AM · STEREO</span><span class="radio-led" aria-label="Trình phát sẵn sàng"></span></div><div class="radio-face"><div class="radio-speaker" aria-hidden="true"><span>MEGA BASS</span></div><div class="radio-display"><div class="radio-display-head"><span>FM TUNER</span><span>88—108 MHz</span></div><div class="radio-scale" aria-hidden="true"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108</span><i></i></div><strong class="music-song" id="musicname">Đường Đến Ngày Vinh Quang</strong><div class="radio-status" id="musicStatus" aria-live="polite">Nhạc phát nhẹ sau lần chạm đầu; tự nghỉ khi đang nhập kết quả.</div></div></div><div class="radio-controls"><div class="radio-buttons"><button id="musicToggle" class="radio-play" type="button" aria-label="Dừng nhạc nền">■ Dừng nhạc</button><button id="musicNext" class="radio-next" type="button" aria-label="Phát bài tiếp theo">⏭ Qua bài</button></div><details class="music-options"><summary>Chọn bài · Âm lượng</summary><div class="music-controls"><label class="radio-select-label">Bài đang phát<select id="musicSelect" aria-label="Chọn bài nhạc"><option value="0">Đường Đến Ngày Vinh Quang</option><option value="1">Lưu Niên</option><option value="2">Không Môn Đăng Hộ Đối Remix</option></select></label><label class="music-vol">Âm lượng <input id="musicVolume" type="range" min="0" max="100" value="16"></label></div></details></div><audio id="roundmusic" preload="metadata"></audio></div></section>
 <section id="gate" hidden><label class="f" style="margin-top:0">Nhập mã bàn để vào</label><div class="line"><input type="password" id="gp" inputmode="numeric" placeholder="Mã bàn"><button id="gok">Vào</button></div><div id="gerr" class="mut" style="margin-top:8px"></div></section>
 
 <section id="modebox" hidden></section>
@@ -198,7 +205,7 @@ dialog.join-dialog::backdrop{background:rgba(4,15,10,.62);backdrop-filter:blur(4
 <p><b>Sửa ván cuối:</b> dùng “Mở lại ván cuối để sửa”, chỉnh số lá/khoản rồi chốt lại. Trong bàn chung, người thắng ván cần đồng ý nếu người khác xin sửa. “Xóa ván cuối” xóa hẳn ván đó.</p>
 <p><b>Lưu dữ liệu:</b> bàn chung lưu trên máy chủ và tự đồng bộ; trình duyệt giữ bản sao để khôi phục khi máy chủ trống trong vòng 12 giờ. Máy chủ cần ổ lưu trữ bền nếu muốn giữ dữ liệu qua lần khởi động lại. Chế độ một máy lưu trong trình duyệt của máy đó.</p>
 </details></section>
-<dialog id="joinsec" class="join-dialog"><div class="join-panel-head"><div><strong>👤 Vào bàn</strong><small>Nhập tên để tham gia và theo dõi ván chơi</small></div><button id="closejoin" type="button" aria-label="Đóng bảng vào bàn">✕</button></div><div id="joinmsg" class="mut" style="margin:8px 0"></div><label class="f" style="margin-top:0" for="nm">Tên của bạn</label><div class="line"><input type="text" id="nm" placeholder="Nhập tên của bạn" maxlength="20" autocomplete="name"><button id="join" type="button">Xác nhận vào bàn</button></div></dialog>
+<dialog id="joinsec" class="join-dialog"><div class="join-panel-head"><div><strong>👤 Vào bàn</strong><small>Nhập tên để tham gia và theo dõi ván chơi</small></div><button id="closejoin" type="button" aria-label="Đóng bảng vào bàn">✕</button></div><div id="joinmsg" class="mut" style="margin:8px 0"></div><div id="rejoinbox" hidden></div><label class="f" style="margin-top:0" for="nm">Tên của bạn</label><div class="line"><input type="text" id="nm" placeholder="Nhập tên của bạn" maxlength="20" autocomplete="name"><button id="join" type="button">Xác nhận vào bàn</button></div></dialog>
 
 <section id="gamecard" class="toolbar-managed toolbar-hidden"><details id="gamedetails"><summary>✍️ Ghi kết quả ván</summary><div id="game"></div></details></section>
 <section id="draftcard" class="toolbar-managed toolbar-hidden"><details><summary id="draftsummary">Chi tiết ván đang nhập</summary><div id="draft"></div></details></section>
@@ -228,7 +235,7 @@ dialog.join-dialog::backdrop{background:rgba(4,15,10,.62);backdrop-filter:blur(4
 
 <section id="req" hidden></section>
 
-<section id="settings" class="fold toolbar-managed toolbar-hidden"><details><summary>⚙ Sửa hoặc xóa dữ liệu</summary><div class="two" style="margin:12px 0 8px"><button id="reopen">Mở lại ván cuối để sửa</button></div><div class="two" style="margin-bottom:4px"><button id="undo">Xóa ván cuối</button><button id="reset">Chơi lại từ đầu</button></div></details></section>
+<section id="settings" class="fold toolbar-managed toolbar-hidden"><details><summary>⚙ Sửa hoặc xóa dữ liệu</summary><div class="h feedback-setting"><b>Phản hồi khi nhập thành công</b><div class="feedback-options"><label><input type="checkbox" id="feedbackVibration" checked> Rung nhẹ</label><label><input type="checkbox" id="feedbackBeep" checked> Âm thanh bíp</label></div></div><div class="h"><b>Dùng bàn trên trình duyệt khác</b><p class="mut" style="margin:6px 0 10px">Sao chép link rồi mở bằng Chrome hoặc trình duyệt khác. Trình duyệt mới cần nhập mã truy cập; để thấy cùng dữ liệu, trạng thái đầu trang phải là “Bàn chung”.</p><button id="sharelink" type="button">🔗 Sao chép link ứng dụng</button><span id="sharemsg" class="mut" role="status" style="display:block;margin-top:6px"></span></div><div class="two" style="margin:12px 0 8px"><button id="reopen">Mở lại ván cuối để sửa</button></div><div class="two" style="margin-bottom:4px"><button id="undo">Xóa ván cuối</button><button id="reset">Chơi lại từ đầu</button></div></details></section>
 
 <div id="iwbar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:20;max-height:58vh;display:flex;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg);border-radius:18px 18px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.35)"><div id="iwc" style="max-width:520px;width:100%;margin:0 auto;padding:12px 16px;overflow-y:auto;flex:1 1 auto"></div><div id="iwactions" class="iw-actions"></div></div>
 <div id="sambar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:19;background:var(--card);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(0,0,0,.25)"><button class="p" id="samquicklocal" type="button" style="max-width:520px;display:block;margin:0 auto">♠ Báo sâm</button></div>
@@ -237,9 +244,15 @@ dialog.join-dialog::backdrop{background:rgba(4,15,10,.62);backdrop-filter:blur(4
 <script>
 const $=s=>document.querySelector(s);
 const uid=()=>Date.now()*1000+Math.floor(Math.random()*1000);
+let feedbackVibration=(()=>{try{return localStorage.getItem('tien-sam-feedback-vibration')!=='0'}catch(e){return true}})(),feedbackBeep=(()=>{try{return localStorage.getItem('tien-sam-feedback-beep')!=='0'}catch(e){return true}})();
+$('#feedbackVibration').checked=feedbackVibration;$('#feedbackBeep').checked=feedbackBeep;
+let feedbackAudioContext=null;
+function primeConfirmAudio(){if(!feedbackBeep)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!feedbackAudioContext)feedbackAudioContext=new A();if(feedbackAudioContext.state==='suspended')feedbackAudioContext.resume().catch(()=>{})}catch(e){}}
+function confirmSuccess(){if(feedbackVibration&&navigator.vibrate){try{navigator.vibrate([45,30,45])}catch(e){}}if(!feedbackBeep)return;try{primeConfirmAudio();if(!feedbackAudioContext)return;const c=feedbackAudioContext,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(880,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.15)}catch(e){}}
+['pointerdown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,primeConfirmAudio,{passive:true}));
 const pad=n=>String(n).padStart(5,'0');
 const DEFR={samok:30000,cay:30000,chat:20000,thoi:10000,trang:30000};
-let S={pl:[],per:2000,cm:40000,rules:{...DEFR},draft:[],rounds:[],lcv:{},me:0,req:null,cfgm:null,sec:null};
+let S={pl:[],per:2000,cm:40000,rules:{...DEFR},draft:[],rounds:[],lcv:{},me:0,req:null,cfgm:null,sec:null};let rejoinSel=0;
 let DB=null,SYNC=false,busy=false,cfgT=0;
 const meLoad=()=>{try{return +localStorage.getItem('tien-sam-me')||0}catch(e){return 0}};
 const DEV=(()=>{try{let d=localStorage.getItem('tien-sam-dev');if(!d){d='d'+Date.now()+Math.floor(Math.random()*1e6);localStorage.setItem('tien-sam-dev',d)}return d}catch(e){return 'd0'}})();
@@ -251,10 +264,13 @@ const joinedOK=()=>{const j=joinedId();return !!j&&S.pl.some(p=>p.id==j)};
 const who=()=>secMode()?'Thư ký':(S.me?nm(S.me):'Một người');
 function applyVO(){const v=vo();['#joinsec','#pl','#game','#iwbar','#bonus','#draft','#rules','#per','#chay','#reopen','#undo'].forEach(q=>{const e=$(q);if(e)e.classList.toggle('lk',v)})}
 function rJoin(){
-  const jm=$('#joinmsg'),f=$('#nm'),b=$('#join');let off=false,t='';
+  const jm=$('#joinmsg'),f=$('#nm'),b=$('#join'),box=$('#rejoinbox');let off=false,t='';
   if(secMode()){if(!isSec()){off=true;t='Chế độ thư ký: chỉ thư ký thêm người chơi.'}else t='Bạn là thư ký: thêm tên từng người chơi vào bàn.'}
   else if(SYNC&&joinedOK()){off=true;t='Máy này đã vào bàn với tên '+nm(joinedId())+'. Mỗi máy chỉ vào bàn một lần.'}
   jm.textContent=t;f.disabled=off;b.disabled=off;
+  const choices=AP();const canRejoin=SYNC&&!secMode()&&!joinedOK()&&choices.length>0;
+  box.hidden=!canRejoin;
+  if(canRejoin){if(!choices.some(p=>p.id==rejoinSel))rejoinSel=choices.some(p=>p.id==S.me)?S.me:choices[0].id;box.innerHTML='<div class="rejoin-label">Đã có tên trong bàn? Chọn tên của bạn để tiếp tục trên trình duyệt này.</div><div class="line"><select id="rejoinPlayer" aria-label="Chọn tên đã có">'+opt(choices,rejoinSel)+'</select><button id="rejoin" type="button">Tiếp tục với tên này</button></div>'}
 }
 function rMode(){
   const box=$('#modebox');
@@ -275,7 +291,7 @@ function save(){try{if(SYNC)localStorage.setItem('tien-sam-lcv',JSON.stringify(S
 function msg(t){const m=$('#msg');m.textContent=t||'';m.hidden=!t}
 function st(k){$('#st').textContent=k=='sync'?'● Bàn chung: các máy cùng thấy một sổ, tự cập nhật.':k=='local'?'Chế độ một máy: dữ liệu chỉ lưu trên máy này.':'Đang kết nối bàn chung…'}
 const errT=e=>'Không ghi được lên bàn chung ('+((e&&e.code)||'lỗi')+'). Tài khoản này có thể chỉ có quyền xem; nhờ chủ app cấp quyền Người đóng góp.';
-function w(p){p.then(()=>msg('')).catch(e=>msg(errT(e)))}
+function w(p,feedback=false){p.then(ok=>{if(ok===false)return;msg('');if(feedback)confirmSuccess()}).catch(e=>msg(errT(e)))}
 const ser=e=>({...e,f:!!e.f,tr:JSON.stringify(e.tr||[])});
 function pe(x){let tr=x.tr,en=x.ents;if(typeof tr=='string'){try{tr=JSON.parse(tr)}catch(e){tr=[]}}if(typeof en=='string'){try{en=JSON.parse(en)}catch(e){en=null}}return {...x,tr:tr||[],ents:en||undefined}}
 let iw=false,lastN=-1,PR={},armB=0,armBT=0,arm=0,armT=0,winT=false,win=null,mode='samok',ba=null,bb=null,bamt=null,samOpen=false,actionView='none';
@@ -433,9 +449,9 @@ document.addEventListener('input',e=>{if(e.target.id=='amt')armB=0;if(arm&&e.tar
 const nextN=()=>Math.max(0,...S.rounds.map(r=>r.n))+1;
 function buildRound(){const E=eff(S.draft),d={};E.forEach(x=>Object.entries(x.d).forEach(([i,v])=>d[i]=(d[i]||0)+v));return {t:E.map(x=>x.t).join('; '),d,tr:E.flatMap(x=>x.tr||[]),w:(E.find(x=>x.k=='sam'&&x.w)||E.find(x=>x.k=='game'&&x.w)||{}).w||0,ents:S.draft.map(x=>({key:x.key,t:x.t,d:x.d,k:x.k,f:!!x.f,tr:x.tr||[],ts:x.ts,w:x.w||0,ch:x.ch||[],lc:x.lc||{},ty:x.ty||'',a:x.a||0,b:x.b||0}))}}
 const ST={
-  addPl(p){if(SYNC)w(DB.doc('players/p'+p.id).set(p));else{S.pl.push(p);save();all()}},
+  addPl(p){if(SYNC)w(DB.doc('players/p'+p.id).set(p),true);else{S.pl.push(p);save();all();confirmSuccess()}},
   delPl(id){if(SYNC)w(DB.doc('players/p'+id).delete());else{S.pl=S.pl.filter(p=>p.id!=id);save();all()}},
-  setPl(p){if(SYNC)w(DB.doc('players/p'+p.id).set(p));else{S.pl=S.pl.map(x=>x.id==p.id?p:x);save();all()}},
+  setPl(p){if(SYNC)w(DB.doc('players/p'+p.id).set(p),true);else{S.pl=S.pl.map(x=>x.id==p.id?p:x);save();all();confirmSuccess()}},
   leave(id){
     if(S.draft.length){msg('Ván hiện tại đang có khoản. Bấm nút ghi kết quả ván hai lần để qua ván, hoặc bỏ các khoản trước khi cho ai đó rời bàn.');return}
     const p=S.pl.find(x=>x.id==id),v=tot().find(x=>x.id==id).v;if(!p)return;
@@ -444,16 +460,16 @@ const ST={
   },
   back(id){const p=S.pl.find(x=>x.id==id);if(!p)return;ST.setPl({id:p.id,name:p.name,init:p.init||0});logEv(p.name+' quay lại bàn')},
   rename(id,name){const p=S.pl.find(x=>x.id==id);if(!p||!name||name==p.name)return;ST.setPl({...p,name});logEv(p.name+' đổi tên thành '+name)},
-  cfg(){if(SYNC)w(DB.doc('cfg/main').set({per:S.per,cm:S.cm,rules:S.rules}));else save()},
-  setDraft(e){if(SYNC)w(DB.doc('draft/'+e.key).set(ser(e)));else{S.draft=S.draft.filter(x=>x.key!=e.key);S.draft.push(e);save();rDraft();lbl()}},
+  cfg(){if(SYNC)w(DB.doc('cfg/main').set({per:S.per,cm:S.cm,rules:S.rules}),true);else{save();confirmSuccess()}},
+  setDraft(e){if(SYNC)w(DB.doc('draft/'+e.key).set(ser(e)),true);else{S.draft=S.draft.filter(x=>x.key!=e.key);S.draft.push(e);save();rDraft();lbl();confirmSuccess()}},
   delDraft(key){if(SYNC)w(DB.doc('draft/'+key).delete());else{S.draft=S.draft.filter(x=>x.key!=key);save();rDraft();lbl()}},
   async next(){
     if(!S.draft.length||busy)return;busy=true;
     try{
       const r=buildRound();r.n=nextN();r.ts=Date.now();
-      if(SYNC){await DB.doc('rounds/r'+pad(r.n)).set({...r,tr:JSON.stringify(r.tr),ents:JSON.stringify(r.ents)});await Promise.all(S.draft.map(x=>DB.doc('draft/'+x.key).delete()));msg('')}
+      if(SYNC){const saved=await DB.doc('rounds/r'+pad(r.n)).set({...r,tr:JSON.stringify(r.tr),ents:JSON.stringify(r.ents)});if(saved===false)throw new Error('Không lưu được kết quả ván.');const cleared=await Promise.all(S.draft.map(x=>DB.doc('draft/'+x.key).delete()));if(cleared.some(x=>x===false))throw new Error('Chưa xóa được dữ liệu nhập tạm.');msg('')}
       else{S.rounds.push(r);S.draft=[];all()}
-      afterNext(r);winT=false;iw=false;samOpen=false;actionView='none';rActionView();S.lcv={};hp=0;save();rGame();rHist();samBtnLabel();
+      afterNext(r);winT=false;iw=false;samOpen=false;actionView='none';rActionView();S.lcv={};hp=0;save();rGame();rHist();samBtnLabel();confirmSuccess();
     }catch(e){msg(errT(e))}
     busy=false;
   },
@@ -502,7 +518,7 @@ function push(t,d,k,f,tr,wn,ex){
   lastT=now;
   ST.setDraft({...(ex||{}),key,t,d,k,f:!!f,tr,ts:now,w:wn||0});
 }
-const T0=Date.now();
+let alertDataReady=false,alertPrimed=(()=>{try{return localStorage.getItem('tien-sam-alert-rounds')!==null}catch(e){return false}})(),knownAlertRounds=(()=>{try{const v=JSON.parse(localStorage.getItem('tien-sam-alert-rounds')||'[]');return Array.isArray(v)?new Set(v):new Set()}catch(e){return new Set()}})();
 let ROUND_TRACKS=[{name:'Đường Đến Ngày Vinh Quang',url:'music/duong-den-ngay-vinh-quang.mp3'},{name:'Lưu Niên',url:'music/luu-nien.mp3'},{name:'Không Môn Đăng Hộ Đối Remix',url:'music/khong-mon-dang-ho-doi-remix.mp3'}];let roundMusicOn=(()=>{try{return localStorage.getItem('tien-sam-round-music')!=='0'}catch(e){return true}})(),roundMusicStarted=false,roundTrackIndex=(()=>{try{const v=Number(localStorage.getItem('tien-sam-round-track'));return Number.isInteger(v)&&v>=0&&v<ROUND_TRACKS.length?v:0}catch(e){return 0}})(),roundLoadedIndex=-1,roundFadeTimer=0,roundPlayToken=0;const roundAudio=$('#roundmusic');
 function roundMusicStatus(s){$('#musicStatus').textContent=s}
 function syncMusicButton(){const b=$('#musicToggle');if(!b)return;const paused=roundAudio.paused,waiting=roundMusicOn&&S.draft.length>0;b.textContent=waiting?'■ Tắt tự phát':(paused?'▶ Phát nhạc':'■ Dừng nhạc');b.setAttribute('aria-label',waiting?'Tắt tự phát nhạc':(paused?'Phát nhạc nền':'Dừng nhạc nền'))}
@@ -511,7 +527,7 @@ async function loadMusicCatalog(){try{const res=await fetch('/api/music',{cache:
 function fadeRoundMusic(){clearInterval(roundFadeTimer);const target=(+$('#musicVolume').value||0)/100,start=Date.now();roundAudio.volume=0;roundFadeTimer=setInterval(()=>{if(roundAudio.paused){clearInterval(roundFadeTimer);return}const f=Math.min(1,(Date.now()-start)/2200);roundAudio.volume=target*f;if(f>=1)clearInterval(roundFadeTimer)},80)}
 function playRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();clearInterval(roundFadeTimer);syncMusicButton();roundMusicStatus('Nhạc nghỉ trong lúc nhập kết quả; sẽ phát tiếp khi ván mới bắt đầu.');return}loadRoundTrack();clearInterval(roundFadeTimer);roundAudio.volume=0;const token=++roundPlayToken;try{const p=roundAudio.play(),ok=()=>{if(token!==roundPlayToken||roundAudio.paused)return;fadeRoundMusic();syncMusicButton();roundMusicStatus('Đang phát nhẹ: '+ROUND_TRACKS[roundTrackIndex].name)};if(p&&p.then)p.then(ok).catch(e=>{roundMusicStarted=false;roundLoadedIndex=-1;syncMusicButton();roundMusicStatus(e&&e.name==='NotAllowedError'?'Trình duyệt chặn tự phát. Hãy nhấn ▶ Phát nhạc để thử lại.':'Không phát được bài này. Hãy thử chọn lại bài hoặc kiểm tra thư mục music.')});else ok()}catch(e){roundMusicStarted=false;roundLoadedIndex=-1;roundMusicStatus('Không phát được bài này. Hãy thử chọn lại bài hoặc kiểm tra thư mục music.')}syncMusicButton()}function updateRoundMusic(){if(!roundMusicOn)return;if(S.draft.length){roundAudio.pause();clearInterval(roundFadeTimer);syncMusicButton();roundMusicStatus('Nhạc nghỉ trong lúc nhập kết quả; sẽ phát tiếp ở ván mới.')}else if(roundAudio.paused)playRoundMusic()}
 function toggleRoundMusic(){const stop=!roundAudio.paused||(roundMusicOn&&S.draft.length>0);roundMusicOn=!stop;try{localStorage.setItem('tien-sam-round-music',roundMusicOn?'1':'0')}catch(e){}if(roundMusicOn){roundMusicStarted=true;playRoundMusic()}else{roundPlayToken++;roundMusicStarted=false;roundAudio.pause();clearInterval(roundFadeTimer);syncMusicButton();roundMusicStatus('Đã dừng nhạc nền.')}}
-function nextRoundTrack(){roundTrackIndex=(roundTrackIndex+1)%ROUND_TRACKS.length;roundLoadedIndex=-1;loadRoundTrack();if(roundMusicOn&&!S.draft.length)playRoundMusic();else roundMusicStatus('Bài đã đổi sang: '+ROUND_TRACKS[roundTrackIndex].name)}
+function nextRoundTrack(playNow=false){if(!ROUND_TRACKS.length)return;roundTrackIndex=(roundTrackIndex+1)%ROUND_TRACKS.length;roundLoadedIndex=-1;try{localStorage.setItem('tien-sam-round-track',String(roundTrackIndex));localStorage.setItem('tien-sam-round-track-file',ROUND_TRACKS[roundTrackIndex].url)}catch(x){}loadRoundTrack();if(playNow){roundMusicOn=true;roundMusicStarted=true;try{localStorage.setItem('tien-sam-round-music','1')}catch(x){}}if(roundMusicOn&&!S.draft.length){roundMusicStarted=true;playRoundMusic()}else{roundAudio.pause();syncMusicButton();roundMusicStatus('Đã chọn: '+ROUND_TRACKS[roundTrackIndex].name+(S.draft.length?'. Nhạc sẽ phát lại khi bắt đầu ván mới.':'. Nhấn Phát nhạc để nghe.'))}}
 function autoStartRoundMusic(e){if(!roundMusicOn||roundMusicStarted||document.querySelector('main').classList.contains('locked'))return;if(e.target.closest&&e.target.closest('#musicToggle,#musicSelect,#musicVolume'))return;roundMusicStarted=true;playRoundMusic()}
 syncMusicButton();$('#musicSelect').value=String(roundTrackIndex);$('#musicSelect').addEventListener('change',e=>{roundTrackIndex=Number(e.target.value)||0;roundLoadedIndex=-1;try{localStorage.setItem('tien-sam-round-track',String(roundTrackIndex));localStorage.setItem('tien-sam-round-track-file',ROUND_TRACKS[roundTrackIndex].url)}catch(x){}loadRoundTrack();if(roundMusicOn&&!S.draft.length){roundMusicStarted=true;playRoundMusic()}else roundMusicStatus('Đã chọn: '+ROUND_TRACKS[roundTrackIndex].name+'. Nhấn Phát nhạc để nghe.')});roundAudio.addEventListener('ended',()=>{if(roundMusicOn&&!S.draft.length)nextRoundTrack()});roundAudio.addEventListener('error',()=>{roundLoadedIndex=-1;roundMusicStarted=false;roundMusicStatus('Không tải được '+ROUND_TRACKS[roundTrackIndex].name+'. Kiểm tra thư mục music trên bản đã đăng.');syncMusicButton()});roundAudio.addEventListener('stalled',()=>roundMusicStatus('Đang chờ tải bài nhạc…'));$('#musicVolume').addEventListener('input',e=>{roundAudio.volume=(+e.target.value||0)/100;try{localStorage.setItem('tien-sam-round-volume',e.target.value)}catch(x){}});try{const v=localStorage.getItem('tien-sam-round-volume');if(v!==null){$('#musicVolume').value=v;roundAudio.volume=+v/100}}catch(e){}
 function showToolbarSection(id,toggle=true){
@@ -533,9 +549,14 @@ function showToolbarSection(id,toggle=true){
   if(targets[0])targets[0].scrollIntoView({behavior:'smooth',block:'start'});
 }
 ['pointerdown','touchstart','click','keydown'].forEach(ev=>document.addEventListener(ev,autoStartRoundMusic,{passive:true}));loadMusicCatalog();document.querySelectorAll('.quicknav a,.watch-card').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showToolbarSection(a.getAttribute('href').slice(1))}));
-const seenAlerts=new Set();let comebackTimer=0;
-function showComeback(note,chicken=false,samSuccess=false){const box=$('#comeback');if(!box)return;$('#comeback-title').textContent=samSuccess?'Đào sâm thành công':(chicken?'Con Gà':'Còn thở là còn Gỡ');const art=$('#comeback-art');art.innerHTML=samSuccess?'<svg viewBox="0 0 180 110" role="img" aria-label="Ba củ sâm"><g fill="none" stroke="#f1d18a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M90 43 C87 59 85 73 78 86 C74 93 74 99 78 103 M90 59 C97 72 99 82 96 91 C94 97 96 102 100 105 M83 70 C76 77 70 82 69 91 M99 75 C106 81 111 87 111 95"/><path d="M90 42 C80 34 76 27 78 19 C88 22 93 29 90 42Z M90 42 C94 30 101 26 109 28 C107 37 100 42 90 42Z M88 40 C77 41 69 37 67 30 C77 26 85 31 88 40Z" fill="#77b55d" stroke="#a9d77e" stroke-width="3"/><path d="M90 47 L89 59 M90 47 C86 50 82 51 78 50 M91 49 C95 52 100 53 104 52" stroke="#9ccc74" stroke-width="3"/></g></svg>':(chicken?'🐔':'');art.classList.toggle('chicken',chicken);art.classList.toggle('ginseng',samSuccess);$('#comeback-note').textContent=note;box.hidden=false;clearTimeout(comebackTimer);comebackTimer=setTimeout(()=>{box.hidden=true},9000)}
-function chkSam(){S.draft.forEach(x=>{const k=x.key+':'+x.ts;if(!S.me||seenAlerts.has(k+':'+S.me))return;let note='',chicken=false,samSuccess=false;const lc=Number(x.lc&&x.lc[S.me]);if(x.ty=='samok'&&+x.a==S.me){note='Bạn đã báo sâm thành công.';samSuccess=true}else if(x.ty=='cay'&&+x.a==S.me)note='Bạn vừa bị chặn sâm.';else if(x.ty=='samok'&&+x.a!=S.me&&Number(x.d&&x.d[S.me])<0)note='Bạn vừa bị báo sâm thành công và mất điểm.';else if(x.ty=='chat'&&+x.b==S.me)note='Bạn vừa bị chặt 2.';else if(x.k=='game'&&!dead(S.draft,x)&&lc>=7&&lc<=9){note='Bạn còn '+lc+' lá trong ván này.';chicken=true}else if(x.k=='game'&&(x.ch||[]).some(i=>+i==S.me))note='Bạn vừa bị cháy.';if(note){seenAlerts.add(k+':'+S.me);if(+x.ts>=T0)showComeback(note,chicken,samSuccess)}})}function rDraft(){chkSam();updateRoundMusic();
+const seenAlerts=(()=>{try{return new Set(JSON.parse(localStorage.getItem('tien-sam-alert-seen')||'[]'))}catch(e){return new Set()}})();
+let comebackQueue=(()=>{try{const q=JSON.parse(localStorage.getItem('tien-sam-alert-queue')||'[]');return Array.isArray(q)?q:[]}catch(e){return []}})();
+function saveAlertState(){try{localStorage.setItem('tien-sam-alert-rounds',JSON.stringify([...knownAlertRounds].slice(-1000)));localStorage.setItem('tien-sam-alert-seen',JSON.stringify([...seenAlerts].slice(-300)));localStorage.setItem('tien-sam-alert-queue',JSON.stringify(comebackQueue))}catch(e){}}
+function renderComeback(){const box=$('#comeback'),item=comebackQueue[0];if(!box)return;if(!item){box.hidden=true;return}$('#comeback-title').textContent=item.samSuccess?'Đào sâm thành công':(item.chicken?'Con Gà':'Còn thở là còn Gỡ');const art=$('#comeback-art');art.innerHTML=item.samSuccess?'<svg viewBox="0 0 180 110" role="img" aria-label="Ba củ sâm"><g fill="none" stroke="#f1d18a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M90 43 C87 59 85 73 78 86 C74 93 74 99 78 103 M90 59 C97 72 99 82 96 91 C94 97 96 102 100 105 M83 70 C76 77 70 82 69 91 M99 75 C106 81 111 87 111 95"/><path d="M90 42 C80 34 76 27 78 19 C88 22 93 29 90 42Z M90 42 C94 30 101 26 109 28 C107 37 100 42 90 42Z M88 40 C77 41 69 37 67 30 C77 26 85 31 88 40Z" fill="#77b55d" stroke="#a9d77e" stroke-width="3"/><path d="M90 47 L89 59 M90 47 C86 50 82 51 78 50 M91 49 C95 52 100 53 104 52" stroke="#9ccc74" stroke-width="3"/></g></svg>':(item.chicken?'🐔':'');art.classList.toggle('chicken',item.chicken);art.classList.toggle('ginseng',item.samSuccess);$('#comeback-note').textContent=item.note;box.hidden=false}
+function showComeback(note,chicken=false,samSuccess=false,key=''){if(!comebackQueue.some(x=>x.key===key)){comebackQueue.push({note,chicken,samSuccess,key});saveAlertState()}renderComeback()}
+renderComeback();
+function roundAlertId(r){return String(r.n)+':'+String(r.ts||'')+':'+String(r.t||'')}
+function chkSam(){if(!alertDataReady||document.querySelector('main').classList.contains('locked'))return;if(!alertPrimed){knownAlertRounds=new Set(S.rounds.map(roundAlertId));alertPrimed=true;saveAlertState();return}if(!S.me)return;const current=new Set();S.rounds.forEach(r=>{const id=roundAlertId(r);current.add(id);if(knownAlertRounds.has(id))return;const E=Array.isArray(r.ents)?r.ents:[];E.forEach(x=>{const k=id+':'+String(x.key||x.ts||x.t)+':'+S.me;if(seenAlerts.has(k))return;let note='',chicken=false,samSuccess=false;const lc=Number(x.lc&&x.lc[S.me]);if(x.ty=='samok'&&+x.a==S.me){note='Bạn đã báo sâm thành công.';samSuccess=true}else if(x.ty=='cay'&&+x.a==S.me)note='Bạn vừa bị chặn sâm.';else if(x.ty=='samok'&&+x.a!=S.me&&Number(x.d&&x.d[S.me])<0)note='Bạn vừa bị báo sâm thành công và mất điểm.';else if(x.ty=='chat'&&+x.b==S.me)note='Bạn vừa bị chặt 2.';else if(x.k=='game'&&!dead(E,x)&&lc>=7&&lc<=9){note='Bạn còn '+lc+' lá trong ván này.';chicken=true}else if(x.k=='game'&&(x.ch||[]).some(i=>+i==S.me))note='Bạn vừa bị cháy.';if(note){seenAlerts.add(k);showComeback(note,chicken,samSuccess,k)}})});knownAlertRounds=current;saveAlertState()}function rDraft(){chkSam();updateRoundMusic();
   const D=S.draft,tl={},wi=(eff(D).find(x=>x.k=='sam'&&x.w)||eff(D).find(x=>x.k=='game'&&x.w)||{}).w;
   eff(D).forEach(x=>Object.entries(x.d).forEach(([i,v])=>tl[i]=(tl[i]||0)+v));
   $('#draft').innerHTML=`<div class="mut">Ván ${S.rounds.length+1} · ${wi?'Người thắng: <b>'+esc(nm(wi))+'</b>':'chưa ghi người thắng'} (chưa tính vào dư nợ)</div>`+(D.length?D.map(x=>`<div class="h"><button data-ud="${x.key}" style="float:right;padding:2px 10px" aria-label="Bỏ khoản này">×</button>${esc(x.t)}${dead(D,x)?' <i class="mut">(không tính vì đã báo sâm)</i>':''}<small>${detail(x)}</small></div>`).join('')+'<div class="f">Dự tính ván này (chưa cộng vào tổng):</div>'+Object.entries(tl).filter(e=>e[1]).map(([id,v])=>`<div class="t"><span>${esc(nm(id))}</span><b class="${cls(v)}">${fmt(v)}</b></div>`).join(''):'<div class="c">Chưa ghi gì trong ván này.</div>')+(D.some(x=>x.k=='game')?'<div class="mut" style="font-size:13px;margin-top:8px">Bấm nút ghi kết quả ván hai lần để qua ván khác.</div>':'');
@@ -543,10 +564,12 @@ function chkSam(){S.draft.forEach(x=>{const k=x.key+':'+x.ts;if(!S.me||seenAlert
 document.addEventListener('click',async e=>{
   const t=e.target,id=t.id;
   if(id=='closejoin'){ $('#joinsec').close();return }
+  if(id=='sharelink'){const url=location.origin+location.pathname+location.search;try{await navigator.clipboard.writeText(url);$('#sharemsg').textContent='Đã sao chép link. Hãy dán vào Chrome hoặc trình duyệt muốn dùng.'}catch(x){$('#sharemsg').textContent='Hãy sao chép link này: '+url}return}
+  if(id=='rejoin'){const pid=+$('#rejoinPlayer').value,p=S.pl.find(x=>x.id==pid&&!x.left);if(!p){$('#joinmsg').textContent='Tên này không còn trong bàn.';return}try{localStorage.setItem('tien-sam-joined',String(pid));localStorage.setItem('tien-sam-me',String(pid))}catch(x){}S.me=pid;rejoinSel=pid;$('#joinmsg').textContent='';$('#joinsec').close();rJoin();rPl();rGame();rBonus();chkSam();confirmSuccess();return}
   if(id=='joinsec'&&t===$('#joinsec')){ $('#joinsec').close();return }
   if(id=='musicToggle'){toggleRoundMusic();return}
-  if(id=='musicNext'){nextRoundTrack();return}
-  if(id=='comeback-close'){clearTimeout(comebackTimer);$('#comeback').hidden=true;return}
+  if(id=='musicNext'){nextRoundTrack(true);return}
+  if(id=='comeback-close'){comebackQueue.shift();saveAlertState();renderComeback();return}
   if(id=='winselected'){const b=$('#addg');if(b&&!b.disabled)b.click();return}
   if(id=='samquick'||id=='samquicklocal'){
     showToolbarSection('bonuscard',false);
@@ -591,8 +614,8 @@ document.addEventListener('click',async e=>{
   else if(t.dataset.ud!==undefined)ST.delDraft(t.dataset.ud)
   else if(id=='hold'){hp++;rHist()}
   else if(id=='hnew'){hp--;rHist()}
-  else if(id=='gok'){const h=await sha($('#gp').value);if(S.lock&&h===S.lock.h){try{localStorage.setItem('tien-sam-pass',h)}catch(x){}$('#gp').value='';$('#gerr').textContent='';rLock()}else $('#gerr').textContent='Sai mã, thử lại.'}
-  else if(id=='chg'){if(!S.owner)return;const v=$('#np').value.trim();if(v.length<4){msg('Mã tối thiểu 4 ký tự.');return}const h=await sha(v);try{localStorage.setItem('tien-sam-pass',h)}catch(x){}msg('');if(SYNC)w(DB.doc('lock/main').set({h}))}
+  else if(id=='gok'){const h=await sha($('#gp').value);if(S.lock&&h===S.lock.h){try{localStorage.setItem('tien-sam-pass',h)}catch(x){}$('#gp').value='';$('#gerr').textContent='';rLock();confirmSuccess()}else $('#gerr').textContent='Sai mã, thử lại.'}
+  else if(id=='chg'){if(!S.owner)return;const v=$('#np').value.trim();if(v.length<4){msg('Mã tối thiểu 4 ký tự.');return}const h=await sha(v);try{localStorage.setItem('tien-sam-pass',h)}catch(x){}msg('');if(SYNC)w(DB.doc('lock/main').set({h}),true);else confirmSuccess()}
   else if(id=='rm'){if(!S.owner)return;try{localStorage.removeItem('tien-sam-pass')}catch(x){}if(SYNC)w(DB.doc('lock/main').delete())}
   else if(id=='reopen')ST.reqOpen()
   else if(id=='reopen2')ST.reopen()
@@ -613,16 +636,21 @@ function join(){
   if(AP().length>=8){jm.textContent='Bàn đã đủ 8 người chơi.';return}
   if(S.pl.some(p=>p.name.toLowerCase()==v.toLowerCase())){jm.textContent='Tên này đã có trong bàn. Hãy chọn tên khác.';$('#nm').focus({preventScroll:true});return}
   if(secMode()&&!isSec()){jm.textContent='Chế độ thư ký: chỉ thư ký thêm người chơi.';return}
+  if(SYNC&&!secMode()&&joinedOK()){jm.textContent='Máy này đã vào bàn với tên '+nm(joinedId())+'. Mỗi máy chỉ vào bàn một lần.';return}
+  if(secMode()&&!isSec()){jm.textContent='Chế độ thư ký: chỉ thư ký thêm người chơi.';return}
   if(SYNC&&!secMode()&&joinedOK()){jm.textContent='Máy này đã vào bàn rồi, mỗi máy chỉ vào bàn một lần.';return}
   const id=uid();ST.addPl({id,name:v});$('#nm').value='';jm.textContent='';
-  if(SYNC&&!secMode()){try{localStorage.setItem('tien-sam-joined',String(id));localStorage.setItem('tien-sam-me',String(id))}catch(e){}S.me=id;rJoin();rPl();rGame()}
+  if(SYNC&&!secMode()){try{localStorage.setItem('tien-sam-joined',String(id));localStorage.setItem('tien-sam-me',String(id))}catch(e){}S.me=id;rJoin();rPl();rGame();chkSam()}
   $('#joinsec').close();
 }
 $('#nm').addEventListener('keydown',e=>{if(e.key=='Enter')join()});
 document.addEventListener('change',e=>{
   const t=e.target;
   if(vo()&&t.closest&&t.closest('.lk'))return;
-  if(t.id=='me'){S.me=+t.value;try{localStorage.setItem('tien-sam-me',t.value)}catch(x){}rPl();rReq();rGame()}
+  if(t.id=='rejoinPlayer'){rejoinSel=+t.value;return}
+  if(t.id=='feedbackVibration'){feedbackVibration=t.checked;try{localStorage.setItem('tien-sam-feedback-vibration',feedbackVibration?'1':'0')}catch(e){}return}
+  if(t.id=='feedbackBeep'){feedbackBeep=t.checked;try{localStorage.setItem('tien-sam-feedback-beep',feedbackBeep?'1':'0')}catch(e){}if(feedbackBeep)primeConfirmAudio();return}
+  if(t.id=='me'){S.me=+t.value;try{localStorage.setItem('tien-sam-me',t.value)}catch(x){}rPl();rReq();rGame();chkSam()}
   else if(t.id=='win'){win=+t.value;winT=true;arm=0;rGame()}
   else if(t.id=='mode'){mode=t.value;bamt=null;rBonus()}
   else if(t.id=='ba'){ba=+t.value;rBonus()}
@@ -640,6 +668,7 @@ const gotPass=()=>{try{return localStorage.getItem('tien-sam-pass')||''}catch(e)
 function rLock(){
   const m=document.querySelector('main'),g=$('#gate'),ls=$('#lockset'),L=S.lock,ok=!L||gotPass()===L.h;
   m.classList.toggle('locked',!!(SYNC&&(L===undefined||(L&&!ok))));
+  if(!m.classList.contains('locked'))chkSam();
   g.hidden=!(SYNC&&L&&!ok);$('#reset').hidden=!!(SYNC&&!S.owner);ls.hidden=!(SYNC&&S.owner&&L!==undefined&&ok);
   if(ls.hidden)return;
   ls.innerHTML='<div class="mut">Mã bàn</div>'+(L?'<div style="margin:6px 0">Bàn đang có mã.</div><div class="line"><input type="password" id="np" placeholder="Mã mới" inputmode="numeric"><button id="chg">Đổi mã</button></div><button id="rm" style="margin-top:8px">Bỏ mã</button>':'<div class="mut" style="margin:6px 0">Chưa đặt mã. Đặt mã để người lạ có link không vào ngay được.</div><div class="line"><input type="password" id="np" placeholder="Mã mới" inputmode="numeric"><button id="chg">Đặt mã</button></div>')+'<p class="mut" style="font-size:14px;margin:8px 0 0">Chỉ chủ app đặt, đổi hoặc bỏ được mã. Mã chỉ che màn hình, không phải khóa bảo mật thật.</p>';
@@ -684,7 +713,7 @@ function subscribe(){
     S.pl=L;rPl();rScore();rHist();rDraft();rJoin();if(ch){rGame();rBonus()}
   },er);
   DB.collection('draft').onSnapshot(sn=>{S.draft=sn.docs.map(x=>pe(x.data())).sort((a,b)=>a.ts-b.ts);rDraft();lbl()},er);
-  DB.collection('rounds').onSnapshot(sn=>{S.rounds=sn.docs.map(x=>pe(x.data())).sort((a,b)=>a.n-b.n);rGame();rPl();rScore();rStats();rHist();rDraft();rReq()},er);
+  DB.collection('rounds').onSnapshot(sn=>{S.rounds=sn.docs.map(x=>pe(x.data())).sort((a,b)=>a.n-b.n);alertDataReady=true;rGame();rPl();rScore();rStats();rHist();rDraft();rReq()},er);
   DB.doc('req/main').onSnapshot(sn=>{S.req=sn.exists?sn.data():null;rReq()},er);
   DB.doc('lock/main').onSnapshot(sn=>{S.lock=sn.exists?sn.data():null;rLock()},er);
   DB.doc('mode/main').onSnapshot(sn=>{S.cfgm=sn.exists?sn.data():null;rMode();rGame();rBonus();rPl();rJoin();rReq();rDraft()},er);
@@ -718,7 +747,7 @@ async function mkDB(){
   const sD=p=>({exists:p in docs,data:()=>docs[p]}),sC=c=>({docs:Object.keys(docs).filter(k=>k.startsWith(c+'/')).map(k=>({data:()=>docs[k]}))});
   const fire=l=>{try{l.cb(l.c?sC(l.c):sD(l.p))}catch(e){console.error(e)}};
   const hit=p=>Ls.forEach(l=>{if(l.c?p.startsWith(l.c+'/'):l.p==p)fire(l)});
-  const post=(u,o)=>{const go=()=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(o)}).then(r=>{if(r.status>=500)throw 0;if(r.status===401){msg('Phiên ghi sổ hết hạn. Tải lại trang và nhập lại mã truy cập.')}}).catch(()=>setTimeout(go,3000));return go()};
+  const post=(u,o)=>{const go=()=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify(o)}).then(r=>{if(r.status>=500)throw 0;if(r.status===401){msg('Phiên ghi sổ hết hạn. Tải lại trang và nhập lại mã truy cập.');return false}if(!r.ok){msg('Không lưu được. Hãy kiểm tra kết nối hoặc quyền truy cập.');return false}return true}).catch(()=>new Promise(resolve=>setTimeout(resolve,3000)).then(go));return go()};
   let bkT=0;const bk=()=>{clearTimeout(bkT);bkT=setTimeout(()=>{try{localStorage.setItem('tien-sam-bk',JSON.stringify({t:Date.now(),d:docs}))}catch(e){}},300)};
   let first;const got=new Promise(r=>first=r);
   const es=new EventSource('/api/stream');
@@ -746,7 +775,7 @@ async function mkDB(){
       SYNC=true;S={pl:[],per:S.per,cm:S.cm,rules:S.rules,draft:[],rounds:[],lcv:lcvLoad(),me:meLoad(),req:null};
       all();rLock();subscribe();st('sync');
       try{const u=DB.user||await claude.use('user');S.owner=u?!!(await u.isOwner()):false;rLock();rMode();if(u&&(await u.can('data.write'))===false)msg('Tài khoản này chỉ có quyền xem. Nhờ chủ app cấp quyền Người đóng góp (Contributor) để ghi sổ.')}catch(e){}
-    }else st('local')
-  }catch(e){st('local')}
+    }else{st('local');alertDataReady=true;chkSam()}
+  }catch(e){st('local');alertDataReady=true;chkSam()}
 })();
 </script></main></body></html>

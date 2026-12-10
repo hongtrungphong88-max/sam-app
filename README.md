@@ -3,12 +3,16 @@
 Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.json, render.yaml và thư mục music chứa ba bài nhạc chờ.
 
 ## Tính năng
+- Có thể sao chép link ứng dụng trong Cài đặt để mở bằng trình duyệt khác; trong chế độ bàn chung, trình duyệt mới có thể tiếp tục bằng tên người chơi đang có.
 - Mỗi người có dư nợ: thắng thì tăng, thua thì giảm theo số điểm mất.
 - Mỗi máy chỉ vào bàn một lần (máy nhớ tên đã vào).
 - Chế độ thư ký: chủ app (máy mở đầu tiên) chọn "Thư ký ghi"; một máy nhận làm thư ký ghi cho cả bàn, các máy khác chỉ xem. Thư ký thêm đủ người chơi.
 - Các máy tự cập nhật cùng một sổ.
+- Khi lưu khoản nhập hoặc chốt ván thành công, ứng dụng rung nhẹ và phát tiếng bíp. Có thể bật/tắt riêng từng phản hồi trong Cài đặt; lựa chọn được nhớ trên từng trình duyệt.
 - Nhạc nền phát nhẹ sau thao tác đầu tiên trên app, phát luân phiên ba bài, tạm nghỉ lúc ghi kết quả và tiếp tục ở ván mới. Mỗi máy có thể tắt nhạc hoặc đổi âm lượng riêng.
+- Có nút “Qua bài” cạnh nút phát/dừng để chuyển nhanh sang bài kế tiếp; danh sách bài vẫn có thể mở trong “Chọn bài · Âm lượng”.
 - Người bị mất điểm vì báo sâm thành công, người báo sâm bị chặn, người bị chặt 2 hoặc bị cháy sẽ thấy biểu ngữ “Còn thở là còn Gỡ”. Người thua từ 7–9 lá sẽ thấy biểu ngữ “Con Gà” kèm hình gà. Các biểu ngữ hiện trên máy đã vào bàn bằng tên của người đó.
+- Biểu ngữ chỉ hiện sau khi chốt ván; trên mỗi trình duyệt, biểu ngữ giữ nguyên cho đến khi người chơi bấm “Đã hiểu”. Nếu máy mất kết nối tạm thời, ván mới đã chốt sẽ được nhận lại khi đồng bộ.
 - Các mục Lịch sử, Kết sổ, Ghi ván, Khoản thêm, Người chơi, Hướng dẫn, Cài đặt và Vào bàn chỉ mở khi chọn trên thanh công cụ. Thanh theo dõi lịch sử và điểm luôn ở đầu trang.
 - Trong bàn chung ở chế độ người chơi, chỉ người được chọn là người báo sâm thành công mới xác nhận khoản báo sâm; nếu bị chặn, chỉ người được chọn là người chặn sâm mới xác nhận khoản đó. Chế độ thư ký vẫn ghi dữ liệu theo quyền thư ký.
 
