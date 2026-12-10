@@ -3,7 +3,6 @@
 Gồm index.html (giao diện), server.js (sổ chung cho các máy), package.json, render.yaml và thư mục music chứa ba bài nhạc chờ.
 
 ## Tính năng
-- Có mục nghe playlist Zing MP3 nhúng trong trình phát; nhạc phát trực tiếp từ Zing, không cần tải các bài trong playlist lên thư mục music. Nếu khung nhúng không khả dụng, mở playlist trên trang Zing.
 - Mỗi người có dư nợ: thắng thì tăng, thua thì giảm theo số điểm mất.
 - Mỗi máy chỉ vào bàn một lần (máy nhớ tên đã vào).
 - Chế độ thư ký: chủ app (máy mở đầu tiên) chọn "Thư ký ghi"; một máy nhận làm thư ký ghi cho cả bàn, các máy khác chỉ xem. Thư ký thêm đủ người chơi.
